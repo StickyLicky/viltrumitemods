@@ -168,10 +168,10 @@ document.getElementById('reqForm').addEventListener('submit', async function(e){
 });
 </script>
 
-<button type="button" id="ambientToggle" aria-pressed="false" title="Original generated grimdark ambient — no autoplay">⚔ Ambient: Off</button>
+<button type="button" id="ambientToggle" aria-pressed="false" title="Original generated grimdark ambient — autoplays where the browser allows; tap anywhere if blocked">⚔ Ambient: Starting…</button>
 <script>
 (function(){
-var btn=document.getElementById('ambientToggle'),ctx=null,master=null,timers=[],on=false,chordIdx=0;
+var btn=document.getElementById('ambientToggle'),ctx=null,master=null,timers=[],on=false,pending=false,chordIdx=0;
 var chords=[[73.42,146.83,220,293.66],[98,196,233.08,293.66],[77.78,155.56,233.08,311.13],[55,110,164.81,277.18]]; // Dm Gm Eb A
 function impulse(dur,decay){var rate=ctx.sampleRate,len=rate*dur,buf=ctx.createBuffer(2,len,rate);for(var c=0;c<2;c++){var d=buf.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);}return buf;}
 function pad(freqs){
@@ -191,6 +191,7 @@ function bell(){
  if(!ctx)return;var t=ctx.currentTime;[293.66,440,587.33].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.10/(i+1),t);g.gain.exponentialRampToValueAtTime(.0001,t+6);o.connect(g);g.connect(master);o.start(t);o.stop(t+6.1);});
 }
 function start(){
+ if(ctx)return ctx;
  ctx=new (window.AudioContext||window.webkitAudioContext)();
  master=ctx.createGain();master.gain.value=0;
  var verb=ctx.createConvolver(),wet=ctx.createGain();verb.buffer=impulse(3.5,2.4);wet.gain.value=.38;
@@ -200,15 +201,46 @@ function start(){
  timers.push(setInterval(function(){chordIdx=(chordIdx+1)%chords.length;pad(chords[chordIdx]);},16000));
  timers.push(setInterval(drum,8000));
  timers.push(setTimeout(bell,5000));timers.push(setInterval(bell,32000));
+ return ctx;
 }
 function stop(){
  timers.forEach(function(id){clearInterval(id);clearTimeout(id);});timers=[];
  if(ctx){var c=ctx;master.gain.cancelScheduledValues(c.currentTime);master.gain.setValueAtTime(master.gain.value,c.currentTime);master.gain.linearRampToValueAtTime(0,c.currentTime+1);setTimeout(function(){c.close();},1100);ctx=null;master=null;}
 }
+function render(){
+ btn.setAttribute('aria-pressed',String(on));
+ btn.textContent=on?'⚔ Ambient: On':(pending?'⚔ Ambient: Tap to play':'⚔ Ambient: Off');
+}
+function disarm(){['pointerdown','touchstart','keydown'].forEach(function(ev){document.removeEventListener(ev,firstGesture,true);});}
+function firstGesture(e){
+ if(!pending)return;
+ if(e&&e.target===btn)return; // toggle click handles itself
+ pending=false;disarm();activate();
+}
+function arm(){
+ pending=true;render();
+ ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,firstGesture,true);});
+}
+function activate(){
+ try{
+  start();
+  var done=function(){
+   if(ctx&&ctx.state==='running'){on=true;pending=false;disarm();render();}
+   else{on=false;arm();}
+  };
+  if(ctx.state==='running')done();
+  else if(ctx.resume)ctx.resume().then(done).catch(function(){on=false;arm();});
+  else{on=false;arm();}
+ }catch(err){on=false;arm();}
+}
 btn.addEventListener('click',function(){
- on=!on;btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'⚔ Ambient: On':'⚔ Ambient: Off';
- if(on)start();else stop();
+ if(pending){pending=false;disarm();activate();return;}
+ on=!on;
+ if(on){on=false;activate();}else{pending=false;disarm();stop();render();}
 });
+// Attempt autoplay on load. Browsers may block audio before a user
+// gesture; if so, arm a one-time first click/tap/key fallback.
+activate();
 })();
 </script>
 </body>
