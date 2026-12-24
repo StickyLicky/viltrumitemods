@@ -492,12 +492,11 @@ var els={
  count:document.getElementById('detailsCount'),honey:document.getElementById('reqHoney')
 };
 var mode='request';
-// --- Form endpoint swap (security 1+4): fill BOTH values after Cloudflare deploy,
-// then the form posts to the Worker (Discord) with Turnstile instead of FormSubmit.
+// --- Form endpoint: posts to the Cloudflare Worker (Discord) with Turnstile.
 // Worker URL + Turnstile SITE key are public-safe. Webhook + Turnstile SECRET
 // live only in Cloudflare secrets, never here. See cloudflare-worker/README-DEPLOY.md
-var FORM_WORKER_URL=''; // e.g. 'https://viltrumitemods-form.<subdomain>.workers.dev'
-var TURNSTILE_SITE_KEY=''; // public site key from Cloudflare Turnstile widget
+var FORM_WORKER_URL='https://viltrumitemods-form.keagan-downey25.workers.dev/';
+var TURNSTILE_SITE_KEY='0x4AAAAAAG_YgoXim2UvIyX4'; // public site key
 var USE_WORKER=!!FORM_WORKER_URL;
 var turnstileToken='';
 if(USE_WORKER&&TURNSTILE_SITE_KEY){
@@ -641,8 +640,7 @@ form.addEventListener('submit',async function(e){
   request_id:'VM-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase(),
   _honey:els.honey.value,
   turnstile_token:turnstileToken,
-  _subject:'['+c.subjectPrefix+'] '+els.game.value.trim()+' — '+els.summary.value.trim(),
-  _template:'table'
+  _subject:'['+c.subjectPrefix+'] '+els.game.value.trim()+' — '+els.summary.value.trim()
  };
  els.submit.disabled=true;
  els.submit.textContent=c.sending;
@@ -650,7 +648,7 @@ form.addEventListener('submit',async function(e){
  var controller=('AbortController' in window)?new AbortController():null;
  var timer=controller?setTimeout(function(){controller.abort();},15000):null;
  try{
-  var response=await fetch(USE_WORKER?FORM_WORKER_URL:'https://formsubmit.co/ajax/keagan.downey25@gmail.com',{
+  var response=await fetch(FORM_WORKER_URL,{
    method:'POST',
    headers:{'Content-Type':'application/json','Accept':'application/json'},
    body:JSON.stringify(data),
@@ -662,15 +660,8 @@ form.addEventListener('submit',async function(e){
   setStatus(c.success+' Request ID: '+data.request_id,'success');
   els.status.focus();
  }catch(err){
-  var body=[
-   'Request ID: '+data.request_id,'Mode: '+data.mode,'Name: '+data.name,'Contact: '+data.contact,
-   'Game / mod / collection: '+data.game_or_mod,'Category: '+data.category,
-   'Summary: '+data.summary,'','Details:',data.details
-  ].join('\n');
   els.status.className='show failure';
-  els.status.innerHTML=USE_WORKER
-   ?'Direct send failed — your text is still in the form. Please try again in a minute, or reach ViltrumiteMods on <a href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord</a> and quote Request ID '+data.request_id+'.'
-   :'Direct send failed — your text is still in the form. <a href="mailto:keagan.downey25@gmail.com?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body)+'">Tap here to send it by email instead</a>.';
+  els.status.innerHTML='Direct send failed — your text is still in the form. Please try again in a minute, or reach ViltrumiteMods on <a href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord</a> and quote Request ID '+data.request_id+'.';
   els.status.focus();
  }finally{
   if(timer)clearTimeout(timer);
