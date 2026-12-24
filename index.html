@@ -46,12 +46,31 @@ button.submit{width:100%;padding:14px;margin-top:18px;border:none;border-radius:
 .steam:hover{text-decoration:underline}
 footer{text-align:center;color:var(--muted);padding:24px 16px 40px;font-size:14px}
 footer a{margin:0 8px}
+
+#ambientToggle{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:9999;border:1px solid var(--gold);border-radius:999px;background:rgba(13,13,15,.92);color:var(--gold2);padding:11px 16px;font:700 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+#ambientToggle[aria-pressed="true"]{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff}
+#ambientToggle:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+
+/* Animated hero: cover + avatar glow/float/shine */
+.hero{overflow:hidden}
+.cover-wrap{position:relative;max-width:1040px;margin:0 auto;overflow:hidden;border-radius:0 0 16px 16px;animation:coverGlow 4.5s ease-in-out infinite}
+.hero .cover-wrap img.cover{max-width:none;margin:0;animation:coverDrift 14s ease-in-out infinite alternate;will-change:transform,filter}
+.cover-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,215,120,.22) 48%,rgba(255,255,255,.38) 50%,rgba(255,215,120,.22) 52%,transparent 65%);transform:translateX(-120%);animation:heroShine 5.5s ease-in-out infinite}
+.avatar-wrap{position:relative;width:110px;height:110px;margin:-55px auto 12px;border-radius:50%;overflow:hidden;z-index:2;animation:avatarFloat 3.6s ease-in-out infinite,avatarGlow 3.6s ease-in-out infinite;will-change:transform,box-shadow}
+.hero .avatar-wrap img.avatar{margin:0;width:110px;height:110px}
+.avatar-wrap::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-130%);animation:heroShine 4.2s ease-in-out infinite .8s}
+@keyframes coverDrift{from{transform:scale(1.02) translateY(0);filter:saturate(1.05) brightness(.98)}to{transform:scale(1.09) translateY(-8px);filter:saturate(1.2) brightness(1.08)}}
+@keyframes coverGlow{0%,100%{box-shadow:0 0 18px rgba(180,0,0,.35),0 0 42px rgba(212,175,55,.12)}50%{box-shadow:0 0 34px rgba(220,20,20,.55),0 0 72px rgba(212,175,55,.28)}}
+@keyframes avatarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes avatarGlow{0%,100%{box-shadow:0 0 0 3px rgba(212,175,55,.55),0 0 18px rgba(212,175,55,.45),0 10px 28px rgba(0,0,0,.65)}50%{box-shadow:0 0 0 4px rgba(255,215,120,.9),0 0 38px rgba(220,20,20,.65),0 16px 36px rgba(0,0,0,.7)}}
+@keyframes heroShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@media (prefers-reduced-motion:reduce){.cover-wrap,.hero .cover-wrap img.cover,.cover-wrap::after,.avatar-wrap,.avatar-wrap::after{animation:none!important}}
 </style>
 </head>
 <body>
 <header class="hero">
-<img class="cover" src="cover.png" alt="ViltrumiteMods banner">
-<img class="avatar" src="avatar.png" alt="ViltrumiteMods avatar">
+<div class="cover-wrap"><img class="cover" src="cover.png" alt="ViltrumiteMods banner"></div>
+<div class="avatar-wrap"><img class="avatar" src="avatar.png" alt="ViltrumiteMods avatar"></div>
 <h1>ViltrumiteMods</h1>
 <p class="tagline">I make and fix game mods. Creator of the God-Emperor Empire RimWorld 1.7 mega collection (196 mods), Ajax Fixes, and 14 Total War: THREE KINGDOMS mods. Request a mod for any game.<br><strong>Think. Request. Conquer.</strong></p>
 <a class="btn btn-red" href="#request">🎮 Request a Mod</a>
@@ -147,6 +166,50 @@ document.getElementById('reqForm').addEventListener('submit', async function(e){
     s.innerHTML='Direct send failed — <a href="mailto:keagan.downey25@gmail.com?subject='+encodeURIComponent(data._subject)+'&body='+body+'">tap here to send by email instead</a>.';
   }
 });
+</script>
+
+<button type="button" id="ambientToggle" aria-pressed="false" title="Original generated grimdark ambient — no autoplay">⚔ Ambient: Off</button>
+<script>
+(function(){
+var btn=document.getElementById('ambientToggle'),ctx=null,master=null,timers=[],on=false,chordIdx=0;
+var chords=[[73.42,146.83,220,293.66],[98,196,233.08,293.66],[77.78,155.56,233.08,311.13],[55,110,164.81,277.18]]; // Dm Gm Eb A
+function impulse(dur,decay){var rate=ctx.sampleRate,len=rate*dur,buf=ctx.createBuffer(2,len,rate);for(var c=0;c<2;c++){var d=buf.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);}return buf;}
+function pad(freqs){
+ var t=ctx.currentTime,filter=ctx.createBiquadFilter(),g=ctx.createGain();
+ filter.type='lowpass';filter.frequency.value=520;filter.Q.value=.7;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+4);g.gain.setValueAtTime(.16,t+11);g.gain.linearRampToValueAtTime(0,t+17);
+ filter.connect(g);g.connect(master);
+ freqs.forEach(function(f,i){[-6,5].forEach(function(det){var o=ctx.createOscillator();o.type=i<2?'sine':'sawtooth';o.frequency.value=f;o.detune.value=det;o.connect(filter);o.start(t);o.stop(t+17.2);});});
+}
+function drum(){
+ if(!ctx)return;var t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+ o.type='sine';o.frequency.setValueAtTime(72,t);o.frequency.exponentialRampToValueAtTime(36,t+.55);
+ g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+.85);
+}
+function bell(){
+ if(!ctx)return;var t=ctx.currentTime;[293.66,440,587.33].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.10/(i+1),t);g.gain.exponentialRampToValueAtTime(.0001,t+6);o.connect(g);g.connect(master);o.start(t);o.stop(t+6.1);});
+}
+function start(){
+ ctx=new (window.AudioContext||window.webkitAudioContext)();
+ master=ctx.createGain();master.gain.value=0;
+ var verb=ctx.createConvolver(),wet=ctx.createGain();verb.buffer=impulse(3.5,2.4);wet.gain.value=.38;
+ master.connect(ctx.destination);master.connect(verb);verb.connect(wet);wet.connect(ctx.destination);
+ master.gain.linearRampToValueAtTime(.14,ctx.currentTime+2.5);
+ pad(chords[0]);drum();
+ timers.push(setInterval(function(){chordIdx=(chordIdx+1)%chords.length;pad(chords[chordIdx]);},16000));
+ timers.push(setInterval(drum,8000));
+ timers.push(setTimeout(bell,5000));timers.push(setInterval(bell,32000));
+}
+function stop(){
+ timers.forEach(function(id){clearInterval(id);clearTimeout(id);});timers=[];
+ if(ctx){var c=ctx;master.gain.cancelScheduledValues(c.currentTime);master.gain.setValueAtTime(master.gain.value,c.currentTime);master.gain.linearRampToValueAtTime(0,c.currentTime+1);setTimeout(function(){c.close();},1100);ctx=null;master=null;}
+}
+btn.addEventListener('click',function(){
+ on=!on;btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'⚔ Ambient: On':'⚔ Ambient: Off';
+ if(on)start();else stop();
+});
+})();
 </script>
 </body>
 </html>
