@@ -89,8 +89,11 @@ footer a{margin:0 8px}
 </div>
 </section>
 
-<section id="request">
-<h2>🎮 Request a Mod</h2>
+<section id="request"><span id="report"></span>
+<div role="tablist" aria-label="Request or report" style="display:flex;gap:8px;margin-bottom:14px">
+<button type="button" id="tabRequest" class="btn btn-gold" style="transition:all .35s">🎮 Request a Mod</button>
+<button type="button" id="tabReport" class="btn btn-outline" style="transition:all .35s">⚠ Report Issue / 报告问题</button></div>
+<h2 id="formTitle">🎮 Request a Mod</h2>
 <p>Pitch your idea for any game — RimWorld, Total War, Arma, whatever you're playing. Supporters get priority.</p>
 <form id="reqForm">
 <label for="name">Your name / Steam name</label>
@@ -101,7 +104,7 @@ footer a{margin:0 8px}
 <input id="idea" name="idea" required maxlength="160" placeholder="e.g. Prisoners auto-haul to storage">
 <label for="type">Type</label>
 <select id="type" name="type">
-<option>New mod</option><option>Fix / patch</option><option>Collection / modlist</option><option>Other</option>
+<option>New mod</option><option>⚠ Report Issue</option><option>Fix / patch</option><option>Collection / modlist</option><option>Other</option>
 </select>
 <label for="details">Details</label>
 <textarea id="details" name="details" maxlength="3000" placeholder="How should it work? Any examples or links?"></textarea>
@@ -124,6 +127,10 @@ footer a{margin:0 8px}
 <a href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord</a>
 </footer>
 <script>
+function setMode(report){document.getElementById('formTitle').textContent=report?'⚠ Report Issue / 报告问题':'🎮 Request a Mod';document.getElementById('type').value=report?'⚠ Report Issue':'New mod';document.querySelector('.submit').textContent=report?'Send Issue Report':'Send Mod Request';document.getElementById('tabReport').className=report?'btn btn-gold':'btn btn-outline';document.getElementById('tabRequest').className=report?'btn btn-outline':'btn btn-gold';}
+document.getElementById('tabReport').onclick=function(){location.hash='report';setMode(true)};
+document.getElementById('tabRequest').onclick=function(){location.hash='request';setMode(false)};
+if(location.hash==='#report')setMode(true);
 document.getElementById('reqForm').addEventListener('submit', async function(e){
   e.preventDefault();
   var f=e.target, s=document.getElementById('status');
