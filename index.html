@@ -700,7 +700,7 @@ var mode='request';
 // --- Form endpoint: posts to the Cloudflare Worker (Discord) with Turnstile.
 // Worker URL + Turnstile SITE key are public-safe. Webhook + Turnstile SECRET
 // live only in Cloudflare secrets, never here. See cloudflare-worker/README-DEPLOY.md
-var FORM_WORKER_URL='https://viltrumitemods-form.keagan-downey25.workers.dev/';
+var FORM_WORKER_URL='https://viltrumitemods-form.viltrumitemods.workers.dev/';
 var TURNSTILE_SITE_KEY='0x4AAAAAAG_YgoXim2UvIyX4'; // public site key
 var USE_WORKER=!!FORM_WORKER_URL;
 var turnstileToken='';
