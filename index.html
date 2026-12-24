@@ -345,6 +345,12 @@ section{margin:24px 0}
 .cover-wrap{max-width:1040px}
 .hero .cover-wrap img.cover{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:50% 50%;background:#050001;animation:none!important;transform:none!important}
 @media(max-width:700px){.cover-wrap{max-width:100%}.hero .cover-wrap img.cover{aspect-ratio:16/9;object-fit:contain;object-position:50% 50%}}
+
+/* ===== v8: banner adjusts fluidly with window/resolution ===== */
+.hero{padding-left:clamp(8px,2vw,16px);padding-right:clamp(8px,2vw,16px)}
+.cover-wrap{width:min(100%,clamp(280px,92vw,1040px));max-width:1040px;margin-inline:auto;border-radius:clamp(12px,2vw,26px)}
+.hero .cover-wrap img.cover{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:50% 50%}
+@media(max-width:700px){.cover-wrap{width:100%;max-width:100%}}
 </style>
 <style>.skip{position:absolute;left:-9999px;top:0;background:#f5d76e;color:#1a1200;padding:10px 16px;z-index:2000;font-weight:700}.skip:focus{left:8px;top:8px}</style>
 </head>
