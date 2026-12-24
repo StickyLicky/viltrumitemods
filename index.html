@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://stickylicky.github.io/viltrumitemods/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0d0f">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://stickylicky.github.io/viltrumitemods/">
 <link rel="icon" href="avatar.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -351,6 +352,12 @@ section{margin:24px 0}
 .cover-wrap{width:min(100%,clamp(280px,92vw,1040px));max-width:1040px;margin-inline:auto;border-radius:clamp(12px,2vw,26px)}
 .hero .cover-wrap img.cover{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:50% 50%}
 @media(max-width:700px){.cover-wrap{width:100%;max-width:100%}}
+
+/* ===== v9: showcase covers whole, exact titles, no crop/enlarge ===== */
+.card>a{display:block;overflow:hidden;background:#050001;line-height:0}
+.card img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:50% 50%;background:#050001;transform:none!important}
+.card:hover img{transform:none!important;filter:saturate(1.08) brightness(1.04)}
+@media(max-width:640px){.card img{aspect-ratio:16/9;object-fit:contain}}
 </style>
 <style>.skip{position:absolute;left:-9999px;top:0;background:#f5d76e;color:#1a1200;padding:10px 16px;z-index:2000;font-weight:700}.skip:focus{left:8px;top:8px}</style>
 </head>
@@ -445,6 +452,7 @@ section{margin:24px 0}
 </div>
 </div>
 <input class="honeypot" id="reqHoney" name="_honey" tabindex="-1" autocomplete="off">
+<div id="turnstileWidget"></div>
 <button class="submit" id="submitBtn" type="submit">Send Mod Request</button>
 <p class="help">Privacy: your request and any contact detail you provide are used only to review and follow up this request/report. Never include passwords, payment details, or private account information. You will get a request ID to quote in follow-ups.</p>
 <p id="formStatus" role="status" aria-live="polite" tabindex="-1"></p>
@@ -484,6 +492,28 @@ var els={
  count:document.getElementById('detailsCount'),honey:document.getElementById('reqHoney')
 };
 var mode='request';
+// --- Form endpoint swap (security 1+4): fill BOTH values after Cloudflare deploy,
+// then the form posts to the Worker (Discord) with Turnstile instead of FormSubmit.
+// Worker URL + Turnstile SITE key are public-safe. Webhook + Turnstile SECRET
+// live only in Cloudflare secrets, never here. See cloudflare-worker/README-DEPLOY.md
+var FORM_WORKER_URL=''; // e.g. 'https://viltrumitemods-form.<subdomain>.workers.dev'
+var TURNSTILE_SITE_KEY=''; // public site key from Cloudflare Turnstile widget
+var USE_WORKER=!!FORM_WORKER_URL;
+var turnstileToken='';
+if(USE_WORKER&&TURNSTILE_SITE_KEY){
+ var ts=document.createElement('script');
+ ts.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+ ts.async=true;
+ ts.onload=function(){
+  if(window.turnstile)window.turnstile.render('#turnstileWidget',{
+   sitekey:TURNSTILE_SITE_KEY,action:'viltrumite_form',theme:'dark',
+   callback:function(t){turnstileToken=t;},
+   'expired-callback':function(){turnstileToken='';},
+   'error-callback':function(){turnstileToken='';}
+  });
+ };
+ document.head.appendChild(ts);
+}
 var config={
  request:{
   title:'Request a Mod',
@@ -610,6 +640,7 @@ form.addEventListener('submit',async function(e){
   submitted_at:new Date().toISOString(),
   request_id:'VM-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase(),
   _honey:els.honey.value,
+  turnstile_token:turnstileToken,
   _subject:'['+c.subjectPrefix+'] '+els.game.value.trim()+' — '+els.summary.value.trim(),
   _template:'table'
  };
@@ -619,7 +650,7 @@ form.addEventListener('submit',async function(e){
  var controller=('AbortController' in window)?new AbortController():null;
  var timer=controller?setTimeout(function(){controller.abort();},15000):null;
  try{
-  var response=await fetch('https://formsubmit.co/ajax/keagan.downey25@gmail.com',{
+  var response=await fetch(USE_WORKER?FORM_WORKER_URL:'https://formsubmit.co/ajax/keagan.downey25@gmail.com',{
    method:'POST',
    headers:{'Content-Type':'application/json','Accept':'application/json'},
    body:JSON.stringify(data),
@@ -637,12 +668,16 @@ form.addEventListener('submit',async function(e){
    'Summary: '+data.summary,'','Details:',data.details
   ].join('\n');
   els.status.className='show failure';
-  els.status.innerHTML='Direct send failed — your text is still in the form. <a href="mailto:keagan.downey25@gmail.com?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body)+'">Tap here to send it by email instead</a>.';
+  els.status.innerHTML=USE_WORKER
+   ?'Direct send failed — your text is still in the form. Please try again in a minute, or reach ViltrumiteMods on <a href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord</a> and quote Request ID '+data.request_id+'.'
+   :'Direct send failed — your text is still in the form. <a href="mailto:keagan.downey25@gmail.com?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body)+'">Tap here to send it by email instead</a>.';
   els.status.focus();
  }finally{
   if(timer)clearTimeout(timer);
   els.submit.disabled=false;
   els.submit.textContent=config[mode].submit;
+  turnstileToken='';
+  if(window.turnstile&&USE_WORKER){try{window.turnstile.reset();}catch(e){}}
  }
 });
 })();
