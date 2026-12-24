@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViltrumiteMods — Mod Requests</title>
+<meta name="description" content="Request a game mod from ViltrumiteMods. Creator of the God-Emperor Empire RimWorld 1.7 collection and Ajax Fixes. Think. Request. Conquer.">
+<meta property="og:title" content="ViltrumiteMods — Mod Requests">
+<meta property="og:description" content="Request a mod for any game. Support mod creation on Ko-fi.">
+<meta property="og:image" content="cover.png">
+<link rel="icon" href="avatar.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#8b0000;--red2:#c1121f;--gold:#d4af37;--gold2:#f5d76e;--bg:#0d0d0f;--card:#17171c;--text:#f5f0e6;--muted:#b8b0a0;--border:#3a2f1a}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--gold2)}
+.hero{position:relative;text-align:center;padding:0 16px 32px;background:linear-gradient(180deg,#2a0000,var(--bg))}
+.hero img.cover{width:100%;max-width:960px;aspect-ratio:16/7;object-fit:cover;border-radius:0 0 16px 16px;border:1px solid var(--border);border-top:none;display:block;margin:0 auto}
+.hero img.avatar{width:110px;height:110px;border-radius:50%;border:3px solid var(--gold);margin:-55px auto 12px;display:block;position:relative;background:#000;object-fit:cover}
+h1{font-size:clamp(28px,6vw,44px);letter-spacing:2px;color:var(--gold2);text-transform:uppercase}
+.tagline{color:var(--muted);margin:6px auto 18px;max-width:640px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;margin:4px;min-height:48px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#b8860b);color:#1a1200}
+.btn-red{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;border:1px solid var(--gold)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold2)}
+main{max-width:820px;margin:0 auto;padding:8px 16px 48px}
+section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin:20px 0}
+h2{color:var(--gold2);margin-bottom:12px;font-size:22px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#0f0f13;color:var(--text);font-size:16px}
+textarea{min-height:120px;resize:vertical}
+button.submit{width:100%;padding:14px;margin-top:18px;border:none;border-radius:999px;background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;font-size:17px;font-weight:800;cursor:pointer;min-height:52px}
+#status{margin-top:12px;text-align:center;font-weight:600}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--border);border-radius:12px;padding:16px;background:#101016}
+.card h3{color:var(--gold2);margin-bottom:6px}
+footer{text-align:center;color:var(--muted);padding:24px 16px 40px;font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero">
+<img class="cover" src="cover.png" alt="ViltrumiteMods banner">
+<img class="avatar" src="avatar.png" alt="ViltrumiteMods avatar">
+<h1>ViltrumiteMods</h1>
+<p class="tagline">I make and fix game mods. Creator of the God-Emperor Empire RimWorld 1.7 mega collection (196 mods) and Ajax Fixes. Request a mod for any game.<br><strong>Think. Request. Conquer.</strong></p>
+<a class="btn btn-red" href="#request">🎮 Request a Mod</a>
+<a class="btn btn-gold" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
+</header>
+<main>
+<section class="cards" style="background:none;border:none;padding:0">
+<div class="card"><h3>👑 God-Emperor Empire</h3><p>RimWorld 1.7 mega collection — 196 mods, god-emperor empire play, chill not hyper-realistic.</p><p><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3860249111" target="_blank" rel="noopener">View collection on Steam →</a></p></div>
+<div class="card"><h3>🔧 Ajax Fixes</h3><p>Patch mod made solely for the God-Emperor Empire modlist. Load last, XML only, no code.</p><p><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3861995749" target="_blank" rel="noopener">View Ajax Fixes on Steam →</a></p></div>
+</section>
+
+<section id="request">
+<h2>🎮 Request a Mod</h2>
+<p>Pitch your idea for any game — RimWorld, Arma, whatever you're playing. Supporters get priority.</p>
+<form id="reqForm">
+<label for="name">Your name / Steam name</label>
+<input id="name" name="name" required maxlength="80" autocomplete="name">
+<label for="game">Game</label>
+<input id="game" name="game" required maxlength="80" placeholder="e.g. RimWorld 1.7">
+<label for="idea">Mod idea (one line)</label>
+<input id="idea" name="idea" required maxlength="160" placeholder="e.g. Prisoners auto-haul to storage">
+<label for="type">Type</label>
+<select id="type" name="type">
+<option>New mod</option><option>Fix / patch</option><option>Collection / modlist</option><option>Other</option>
+</select>
+<label for="details">Details</label>
+<textarea id="details" name="details" maxlength="3000" placeholder="How should it work? Any examples or links?"></textarea>
+<button class="submit" type="submit">Send Mod Request</button>
+<p id="status" role="status"></p>
+</form>
+</section>
+
+<section>
+<h2>☕ Support My Mods</h2>
+<p>Every coffee goes into mod creation, testing, and keeping collections updated and error-free.</p>
+<p style="margin-top:12px"><a class="btn btn-gold" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Support on Ko-fi</a></p>
+</section>
+</main>
+<footer>ViltrumiteMods · Think. Request. Conquer.</footer>
+<script>
+document.getElementById('reqForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var f=e.target, s=document.getElementById('status');
+  var data={name:f.name.value.trim(),game:f.game.value.trim(),idea:f.idea.value.trim(),type:f.type.value,details:f.details.value.trim(),
+    _subject:'Mod Request: '+f.game.value.trim()+' — '+f.idea.value.trim()};
+  s.textContent='Sending…';
+  try{
+    var r=await fetch('https://formsubmit.co/ajax/keagan.downey25@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    if(!r.ok) throw new Error('send failed');
+    s.textContent='✅ Request sent! Thanks — supporters get priority.';
+    f.reset();
+  }catch(err){
+    var body=encodeURIComponent('Name: '+data.name+'\nGame: '+data.game+'\nIdea: '+data.idea+'\nType: '+data.type+'\n\n'+data.details);
+    s.innerHTML='Direct send failed — <a href="mailto:keagan.downey25@gmail.com?subject='+encodeURIComponent(data._subject)+'&body='+body+'">tap here to send by email instead</a>.';
+  }
+});
+</script>
+</body>
+</html>
