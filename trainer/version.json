@@ -1,7 +1,7 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "572136a38d1573783f8be99d332ae235218f899c434dfa001ad964edf6479ace",
-  "notes": "Per-game cheat tables auto-load on Attach, big ON/OFF toggles + F-keys, guided toggle slots, fiery art borders. No account."
+  "sha256": "59feb7799fe814a2edfb85294d655d2a1566223f5de8a1c82a7ab4b6c13fcadb",
+  "notes": "Dashboard matching the ViltrumiteMods artwork: custom filigree border, splash artwork, nav sidebar, stat cards, status rail. No account."
 }
