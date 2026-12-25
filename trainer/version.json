@@ -1,7 +1,7 @@
 {
-  "version": "0.5.1",
+  "version": "0.6.0",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "21202a1390a6e24ffaf61857f44b8ba656a5351ec7e58c40be41f2c9f3819cea",
-  "notes": "Clean dashboard: dot/diamond ornament removed, smooth gold/crimson gradient rules, tidy fitted layout at every resolution, scrollable columns, clean splash, Suggestions tab to the mod site and Support tab to Ko-fi. No account."
+  "sha256": "e729c608bfc32d66f9b5fc7cdc02e47da141ba7ddd9e7df449efb734adbfb397",
+  "notes": "WIP ground-up interface: one screen, no scrollbars, nothing to scroll (lists page with arrows), scales to 8K with hi-res art, taskbar icon fixed, per-game catered toggle repo (RimWorld, Total War and more). Patch-notes cover art kept. Suggestions + Support tabs. No account."
 }
