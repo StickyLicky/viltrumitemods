@@ -1,7 +1,7 @@
 {
-  "version": "0.6.0",
+  "version": "0.6.2",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "e729c608bfc32d66f9b5fc7cdc02e47da141ba7ddd9e7df449efb734adbfb397",
-  "notes": "WIP ground-up interface: one screen, no scrollbars, nothing to scroll (lists page with arrows), scales to 8K with hi-res art, taskbar icon fixed, per-game catered toggle repo (RimWorld, Total War and more). Patch-notes cover art kept. Suggestions + Support tabs. No account."
+  "sha256": "516cad88b857d22352b91be11972a51e3a01f19ee8903e05a635081c4db9fc01",
+  "notes": "WIP icon header + per-game cheats: custom shield-and-crowned-V icon top-left replacing the text logo, WeMod-style 11 catered cheats per known game with categories and F-keys, cleaner labels. One screen, no scrollbars. Patch-notes cover art kept. Suggestions + Support tabs. No account."
 }
