@@ -2,15 +2,16 @@
 
 Think. Request. Conquer.
 
-ViltrumiteMods is home to the God-Emperor Empire collection for RimWorld 1.7, Ajax Fixes, Ajax's Cheat Menu, and a set of mods for Total War: THREE KINGDOMS.
+ViltrumiteMods is home to the God-Emperor Empire collection for RimWorld 1.7, Ajax Fixes, Ajax's Cheat Menu, Imperial Decrees, and a set of mods for Total War: THREE KINGDOMS.
 
 ## RimWorld 1.7 — God-Emperor Empire
 
-**203 active** — 197 collection items + Core and 5 DLC. God-emperor empire play with prisoners, automation, genetics, hospitals, prisons and major quality-of-life improvements, kept chill rather than hyper-realistic.
+**204 active** — 198 collection items + Core and 5 DLC. God-emperor empire play with prisoners, automation, genetics, hospitals, prisons and major quality-of-life improvements, kept chill rather than hyper-realistic.
 
 - [God-Emperor Empire collection on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860249111)
 - [Ajax Fixes on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861995749) — the dedicated patch mod for the collection; load it last.
 - [Ajax's Cheat Menu on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862765640) — an imperial dev console with Spawn, Pawns, Pawn+, God, World, Kits and Favs tabs. It recognises installed mods and also works standalone with Core and the 5 DLC.
+- [Imperial Decrees on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3863584736) — eight colony decrees with costs, consequences and per-colony cooldowns. RimWorld 1.7, Core only, no Harmony.
 
 Every mod in the collection belongs to its respective author, with full credits on the mod site.
 
