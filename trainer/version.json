@@ -1,7 +1,7 @@
 {
-  "version": "0.7.2",
+  "version": "0.7.3",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "a34c49aa068f24a0790610076fe47a5603d8365798322cb526133a26371309cb",
-  "notes": "BETA v0.7.2 Blood Moon Dojo. Completely free, no account or sign-in ever. Work in progress, not a finished public release. Fixes the update relaunch Python DLL load error: stable per-user runtime folder, longer settle and launch retry after updating. Check updates: HTTPS-only, SHA-256 verified before install, previous version backed up for rollback. No admin prompt, no telemetry."
+  "sha256": "67b23f41e7e97cb98beb425456362722324e2fa0d3552d34fd1577e7c5186b94",
+  "notes": "BETA v0.7.3 Blood Moon Dojo. Completely free, no account or sign-in ever. Work in progress, not a finished public release. Fixes the first-launch-after-update Python DLL load error for real: the updater now clears inherited PyInstaller bootloader variables that pointed the relaunched trainer at the old version's deleted extraction folder. Stable per-user runtime folder, longer settle and launch retry kept. Check updates: HTTPS-only, SHA-256 verified before install, previous version backed up for rollback. No admin prompt, no telemetry."
 }
