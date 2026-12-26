@@ -1,7 +1,7 @@
 {
-  "version": "0.7.0",
+  "version": "0.7.1",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "d216f88cf039cd3c8aeaecb3558246d862ae98905ea139bbf6281826c0ef7959",
-  "notes": "BETA v0.7.0 Blood Moon Dojo. Completely free, no account or sign-in ever. Work in progress, not a finished public release. Layered engine: verified tables, signature scan, pointer chains, engine detection; value search is Advanced-only. Check updates: HTTPS-only, SHA-256 verified before install, previous version backed up for rollback. No admin prompt, no telemetry."
+  "sha256": "d8ad5eed7652be68c602030ba658c70ff24fc0f32de784e7d9faa274ba1ee594",
+  "notes": "BETA v0.7.1 Blood Moon Dojo. Completely free, no account or sign-in ever. Work in progress, not a finished public release. Layered engine: verified tables, signature scan, pointer chains, engine detection; value search is Advanced-only. Check updates: HTTPS-only, SHA-256 verified before install, previous version backed up for rollback. No admin prompt, no telemetry."
 }
