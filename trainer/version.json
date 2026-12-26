@@ -1,7 +1,7 @@
 {
-  "version": "0.8.1",
+  "version": "0.8.2",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "f788e7bc3b0be1865356c9ac5e214b3689f9556deb3f7c9d3aeea1c97d51fcef",
-  "notes": "BETA v0.8.1 expanded cheat library: 24 catered options per supported game across Player/Resources/Combat/World/QoL/Debug, search and category filters, value controls, verified-live vs honest N/A FIND counts. Completely free, no account or sign-in ever. Single-player/offline only; anti-cheat refused, no online cheats designed. Auto-detects and auto-attaches; only that game's cheats load. Check updates: HTTPS-only, SHA-256 verified before install, previous version backed up for rollback. No admin prompt, no telemetry."
+  "sha256": "ab166e49937c490b779573b168ecab963a27589c28d6be5e711e1734f31f30e9",
+  "notes": "BETA v0.8.2 expanded cheat library + auto-update restart fix: 24 catered options per supported game across Player/Resources/Combat/World/QoL/Debug, search and category filters, value controls, verified-live vs honest N/A FIND counts. Completely free, no account or sign-in ever. Single-player/offline only; anti-cheat refused, no online cheats designed. Auto-detects and auto-attaches; only that game's cheats load. Check updates: HTTPS-only, SHA-256 verified before install, previous version backed up for rollback. No admin prompt, no telemetry."
 }
