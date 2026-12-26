@@ -1,7 +1,7 @@
 {
-  "version": "0.7.3",
+  "version": "0.7.4",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "67b23f41e7e97cb98beb425456362722324e2fa0d3552d34fd1577e7c5186b94",
-  "notes": "BETA v0.7.3 Blood Moon Dojo. Completely free, no account or sign-in ever. Work in progress, not a finished public release. Fixes the first-launch-after-update Python DLL load error for real: the updater now clears inherited PyInstaller bootloader variables that pointed the relaunched trainer at the old version's deleted extraction folder. Stable per-user runtime folder, longer settle and launch retry kept. Check updates: HTTPS-only, SHA-256 verified before install, previous version backed up for rollback. No admin prompt, no telemetry."
+  "sha256": "da0346ff761996e39d2434395cf2c849b8ee4446db7a4f67f130aed08177cd32",
+  "notes": "BETA v0.7.4 Blood Moon Dojo. Completely free, no account or sign-in ever. Work in progress, not a finished public release. Advanced find-a-value now reliably opens in front, centred on the trainer: clicking an unavailable (N/A) cheat or pressing its F-key opens Advanced FIND for that cheat instead of doing nothing. Value search proven in RimWorld (Find, change the stack in game, Narrow, Add cheat; Silver x500 changed to x750 in a test colony). Check updates: HTTPS-only, SHA-256 verified before install, previous version backed up for rollback. No admin prompt, no telemetry."
 }
