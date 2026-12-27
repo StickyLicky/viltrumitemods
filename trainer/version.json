@@ -1,7 +1,7 @@
 {
-  "version": "0.8.14",
+  "version": "0.8.15",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "5fddd30251b06c37451fbcf3885b47b4339277eec2854e9bde797c4156e8feec",
-  "notes": "BETA v0.8.14: Cheat reliability upgrade - signature (with fallbacks), pointer and module recipes re-verify live on attach and via Revalidate; per-game profiles merge over catered slots with game-build fingerprint; community .CT/.json tables import in-trainer (AOB recipes extracted, scripts never run); Guided Finder scans plausible value types and narrows by exact value or increased/decreased/changed; writes read-back verified; stale saved raw addresses never trusted (SAVED RE-FIND). Honest VERIFIED tiers, no fake guarantee - game updates/anti-cheat can break recipes. Online/multiplayer hard block, splash Agree, every Steam game catalogued, 24 honest options each. Free, no account, single-player only. HTTPS-only SHA-256 verified updates with rollback."
+  "sha256": "6859c8dc772dcc56b45ad21a1f25f6146e3c25257cf8a6a554fae98d7876f1d2",
+  "notes": "BETA v0.8.15: Auto-grab fix (auto-attach behind the game window, hotkey duplicates fixed) plus v0.8.14 cheat reliability upgrade - signature (with fallbacks), pointer and module recipes re-verify live on attach and via Revalidate; per-game profiles merge over catered slots with game-build fingerprint; community .CT/.json tables import in-trainer (AOB recipes extracted, scripts never run); Guided Finder scans plausible value types and narrows by exact value or increased/decreased/changed; writes read-back verified; stale saved raw addresses never trusted (SAVED RE-FIND). Honest VERIFIED tiers, no fake guarantee - game updates/anti-cheat can break recipes. Online/multiplayer hard block, splash Agree, every Steam game catalogued, 24 honest options each. Free, no account, single-player only. HTTPS-only SHA-256 verified updates with rollback."
 }
