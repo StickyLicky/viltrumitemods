@@ -1,7 +1,7 @@
 {
-  "version": "0.8.24",
+  "version": "0.8.25",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "65101b46d2b13384fc00d0237f46385d1f09f8f7767295ed67c99856f02c0f2a",
-  "notes": "BETA v0.8.24: Native in-game overlay stays topmost over borderless/windowed gameplay (hotkey show/hide, fitted rows; exclusive fullscreen needs borderless). Research/write safety: plausibility gate before any write, drift-only freeze auto-stop, Guided Finder hard cap/timeout, no UI bunching. Full audit: classic guard parity, online denylist + fail-closed anti-cheat recheck, import safety, background errors surfaced, update swap SHA-256 verified. Free, no account, single-player only."
+  "sha256": "0a3f847c74bda667aae90caac09d373efc317e26a051980dd71963609d904236",
+  "notes": "BETA v0.8.25: Overwolf-style Minimal Glass takeover overlay inside the game window only (auto-hide alt-tab/other exe, F10/Esc), dot-only status, quantity slider+exact Set vs Freeze for item/resource cheats, master hotkey suspend, foreground-only hotkeys, per-game overlay kill switch, undo original value. Errors fixed: overlay clutter/top text and repeated N/A FIND row text removed (dot-only status), overlay leaking over other windows fixed (game-bound, alt-tab auto-hide), missing item quantity control added, quantity default snap (99,999->100,000) fixed, partial row/footer overlap fixed, category pill clutter fixed, dashboard quantity column/dot colours fixed, hotkeys firing outside game fixed. Guided Finder and online hard block unchanged. Free, no account, single-player only."
 }
