@@ -1,7 +1,7 @@
 {
-  "version": "0.8.25",
+  "version": "0.8.26",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "0a3f847c74bda667aae90caac09d373efc317e26a051980dd71963609d904236",
-  "notes": "BETA v0.8.25: Overwolf-style Minimal Glass takeover overlay inside the game window only (auto-hide alt-tab/other exe, F10/Esc), dot-only status, quantity slider+exact Set vs Freeze for item/resource cheats, master hotkey suspend, foreground-only hotkeys, per-game overlay kill switch, undo original value. Errors fixed: overlay clutter/top text and repeated N/A FIND row text removed (dot-only status), overlay leaking over other windows fixed (game-bound, alt-tab auto-hide), missing item quantity control added, quantity default snap (99,999->100,000) fixed, partial row/footer overlap fixed, category pill clutter fixed, dashboard quantity column/dot colours fixed, hotkeys firing outside game fixed. Guided Finder and online hard block unchanged. Free, no account, single-player only."
+  "sha256": "74aa0fa967a1c2363570109989eab91c9dd4c7b57086f0e78894d9851140afb9",
+  "notes": "BETA v0.8.26: Movable + pinned overlay that fits every resolution (drag header inside game window, Pin saves per game+resolution, Reset default corner, scales 1024x640 to 3440x1440 ultrawide), opacity slider/steppers 35-100% saved per game, Trainer button returns to dashboard, game-bound alt-tab hide F10/Esc. Errors fixed (full trainer audit): rapid overlay commands could be lost (now queued in order); stale overlay command replayed on startup; click-outside/Trainer flicker re-show; typing in overlay search could fire cheat hotkeys; gate Install failure left buttons disabled dead; classic scan/attach/update failure same bug; gate resize cursor crash; classic table label truncation; process list crash off-Windows. Quantity/Guided Finder/online block unchanged; live quantity still needs Guided Finder-proven value in loaded colony. Free, no account, single-player only."
 }
