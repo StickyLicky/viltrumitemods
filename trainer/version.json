@@ -1,7 +1,7 @@
 {
-  "version": "0.8.22",
+  "version": "0.8.23",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "79ff2a9bb565c44efc9770cba301fe077e11b8f45add083c8bdcbb373390caaf",
-  "notes": "BETA v0.8.22: Splash fit fix - taller Blood Moon titlebar, subtitle never clipped; native Agree gate wears the dashboard Blood Moon frameless border/titlebar with corner accents and fitted panel/buttons. Native pre-WebView gate, external supervisor fresh-profile relaunch and classic fallback unchanged. Duplicate sidebar heading + GOD-EMPEROR MODE removed. Auto-grab, custom hotkeys every cheat, toggle buttons, cheat reliability, honest verified tiers, online hard block. Free, no account, single-player only. HTTPS SHA-256 verified updates."
+  "sha256": "4f3106614b724511e8fa124df414072acbd46a019e8008191aba0b3925ab4a23",
+  "notes": "BETA v0.8.23: Native in-game overlay stays topmost over borderless/windowed gameplay (hotkey show/hide, fitted rows; exclusive fullscreen needs borderless). Research/write safety: plausibility gate before any write, drift-only freeze auto-stop, Guided Finder hard cap/timeout, no UI bunching. Full audit: classic guard parity, online denylist + fail-closed anti-cheat recheck, import safety, background errors surfaced, update swap SHA-256 verified. Free, no account, single-player only."
 }
