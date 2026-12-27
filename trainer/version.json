@@ -1,7 +1,7 @@
 {
-  "version": "0.8.5",
+  "version": "0.8.7",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "02906cf810e012a91371233e840bed7f5e6b413b8ff38785dfada06cee9e53eb",
-  "notes": "BETA v0.8.5: personalised frameless Blood Moon titlebar/border with custom minimise/maximise/close, drag, double-click maximise, edge/corner resize; optimised lighter artwork and render-only-when-changed dashboard. Fixed toggles, aligned text, no overlap/clipping/scrollbars, honest verified vs N/A FIND counts. 24 catered options per supported game. Completely free, no account. Single-player/offline only; anti-cheat refused. Check updates: HTTPS-only, SHA-256 verified, rollback backup. No admin, no telemetry."
+  "sha256": "0489012307e73ec2550613d825122cd06004620de6850d409f9275f26400a57b",
+  "notes": "BETA v0.8.7: polish pass - borders/corner accents corrected at every size, Cheats/Settings/Library fitted at minimum window size with no overlapping/clipped rows, concise status line. Includes v0.8.6: window controls fixed (maximise fills work area, never covers taskbar; exact restore; whole-titlebar drag; all-edge resize). Splash single-player warning with explicit Agree - Check Updates works before agreeing. Using cheats online is against the use of this trainer: online/multiplayer/anti-cheat hard block. Every installed Steam game catalogued in Library (covers/search/sort/favourites) with 24 honest options each, N/A FIND until verified. Hotkey rebinding, fitted overlay, changelog, error-log viewer + report, applied settings (auto-attach/update-on-launch/start-minimised/always-on-top/opacity), auto-attach/detach. Free, no account. Single-player/offline only. Check updates: HTTPS-only, SHA-256 verified, rollback."
 }
