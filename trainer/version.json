@@ -1,7 +1,7 @@
 {
-  "version": "0.8.7",
+  "version": "0.8.8",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "0489012307e73ec2550613d825122cd06004620de6850d409f9275f26400a57b",
-  "notes": "BETA v0.8.7: polish pass - borders/corner accents corrected at every size, Cheats/Settings/Library fitted at minimum window size with no overlapping/clipped rows, concise status line. Includes v0.8.6: window controls fixed (maximise fills work area, never covers taskbar; exact restore; whole-titlebar drag; all-edge resize). Splash single-player warning with explicit Agree - Check Updates works before agreeing. Using cheats online is against the use of this trainer: online/multiplayer/anti-cheat hard block. Every installed Steam game catalogued in Library (covers/search/sort/favourites) with 24 honest options each, N/A FIND until verified. Hotkey rebinding, fitted overlay, changelog, error-log viewer + report, applied settings (auto-attach/update-on-launch/start-minimised/always-on-top/opacity), auto-attach/detach. Free, no account. Single-player/offline only. Check updates: HTTPS-only, SHA-256 verified, rollback."
+  "sha256": "8d41dbcd5a480e8612ba2ba477b3d79d3b71f980ce91c38bd766906961d39a87",
+  "notes": "BETA v0.8.8: performance fix - coalesced drag/resize (no lag/rubber-banding), clicks never dropped while checking updates or scanning, early clicks queue instead of a type error, lighter background polling, only changed panels re-render. Includes splash single-player Agree (Check Updates works before agreeing), online/multiplayer hard block, every installed Steam game in Library with 24 honest options each. Free, no account. Single-player/offline only. Check updates: HTTPS-only, SHA-256 verified, rollback."
 }
