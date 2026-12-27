@@ -1,7 +1,7 @@
 {
-  "version": "0.8.9",
+  "version": "0.8.10",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "10bc20c1abe0ce41bf746d0dda74072a985a6f77cb9d321cf2d95a06eb111e6b",
-  "notes": "BETA v0.8.9: titlebar cleaned up - slogan pill removed, personalised Blood Moon border and window controls unchanged. Includes performance fix (coalesced drag/resize, clicks never dropped, type-error hardening), splash single-player Agree (Check Updates works before agreeing), online/multiplayer hard block, every installed Steam game in Library with 24 honest options each. Free, no account. Single-player/offline only. Check updates: HTTPS-only, SHA-256 verified, rollback."
+  "sha256": "d8885d765949b83169f8670ac7397818381e3fee84880ffe7b3eaf5a1321ba36",
+  "notes": "BETA v0.8.10: bridge fix - Check Updates and every button now wait until the exact bridge function is ready, so an early click after launch cannot report bridge lost. Titlebar slogan pill removed. Includes performance fix (coalesced drag/resize, clicks never dropped, type-error hardening), splash single-player Agree (Check Updates works before agreeing), online/multiplayer hard block, every installed Steam game in Library with 24 honest options each. Free, no account. Single-player/offline only. Check updates: HTTPS-only, SHA-256 verified, rollback."
 }
