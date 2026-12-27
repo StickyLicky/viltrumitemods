@@ -1,7 +1,7 @@
 {
-  "version": "0.8.13",
+  "version": "0.8.14",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "ff3e45b7980e22730de65cd5be01cad397e07c269c5a3f1068526bef3c950c30",
-  "notes": "BETA v0.8.13: Freeze fix: game scan, update check, attach and Advanced FIND run on background threads so no button can stall the window. Fullscreen/maximise fixed. Check Updates clearly tells you when you are on the current version. Titlebar slogan pill removed. Includes performance fix (coalesced drag/resize, clicks never dropped, type-error hardening), splash single-player Agree (Check Updates works before agreeing), online/multiplayer hard block, every installed Steam game in Library with 24 honest options each. Free, no account. Single-player/offline only. Check updates: HTTPS-only, SHA-256 verified, rollback."
+  "sha256": "5fddd30251b06c37451fbcf3885b47b4339277eec2854e9bde797c4156e8feec",
+  "notes": "BETA v0.8.14: Cheat reliability upgrade - signature (with fallbacks), pointer and module recipes re-verify live on attach and via Revalidate; per-game profiles merge over catered slots with game-build fingerprint; community .CT/.json tables import in-trainer (AOB recipes extracted, scripts never run); Guided Finder scans plausible value types and narrows by exact value or increased/decreased/changed; writes read-back verified; stale saved raw addresses never trusted (SAVED RE-FIND). Honest VERIFIED tiers, no fake guarantee - game updates/anti-cheat can break recipes. Online/multiplayer hard block, splash Agree, every Steam game catalogued, 24 honest options each. Free, no account, single-player only. HTTPS-only SHA-256 verified updates with rollback."
 }
