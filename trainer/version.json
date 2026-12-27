@@ -1,7 +1,7 @@
 {
-  "version": "0.8.11",
+  "version": "0.8.12",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "277b411ad086d0342f3765169d87ae80de06d2f5a8085effadb0b061a5455754",
-  "notes": "BETA v0.8.11: Check Updates now clearly tells you when you are on the current version. Bridge clicks retry and queue instead of reporting bridge lost, a manual click during the launch check queues a fresh check, and opening the trainer twice focuses the running window instead of spawning a second bridge. Titlebar slogan pill removed. Includes performance fix (coalesced drag/resize, clicks never dropped, type-error hardening), splash single-player Agree (Check Updates works before agreeing), online/multiplayer hard block, every installed Steam game in Library with 24 honest options each. Free, no account. Single-player/offline only. Check updates: HTTPS-only, SHA-256 verified, rollback."
+  "sha256": "75d9b26b40165b868dfd1a1a8c20232c166c2792bb70aa1e4cf251f2b9942e3d",
+  "notes": "BETA v0.8.12: Fullscreen/maximise fixed and lag/freeze fix: window controls run on the UI thread, background game scan refreshes off-thread and never blocks clicks, ticks never overlap. Check Updates clearly tells you when you are on the current version. Titlebar slogan pill removed. Includes performance fix (coalesced drag/resize, clicks never dropped, type-error hardening), splash single-player Agree (Check Updates works before agreeing), online/multiplayer hard block, every installed Steam game in Library with 24 honest options each. Free, no account. Single-player/offline only. Check updates: HTTPS-only, SHA-256 verified, rollback."
 }
