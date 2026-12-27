@@ -1,7 +1,7 @@
 {
-  "version": "0.8.20",
+  "version": "0.8.21",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "855b7eda3a1f7ba92aade7c5450c5097c7d23ad3866779590d569c645f87f58d",
-  "notes": "BETA v0.8.20: Agree crash root fix - native pre-WebView Agree gate (Check Updates usable there), external supervisor kills/relaunches a hung dashboard with a fresh WebView2 profile, classic dashboard fallback instead of a dead splash, crash/exit logging. Duplicate sidebar heading + GOD-EMPEROR MODE removed. Auto-grab, custom hotkeys every cheat, toggle buttons, cheat reliability, honest verified tiers, online hard block. Free, no account, single-player only. HTTPS SHA-256 verified updates."
+  "sha256": "7653e4b2e33fb9bbb7e0ed006b310a1f837b0a3e2989c6b395c3378655b759d2",
+  "notes": "BETA v0.8.21: Splash polish - native Agree gate now wears the dashboard Blood Moon frameless border/titlebar with corner accents and fitted panel/buttons. Native pre-WebView gate, external supervisor fresh-profile relaunch and classic fallback unchanged. Duplicate sidebar heading + GOD-EMPEROR MODE removed. Auto-grab, custom hotkeys every cheat, toggle buttons, cheat reliability, honest verified tiers, online hard block. Free, no account, single-player only. HTTPS SHA-256 verified updates."
 }
