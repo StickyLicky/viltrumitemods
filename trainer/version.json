@@ -1,7 +1,7 @@
 {
-  "version": "0.8.4",
+  "version": "0.8.5",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "97e7ec75ab8e4001d2388f79e7a17b7145f42c4115a4b4eadc9937ef1189554c",
-  "notes": "BETA v0.8.4 polish: approved Blood Moon backdrop, fixed toggle alignment, aligned name/hotkey/status/action columns, no overlap, no text underneath or clipped by boxes, no scrollbars at normal or maximised sizes, honest verified vs N/A FIND counts. 24 catered options per supported game. Completely free, no account. Single-player/offline only; anti-cheat refused. Check updates: HTTPS-only, SHA-256 verified, rollback backup. No admin, no telemetry."
+  "sha256": "02906cf810e012a91371233e840bed7f5e6b413b8ff38785dfada06cee9e53eb",
+  "notes": "BETA v0.8.5: personalised frameless Blood Moon titlebar/border with custom minimise/maximise/close, drag, double-click maximise, edge/corner resize; optimised lighter artwork and render-only-when-changed dashboard. Fixed toggles, aligned text, no overlap/clipping/scrollbars, honest verified vs N/A FIND counts. 24 catered options per supported game. Completely free, no account. Single-player/offline only; anti-cheat refused. Check updates: HTTPS-only, SHA-256 verified, rollback backup. No admin, no telemetry."
 }
