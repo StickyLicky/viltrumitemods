@@ -1,7 +1,7 @@
 {
-  "version": "0.8.23",
+  "version": "0.8.24",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "4f3106614b724511e8fa124df414072acbd46a019e8008191aba0b3925ab4a23",
-  "notes": "BETA v0.8.23: Native in-game overlay stays topmost over borderless/windowed gameplay (hotkey show/hide, fitted rows; exclusive fullscreen needs borderless). Research/write safety: plausibility gate before any write, drift-only freeze auto-stop, Guided Finder hard cap/timeout, no UI bunching. Full audit: classic guard parity, online denylist + fail-closed anti-cheat recheck, import safety, background errors surfaced, update swap SHA-256 verified. Free, no account, single-player only."
+  "sha256": "65101b46d2b13384fc00d0237f46385d1f09f8f7767295ed67c99856f02c0f2a",
+  "notes": "BETA v0.8.24: Native in-game overlay stays topmost over borderless/windowed gameplay (hotkey show/hide, fitted rows; exclusive fullscreen needs borderless). Research/write safety: plausibility gate before any write, drift-only freeze auto-stop, Guided Finder hard cap/timeout, no UI bunching. Full audit: classic guard parity, online denylist + fail-closed anti-cheat recheck, import safety, background errors surfaced, update swap SHA-256 verified. Free, no account, single-player only."
 }
