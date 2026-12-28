@@ -1,7 +1,13 @@
 {
-  "version": "0.8.26",
+  "version": "0.8.27",
   "url": "https://stickylicky.github.io/viltrumitemods/",
   "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer.exe",
-  "sha256": "74aa0fa967a1c2363570109989eab91c9dd4c7b57086f0e78894d9851140afb9",
-  "notes": "BETA v0.8.26: Movable + pinned overlay that fits every resolution (drag header inside game window, Pin saves per game+resolution, Reset default corner, scales 1024x640 to 3440x1440 ultrawide), opacity slider/steppers 35-100% saved per game, Trainer button returns to dashboard, game-bound alt-tab hide F10/Esc. Errors fixed (full trainer audit): rapid overlay commands could be lost (now queued in order); stale overlay command replayed on startup; click-outside/Trainer flicker re-show; typing in overlay search could fire cheat hotkeys; gate Install failure left buttons disabled dead; classic scan/attach/update failure same bug; gate resize cursor crash; classic table label truncation; process list crash off-Windows. Quantity/Guided Finder/online block unchanged; live quantity still needs Guided Finder-proven value in loaded colony. Free, no account, single-player only."
+  "sha256": "b015b91fb2617aedc989b59312cff7611538687ff5b006bc07cf6991fe73d594",
+  "components": {
+    "setup": {
+      "download_url": "https://stickylicky.github.io/viltrumitemods/trainer/ViltrumiteTrainer-Setup.exe",
+      "sha256": "2b4c058c35012e154b78e69fc7e929553f7c733d500a691107abd38da42536b1"
+    }
+  },
+  "notes": "BETA v0.8.27: One-step updates - Check Updates now refreshes the trainer, the installed Setup/uninstaller component and version.txt in a single SHA-256-verified flow with rollback, so no second install is ever needed. First-run demo: short skippable walkthrough after Agree (never repeats unasked; replay from Settings). Per-game memory: star-pin cheats and most-used cheats per game collect under YOUR TOP PICKS, saved across launches. Send report button saves a ready-to-send report file (log + version + Windows version; no personal files, saves or clipboard) and opens the request page. Build is signing-ready but still UNSIGNED (SmartScreen may warn on first download: More info -> Run anyway). RimWorld cheats stay honest: only live-proven options show VERIFIED. Free, no account, single-player only."
 }
