@@ -1112,5 +1112,60 @@ for(var i=0;i<N;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHei
  }
 })();
 </script>
-<script>document.querySelector('.projects-btn')?.addEventListener('click',function(e){var m=this.parentElement,o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);e.stopPropagation()});document.addEventListener('click',function(){document.querySelector('.projects-menu')?.classList.remove('open')});</script></body>
+<script>document.querySelector('.projects-btn')?.addEventListener('click',function(e){var m=this.parentElement,o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);e.stopPropagation()});document.addEventListener('click',function(){document.querySelector('.projects-menu')?.classList.remove('open')});</script><style>
+.seal-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:1200;background:rgba(12,8,10,.92);border:1px solid rgba(245,215,110,.7);color:#f5d76e;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.55);display:none;align-items:center;gap:10px}
+.seal-hint.show{display:flex}
+.seal-hint button{background:none;border:none;color:#f5d76e;font-size:15px;cursor:pointer;padding:0}
+header.seal-flare .cover{animation:sealglint .9s ease}
+@keyframes sealglint{0%{filter:brightness(1)}30%{filter:brightness(1.45) saturate(1.2)}100%{filter:brightness(1)}}
+header.seal-flare img.avatar{animation:sealsplit .9s ease}
+@keyframes sealsplit{0%{box-shadow:0 0 0 3px rgba(245,215,110,.7)}35%{box-shadow:-26px 0 44px rgba(164,30,47,.85),26px 0 44px rgba(110,44,180,.85),0 0 0 3px rgba(245,215,110,.9)}100%{box-shadow:0 0 0 3px rgba(245,215,110,.7)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
+.reveal.inview{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}header.seal-flare .cover,header.seal-flare img.avatar{animation:none}}
+</style>
+<div class="seal-hint" id="seal-hint" role="note">✦ Tap the Imperial Seal in the banner — it splits for the two realms <button type="button" id="seal-hint-x" aria-label="Dismiss">✕</button></div>
+<script>
+(function(){
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var header=document.querySelector('header.hero')||document.querySelector('header');
+var seal=header?header.querySelector('img.avatar'):null;
+var hint=document.getElementById('seal-hint');
+function dismissHint(){if(hint)hint.classList.remove('show');try{localStorage.setItem('vm_seal_hint','1');}catch(e){}}
+if(hint&&seal){var seen=false;try{seen=!!localStorage.getItem('vm_seal_hint');}catch(e){}
+  if(!seen){setTimeout(function(){hint.classList.add('show');},1600);setTimeout(dismissHint,12000);}
+  var hx=document.getElementById('seal-hint-x'); if(hx)hx.addEventListener('click',dismissHint);}
+if(seal&&header){seal.style.cursor='pointer';seal.setAttribute('title','The Imperial Seal');
+  seal.addEventListener('click',function(){dismissHint();header.classList.remove('seal-flare');void header.offsetWidth;header.classList.add('seal-flare');setTimeout(function(){header.classList.remove('seal-flare');},950);});}
+/* desktop pointer parallax (mouse only, subtle) */
+if(header&&!reduced&&window.matchMedia('(pointer: fine)').matches){
+  var cover=header.querySelector('.cover');
+  header.addEventListener('mousemove',function(ev){
+    var r=header.getBoundingClientRect();var x=(ev.clientX-r.left)/r.width-.5;var y=(ev.clientY-r.top)/r.height-.5;
+    if(cover)cover.style.transform='translate('+(x*10)+'px,'+(y*8)+'px) scale(1.03)';
+    if(seal)seal.style.transform='translate('+(x*-6)+'px,'+(y*-5)+'px)';
+  });
+  header.addEventListener('mouseleave',function(){if(cover)cover.style.transform='';if(seal)seal.style.transform='';});
+}
+/* scroll reveals */
+var revealEls=document.querySelectorAll('main section, main article.card, .domain');
+if('IntersectionObserver' in window&&!reduced){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('inview');io.unobserve(en.target);}});},{threshold:.08});
+  revealEls.forEach(function(el){el.classList.add('reveal');io.observe(el);});
+}else{revealEls.forEach(function(el){el.classList.add('inview');});}
+/* count-up hero stats */
+function countUp(el){
+  var target=parseFloat(el.getAttribute('data-count'));if(isNaN(target))return;
+  if(reduced){el.textContent=el.getAttribute('data-count');return;}
+  var start=null,dur=1100;
+  function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);el.textContent=Math.round(target*p);if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+var statNums=document.querySelectorAll('.stat b');
+statNums.forEach(function(b){var v=b.textContent.trim();if(/^\d+$/.test(v)){b.setAttribute('data-count',v);}});
+if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){countUp(en.target);io2.unobserve(en.target);}});},{threshold:.4});
+  statNums.forEach(function(b){if(b.hasAttribute('data-count'))io2.observe(b);});
+}else{statNums.forEach(countUp);}
+})();
+</script>
+</body>
 </html>
