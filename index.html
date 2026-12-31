@@ -1374,5 +1374,11 @@ body{padding-bottom:0}
 <script>
 document.querySelectorAll('[data-flip]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();var c=b.closest('.flip-card');if(c)c.classList.toggle('flipped');});});
 </script>
+<style>
+#projects .cards{max-width:520px;margin-left:auto;margin-right:auto}
+#projects .card img{max-height:190px;object-fit:cover;width:100%}
+#projects .card{box-shadow:none}
+#projects h2{font-size:clamp(20px,2.6vw,27px)}
+</style>
 </body>
 </html>
