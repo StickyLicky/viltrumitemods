@@ -1672,5 +1672,15 @@ if(window.VMStats&&window.VMStats.ready){window.VMStats.ready.then(function(){if
 apply();
 })();
 </script>
+
+<style>
+/* Dynastic Warp follow-up: the tester strip was absolutely positioned over the
+   old raster cover; with the cover retired it returns to normal flow under the hero. */
+header.hero .tester-strip{position:relative!important;left:auto;top:auto;transform:none!important;width:auto;max-width:1040px;margin:22px auto 4px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);padding:0;background:linear-gradient(120deg,#140826,#2a0d2e 58%,#47101f);border:1px solid rgba(255,209,102,.6);border-radius:22px;backdrop-filter:none}
+header.hero .tester-strip::after{display:none}
+header.hero .tester-strip .tester-art{position:static;opacity:1;min-height:248px;height:100%;object-position:58% 50%;filter:none}
+header.hero .tester-strip .tester-copy{padding:26px 28px;max-width:none}
+@media(max-width:760px){header.hero .tester-strip{grid-template-columns:1fr}header.hero .tester-strip .tester-art{order:-1;min-height:154px;height:154px}}
+</style>
 </body>
 </html>
