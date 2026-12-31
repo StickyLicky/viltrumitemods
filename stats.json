@@ -1,0 +1,36 @@
+{
+ "updated": "2026-12-31T18:58:09.632967+11:00",
+ "items": 31,
+ "totals": {
+  "subscriptions": 8651,
+  "views": 52993,
+  "favorited": 871
+ },
+ "top5": [
+  {
+   "id": "3436008826",
+   "name": "x2 Unit Size",
+   "subs": 2366
+  },
+  {
+   "id": "3435506054",
+   "name": "Red Cliffs",
+   "subs": 2365
+  },
+  {
+   "id": "3437077292",
+   "name": "One Turn Reforms",
+   "subs": 1314
+  },
+  {
+   "id": "3440337990",
+   "name": "Routing Units Are Vulnerable",
+   "subs": 453
+  },
+  {
+   "id": "3440338155",
+   "name": "Generals Death Impacts Battles",
+   "subs": 323
+  }
+ ]
+}
