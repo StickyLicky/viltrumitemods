@@ -1585,8 +1585,8 @@ var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','D
 function fmt(n){return Number(n).toLocaleString('en-AU');}
 function fmtDate(iso){if(!iso)return null;var d=new Date(iso);if(isNaN(d))return null;return d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+' '+d.getUTCFullYear();}
 function steamId(card){
-  var a=card.querySelector('a[href*="filedetails/?id="]');
-  if(!a)return null;var m=/[?&]id=(\d+)/.exec(a.getAttribute('href'));return m?m[1]:null;
+  var a=card.querySelector('a[href*="filedetails/?id="],a[href*="/go/"]');
+  if(!a)return null;var h=a.getAttribute('href');var m=/[?&]id=(\d+)/.exec(h)||/\/go\/(\d+)/.exec(h);return m?m[1]:null;
 }
 function render(perItem){
   if(!perItem)return;
