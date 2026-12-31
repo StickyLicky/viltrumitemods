@@ -1258,5 +1258,20 @@ if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(e
 }else{statNums.forEach(countUp);}
 })();
 </script>
+<style>
+.actionbar{display:none}
+@media(max-width:760px){
+.actionbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:1100;gap:10px}
+.actionbar a{flex:1;text-align:center;padding:13px 8px;border-radius:999px;font-weight:800;font-size:14.5px;text-decoration:none;border:1px solid rgba(245,215,110,.65);box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.actionbar .ab-kofi{background:linear-gradient(180deg,#e8b93c,#b8860b);color:#1a1206}
+.actionbar .ab-discord{background:linear-gradient(180deg,#8a1420,#5c0a12);color:#fff}
+body{padding-bottom:0}
+}
+</style>
+<div class="actionbar" aria-label="Quick support links">
+<a class="ab-kofi" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
+<a class="ab-discord" href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">💬 Join Discord</a>
+</div>
+<style>@media(max-width:760px){#ambientToggle{bottom:calc(84px + env(safe-area-inset-bottom))!important;z-index:1099!important}}</style>
 </body>
 </html>
