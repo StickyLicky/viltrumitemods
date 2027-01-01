@@ -523,7 +523,7 @@ requestAnimationFrame(tick);
 </div>
 <script>
 (function(){
-var target=new Date('2027-01-03T00:00:00+11:00').getTime();
+var target=new Date('2027-01-03T00:00:00-05:00').getTime();
 var els={};document.querySelectorAll('[data-cd]').forEach(function(e){els[e.getAttribute('data-cd')]=e;});
 function tick(){
   var diff=target-Date.now();
