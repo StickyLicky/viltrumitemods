@@ -1297,6 +1297,23 @@ var LIVE='https://viltrumitemods-stats.viltrumitemods.workers.dev/';function loa
 </div>
 </section>
 
+<style>
+/* ===== Legacy catalogue restyle (2 Jan 2027): the Total War, Zomboid and Projects sections still wore the pre-redesign catalogue card design under the new War Table — flat charcoal cards, a duplicated game badge, a double arrow on every Steam link and an unstyled run-together stats line. Scoped CSS only: card structure, search, chip filters and stats injection are untouched. ===== */
+#projects .card,#totalwar .card,#zomboid .card{background:linear-gradient(168deg,#1a1e27,#0b0d12 62%);border:1px solid rgba(201,168,106,.42);border-radius:14px;box-shadow:0 16px 38px rgba(0,0,0,.5)}
+#projects .card img,#totalwar .card img{object-fit:cover;border-bottom:2px solid #c9a86a;background:#0a0c10}
+#zomboid .card img{aspect-ratio:1/1;object-fit:cover;border-bottom:2px solid #c9a86a;background:#0a0c10}
+#projects .card-body,#totalwar .card-body,#zomboid .card-body{padding:18px 20px 20px;gap:7px}
+#projects .tag,#totalwar .tag,#zomboid .tag{font-size:10.5px;letter-spacing:.24em;color:#c9a86a}
+#totalwar .pbadge{display:none}
+#projects .card h3,#totalwar .card h3,#zomboid .card h3{color:#f0e8d2;font-size:20px}
+#projects .card p,#totalwar .card p,#zomboid .card p{color:#b9bec8;font-size:14.5px;line-height:1.6}
+#projects .steam,#totalwar .steam,#zomboid .steam{display:inline-block;align-self:flex-start;padding:10px 16px;border:1px solid rgba(201,168,106,.6);background:rgba(201,168,106,.09);color:#ecd9a0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+#projects .steam:hover,#totalwar .steam:hover,#zomboid .steam:hover{background:rgba(201,168,106,.2);text-decoration:none}
+#projects .steam::after,#totalwar .steam::after,#zomboid .steam::after{content:none}
+#projects .card-stats,#totalwar .card-stats,#zomboid .card-stats{margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b93a0}
+#projects .card-stats b,#totalwar .card-stats b,#zomboid .card-stats b{color:#f0e8d2;font-size:13px}
+#projects .card-stats span+span::before,#totalwar .card-stats span+span::before,#zomboid .card-stats span+span::before{content:" · "}
+</style>
 <section id="projects"><h2>Projects</h2><p class="sub">Desktop projects from ViltrumiteMods, separate from the Steam mod collections.</p><div class="cards"><article id="trainer" class="card"><img src="covers/trainer.webp" alt="ViltrumiteTrainer desktop trainer dashboard artwork — free beta, no account" width="1920" height="1080" loading="lazy" decoding="async"><div class="card-body"><span class="tag">Desktop App · <span class="beta-badge">BETA</span></span><h3>ViltrumiteTrainer</h3><p><strong>Beta — work in progress, not a finished public release.</strong> A free desktop trainer with no account or sign-in ever. Download once, then use Check Updates inside the trainer for verified updates. Single-player only.</p><a class="steam" href="trainer/ViltrumiteTrainer.exe">Download Beta Trainer →</a></div></article></div></section>
 <section class="plain" id="credits">
 <h2>Credits — Every Mod Author</h2>
