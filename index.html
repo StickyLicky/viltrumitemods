@@ -523,76 +523,212 @@ section[id]{scroll-margin-top:132px}
 
 <div class="wr-drops"><h2>LATEST DROPS</h2><div class="wr-row"><a class="wr-drop" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867707907" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867707907.jpg" alt="No Moral — TUP Add-On cover art"><div class="wr-cap">No Moral — TUP Add-On<small>Total War: THREE KINGDOMS — no morale for TUP games</small></div></a><a class="wr-drop" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867679033" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867679033.jpg" alt="Knox County Careers: Bad Habits cover art"><div class="wr-cap">Knox County Careers: Bad Habits<small>Project Zomboid — the trait pack, 60 traits across the series</small></div></a><a class="wr-drop" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867130085" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867130085.jpg" alt="Towers Nerf — No Damage Edition cover art"><div class="wr-cap">Towers Nerf — No Damage Edition<small>Total War: THREE KINGDOMS — towers, zero damage</small></div></a><a class="wr-drop" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3862765640" target="_blank" rel="noopener"><img loading="lazy" src="covers/3862765640.jpg" alt="Ajax's Cheat Menu cover art"><div class="wr-cap">Ajax's Cheat Menu<small>RimWorld 1.7 — the imperial dev console</small></div></a></div></div>
 
-<section class="roadmap" aria-label="What's new and what's next">
+<section class="roadmap ldg" aria-label="What's new and what's next">
 <style>
+/* ===== Imperial Ledger — shared styles (loaded with the Dispatch Board; used by all Ledger sections below) ===== */
+.ldg{--ldg-bg:#0d0b08;--ldg-panel:#17130c;--ldg-panel2:#1c1710;--ldg-gold:#c8a24a;--ldg-gold2:#d4af37;--ldg-gold-dim:#8a7238;--ldg-cream:#f2e8d5;--ldg-cream-dim:#c9bb9c;--ldg-muted:#9a8d72;--ldg-line:rgba(200,162,74,.28);--ldg-line-soft:rgba(200,162,74,.14);--ldg-red:#a63a2e;--ldg-serif:'Noto Serif Display',Georgia,'Times New Roman',serif;--ldg-head:Cinzel,'Noto Serif Display',Georgia,serif}
+.roadmap,.domain,.author-box,.trust,.bundles,.cta-band{background:none;border:none;border-radius:0;box-shadow:none;backdrop-filter:none}
 .roadmap{max-width:1180px;margin:22px auto 0;padding:0 16px}
-.roadmap h2{font-family:Cinzel,Georgia,serif;text-align:center;margin:0 0 6px;font-size:clamp(20px,2.8vw,28px);color:var(--gold3,#f5d76e)}
-.roadmap .r-sub{text-align:center;opacity:.85;margin:0 0 16px;font-size:14.5px}
-.rm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.rm-col{border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:18px 20px;background:linear-gradient(150deg,rgba(14,10,18,.94),rgba(30,10,24,.92))}
-.rm-col h3{font-family:Cinzel,Georgia,serif;margin:0 0 10px;font-size:16px;letter-spacing:.06em;color:#fff}
-.rm-col ul{margin:0;padding:0;list-style:none}
-.rm-col li{font-size:13.5px;line-height:1.5;padding:8px 0;border-top:1px solid rgba(212,175,55,.16)}
-.rm-col li:first-child{border-top:none;padding-top:0}
-.rm-col a{color:var(--gold3,#f5d76e);font-weight:700;text-decoration:none}
-.rm-col a:hover{text-decoration:underline}
-.rm-col .rm-note{font-size:12.5px;opacity:.75;border-top:none}
-@media(max-width:860px){.rm-grid{grid-template-columns:1fr}}
-</style>
-<h2>🗺️ What's New &amp; What's Next</h2>
-<p class="r-sub">The state of the Empire, kept honest — shipped, in proving, and in the forge.</p>
-<div class="rm-grid">
-<div class="rm-col">
-<h3>✅ What's New</h3>
-<ul>
-<li>Project Zomboid has joined the lineup: the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867665667" target="_blank" rel="noopener">Knox County Careers Collection</a> is live — five packs (Traits &amp; Occupations, Blue Collar, First Responders, Odd Jobs &amp; Underground, and Bad Habits) bringing 24 occupations and 60 traits to Build 42.</li>
-<li>No Moral add-ons are live: the Alternate Balance (190E), TROM and TUP editions patch those overhauls’ units to morale 9999.</li>
-<li>Total War: THREE KINGDOMS — the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3436008826" target="_blank" rel="noopener">×2 Unit Size</a> family was restructured with dedicated add-ons for the big overhauls, and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867130085" target="_blank" rel="noopener">Towers Nerf — No Damage Edition</a> joined the catalogue.</li>
-<li>The site's live stats now track all 41 Workshop items.</li>
-</ul>
-</div>
-<div class="rm-col">
-<h3>🔨 What's Next</h3>
-<ul>
-<li><b>3 January:</b> a 27-mod RimWorld drop — updates and brand-new releases landing together.</li>
-<li class="rm-note">Proving is done in game, by hand. Nothing ships until it has been played, checked and given a clean log.</li>
-</ul>
-</div>
-<div class="rm-col">
-<h3>🗺️ On the Horizon</h3>
-<ul>
-<li>From 4 January: a steadier one-mod-a-day pace.</li>
-</ul>
-</div>
-</div>
-</section>
-<section class="domain" id="domain" aria-label="Choose your domain">
-<style>
 .domain{max-width:1180px;margin:26px auto 4px;padding:0 16px}
-.domain h2{font-family:Cinzel,Georgia,serif;text-align:center;font-size:clamp(22px,3.4vw,34px);margin:0 0 6px;color:var(--gold3,#f5d76e);letter-spacing:.04em}
-.domain .domain-sub{text-align:center;opacity:.85;margin:0 0 16px;font-size:14.5px}
-.realms{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.realm{cursor:pointer;text-align:left;border-radius:18px;padding:20px 22px;border:1px solid rgba(212,175,55,.5);color:#f3e9d2;font-family:inherit;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.realm:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.5)}
-.realm .r-title{font-family:Cinzel,Georgia,serif;font-size:clamp(19px,2.6vw,26px);font-weight:900;display:block;margin-bottom:6px}
-.realm .r-sub{font-size:13.5px;opacity:.88;display:block;line-height:1.45}
-.realm.rw{background:linear-gradient(130deg,#170a24,#2a0d2e 55%,#3d1150)}
-.realm.tw{background:linear-gradient(130deg,#0d1020,#1b1030 50%,#47101f)}
-.realm.active{border-color:#f5d76e;box-shadow:0 0 0 2px rgba(245,215,110,.45),0 16px 34px rgba(0,0,0,.5)}
-.domain-row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.domain-row button,.domain-row a{cursor:pointer;border-radius:999px;padding:9px 18px;border:1px solid rgba(212,175,55,.55);background:rgba(10,8,10,.6);color:var(--gold3,#f5d76e);font-weight:700;font-size:13.5px;text-decoration:none;font-family:inherit}
-.domain-row button.active{background:linear-gradient(180deg,#8a1420,#5c0a12);color:#fff;border-color:#f5d76e}
-@media(max-width:700px){.realms{grid-template-columns:1fr}}
+.author-box,.trust,.bundles,.cta-band{max-width:1180px;margin:22px auto 0;padding:0 16px}
+.ldg-num{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1}
+.ldg-sec-head{text-align:center;margin-bottom:30px;padding:0 8px}
+.ldg-sec-head .ldg-folio{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ldg-gold-dim);margin-bottom:8px}
+.ldg-sec-head h2{font-family:var(--ldg-head);font-weight:700;font-size:clamp(1.55rem,4.5vw,2.4rem);color:var(--ldg-cream);line-height:1.15;text-shadow:none;letter-spacing:.02em;margin:0;display:block}
+.ldg-sec-head h2::after{display:none}
+.ldg-sec-head h2 .g{color:var(--ldg-gold2)}
+.ldg-sec-head p{color:var(--ldg-cream-dim);font-style:italic;font-family:var(--ldg-serif);font-size:clamp(.98rem,2.5vw,1.12rem);margin-top:8px}
+.ldg-rule{height:0;border-top:2px solid var(--ldg-gold);position:relative;max-width:220px;margin:16px auto 0}
+.ldg-rule::after{content:"◆";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--bg,#0d0d0f);padding:0 8px;color:var(--ldg-gold);font-size:.7rem}
+.ldg-ledger{background:linear-gradient(180deg,var(--ldg-panel2),var(--ldg-panel));border:1px solid var(--ldg-line);border-top:3px double var(--ldg-gold);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.ldg-ledger-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--ldg-line);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ldg-muted)}
+.ldg-ledger-head b{color:var(--ldg-gold)}
+.ldg-entry{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:20px 22px;border-bottom:1px solid var(--ldg-line-soft);background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(200,162,74,.05) 27px 28px)}
+.ldg-entry:last-child{border-bottom:none}
+.ldg-entry h3{font-family:var(--ldg-serif);font-weight:700;font-size:1.06rem;color:var(--ldg-cream);margin:0 0 4px}
+.ldg-xg{font-family:Georgia,'Times New Roman',serif}
+.ldg-entry p{color:var(--ldg-cream-dim);font-size:.94rem;line-height:1.55;max-width:62ch;margin:0}
+.ldg-entry p a{color:var(--ldg-gold2);font-weight:600}
+.ldg-entry .ldg-no{color:var(--ldg-gold-dim);font-family:var(--ldg-head);font-size:.8rem;letter-spacing:.15em;display:block;margin-bottom:4px}
+.ldg-seal{flex:none;width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px solid var(--ldg-gold);color:var(--ldg-gold2);font-family:var(--ldg-head);font-weight:700;font-size:.68rem;letter-spacing:.12em;line-height:1.35;padding:10px;background:radial-gradient(circle at 35% 30%,rgba(212,175,55,.18),rgba(212,175,55,.04) 65%);box-shadow:inset 0 0 0 2px var(--ldg-panel),inset 0 0 0 4px rgba(200,162,74,.55),0 4px 14px rgba(0,0,0,.5);transform:rotate(-8deg) scale(2.2);opacity:0}
+.ldg-seal small{font-size:.55rem;letter-spacing:.2em;color:var(--ldg-cream-dim)}
+.ldg-seal.proving{border-color:#b98a3a;color:#e0b45c;transform:rotate(6deg) scale(2.2)}
+.ldg-seal.forge{border-color:var(--ldg-red);color:#e08a7a;box-shadow:inset 0 0 0 2px var(--ldg-panel),inset 0 0 0 4px rgba(166,58,46,.55),0 4px 14px rgba(0,0,0,.5);transform:rotate(-5deg) scale(2.2)}
+.ldg-seal.stamped{animation:ldg-thump .45s cubic-bezier(.2,2.2,.4,1) forwards}
+@keyframes ldg-thump{to{opacity:1}}
+.ldg-seal.proving.stamped{transform:rotate(6deg) scale(1)}
+.ldg-seal.forge.stamped{transform:rotate(-5deg) scale(1)}
+.ldg-seal:not(.proving):not(.forge).stamped{transform:rotate(-8deg) scale(1)}
+@media(prefers-reduced-motion:reduce){.ldg-seal{transform:none;opacity:1;animation:none}.ldg-seal.proving,.ldg-seal.forge{transform:none}}
+.ldg-subhead{display:flex;align-items:center;gap:14px;padding:18px 22px 4px;font-family:var(--ldg-head);letter-spacing:.18em;font-size:.82rem;text-transform:uppercase;color:var(--ldg-gold2)}
+.ldg-subhead::after{content:"";flex:1;border-top:1px solid var(--ldg-line)}
+.ldg-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.ldg-tab-card{position:relative;background:linear-gradient(180deg,var(--ldg-panel2),var(--ldg-panel));border:1px solid var(--ldg-line);padding:34px 22px 22px;margin-top:14px}
+.ldg-tab-card::before{content:attr(data-tab);position:absolute;top:-15px;left:18px;background:var(--ldg-gold);color:#171106;font-family:var(--ldg-head);font-weight:700;font-size:.68rem;letter-spacing:.14em;padding:5px 12px;border-radius:3px 3px 0 0;text-transform:uppercase;white-space:nowrap}
+.ldg-tab-card h3{font-family:var(--ldg-serif);font-weight:700;font-size:1.2rem;color:var(--ldg-cream);margin:0 0 8px}
+.ldg-tab-card p{color:var(--ldg-cream-dim);font-size:.93rem;line-height:1.55;margin:0 0 16px}
+.ldg-btn{display:inline-block;border:1px solid var(--ldg-gold);color:var(--ldg-gold2);padding:9px 16px;font-size:.85rem;font-weight:600;letter-spacing:.04em;text-decoration:none;background:none;cursor:pointer;font-family:inherit}
+.ldg-btn:hover{background:rgba(212,175,55,.12);text-decoration:none}
+.ldg-btn.solid{background:var(--ldg-gold);color:#171106}
+.ldg-btn.solid:hover{background:var(--ldg-gold2)}
+.ldg-btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ldg-mini{display:inline-block;margin-top:12px;cursor:pointer;border-radius:999px;padding:7px 14px;border:1px solid rgba(200,162,74,.5);background:rgba(0,0,0,.35);color:var(--ldg-gold2);font-weight:700;font-size:12.5px;font-family:inherit;letter-spacing:.02em}
+.ldg-mini:hover{border-color:var(--ldg-gold2)}
+.ldg-mini.active{background:linear-gradient(180deg,#8a1420,#5c0a12);color:#fff;border-color:#f5d76e}
+.ldg-mini-link{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--ldg-gold2)}
+.ldg-author{display:grid;grid-template-columns:auto 1fr;gap:26px;padding:26px;align-items:start}
+.ldg-medal{width:110px;height:110px;border-radius:50%;border:3px solid var(--ldg-gold);overflow:hidden;background:radial-gradient(circle at 35% 30%,rgba(212,175,55,.22),rgba(212,175,55,.03) 70%);box-shadow:inset 0 0 0 3px var(--ldg-panel),inset 0 0 0 5px rgba(200,162,74,.5);flex:none}
+.ldg-medal img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.ldg-author h3{font-family:var(--ldg-head);font-weight:700;font-size:1.5rem;color:var(--ldg-cream);margin:0}
+.ldg-author .ldg-role{color:var(--ldg-muted);letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;margin:2px 0 16px}
+.ldg-stat-rows{border-top:1px solid var(--ldg-line)}
+.ldg-stat-row{display:flex;justify-content:space-between;gap:16px;padding:9px 2px;border-bottom:1px solid var(--ldg-line-soft)}
+.ldg-stat-row span{color:var(--ldg-cream-dim);font-size:.92rem}
+.ldg-stat-row b{color:var(--ldg-cream);font-weight:700}
+.ldg-top5{margin-top:20px}
+.ldg-top5 h4{font-family:var(--ldg-head);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ldg-gold2);margin:0 0 8px}
+.ldg-top5-list{list-style:none;margin:0;padding:0}
+.ldg-top5-list li{display:flex;align-items:baseline;gap:8px;padding:7px 2px;border-bottom:1px solid var(--ldg-line-soft);font-size:.95rem}
+.ldg-top5-list li::before{content:"";order:1;flex:1;border-bottom:2px dotted var(--ldg-gold-dim);transform:translateY(-4px);min-width:20px}
+.ldg-top5-list a{order:0;color:var(--ldg-gold2);text-decoration:none}
+.ldg-top5-list a:hover{text-decoration:underline}
+.ldg-top5-list .t-subs{order:2;color:var(--ldg-gold2);font-weight:700;white-space:nowrap}
+.ldg-footnote{color:var(--ldg-muted);font-size:.85rem;font-style:italic;margin:14px 0 0}
+.ldg-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ldg-trust .ldg-col{padding:24px 22px;border-right:1px solid var(--ldg-line-soft)}
+.ldg-trust .ldg-col:last-child{border-right:none}
+.ldg-trust .ldg-n{font-family:var(--ldg-head);color:var(--ldg-gold-dim);font-size:.8rem;letter-spacing:.2em}
+.ldg-trust h3{font-family:var(--ldg-serif);font-weight:700;font-size:1.12rem;color:var(--ldg-cream);margin:8px 0}
+.ldg-trust p{color:var(--ldg-cream-dim);font-size:.92rem;line-height:1.55;margin:0}
+.ldg-manifest{margin-bottom:26px}
+.ldg-manifest:last-child{margin-bottom:0}
+.ldg-manifest-body{padding:24px 26px}
+.ldg-manifest-body h3{font-family:var(--ldg-serif);font-weight:700;font-size:1.35rem;color:var(--ldg-cream);margin:0 0 8px}
+.ldg-manifest-body>p{color:var(--ldg-cream-dim);line-height:1.55;max-width:70ch;margin:0 0 16px}
+.ldg-tally{list-style:none;border-top:1px solid var(--ldg-line);margin:0 0 20px;padding:0}
+.ldg-tally li{display:flex;align-items:baseline;gap:10px;padding:9px 2px;border-bottom:1px solid var(--ldg-line-soft);flex-wrap:wrap}
+.ldg-tally li::before{content:"𝍌";color:var(--ldg-gold);font-size:.9rem}
+.ldg-tally a{color:var(--ldg-gold2);text-decoration:none}
+.ldg-tally a:hover{text-decoration:underline}
+.ldg-tally .dots{flex:1;border-bottom:2px dotted var(--ldg-gold-dim);transform:translateY(-4px);min-width:24px}
+.ldg-tally .st{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ldg-muted)}
+.ldg-manifest-total{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--ldg-gold);padding-top:10px;font-family:var(--ldg-head);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ldg-gold2);margin-bottom:18px}
+.ldg-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.ldg-action{background:linear-gradient(180deg,var(--ldg-panel2),var(--ldg-panel));border:1px solid var(--ldg-line);padding:24px 22px}
+.ldg-action h3{font-family:var(--ldg-serif);font-weight:700;font-size:1.15rem;color:var(--ldg-cream);margin:0 0 6px}
+.ldg-action p{color:var(--ldg-cream-dim);font-size:.92rem;line-height:1.55;margin:0 0 14px}
+@media(max-width:640px){
+  .ldg-entry{grid-template-columns:1fr}
+  .ldg-seal{width:88px;height:88px;font-size:.6rem;justify-self:start}
+  .ldg-author{grid-template-columns:1fr;padding:20px}
+  .ldg-medal{width:88px;height:88px}
+  .ldg-trust .ldg-col{border-right:none;border-bottom:1px solid var(--ldg-line-soft)}
+  .ldg-trust .ldg-col:last-child{border-bottom:none}
+  .ldg-manifest-body{padding:18px 16px}
+  .ldg-entry,.ldg-ledger-head{padding-left:16px;padding-right:16px}
+}
 </style>
-<h2>Choose Your Domain</h2>
-<p class="domain-sub">Two realms, one empire. Pick a world to explore — or browse everything.</p>
-<div class="realms">
-<button type="button" class="realm rw" data-filter="rw"><span class="r-title">👑 RimWorld</span><span class="r-sub">The God-Emperor Empire collection — 208 active (202 collection items + Core + 5 DLC), plus Ajax Fixes, the Cheat Menu, Imperial Decrees and five Ideology style packs.</span></button>
-<button type="button" class="realm tw" data-filter="tw"><span class="r-title">⚔️ Total War: THREE KINGDOMS</span><span class="r-sub">23 mods — x2 Unit Size and its add-ons, one-turn campaigns, toggles and battle tuning for bigger, faster wars.</span></button>
+<div class="ldg-sec-head">
+<div class="ldg-folio">Ledger Entry № 1 — Dispatches</div>
+<h2>What's New <span class="g">&amp;</span> What's Next</h2>
+<p>The state of the Empire, kept honest — shipped, in proving, and in the forge.</p>
+<div class="ldg-rule"></div>
 </div>
-<div class="domain-row">
-<button type="button" data-filter="all" class="active">All Realms</button>
-<a href="#showcase" id="quick-fixer">⚡ Quick Fixer — just Ajax Fixes &amp; the Cheat Menu</a>
+<div class="ldg-ledger">
+<div class="ldg-ledger-head"><span>War Ministry · Dispatch Board</span><span>Recorded in full · <b class="ldg-num" data-stat="items">41</b> public items</span></div>
+<div class="ldg-subhead">✅ What's New</div>
+<article class="ldg-entry">
+<div><span class="ldg-no">Entry 01</span>
+<h3>Project Zomboid joins the lineup</h3>
+<p>Project Zomboid has joined the lineup: the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867665667" target="_blank" rel="noopener">Knox County Careers Collection</a> is live — five packs (Traits &amp; Occupations, Blue Collar, First Responders, Odd Jobs &amp; Underground, and Bad Habits) bringing 24 occupations and 60 traits to Build 42.</p></div>
+<div class="ldg-seal">Shipped<small>· Sealed ·</small></div>
+</article>
+<article class="ldg-entry">
+<div><span class="ldg-no">Entry 02</span>
+<h3>No Moral add-ons are live</h3>
+<p>No Moral add-ons are live: the Alternate Balance (190E), TROM and TUP editions patch those overhauls' units to morale 9999.</p></div>
+<div class="ldg-seal">Shipped<small>· Sealed ·</small></div>
+</article>
+<article class="ldg-entry">
+<div><span class="ldg-no">Entry 03</span>
+<h3><span class="ldg-xg">×</span>2 Unit Size family restructured</h3>
+<p>Total War: THREE KINGDOMS — the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3436008826" target="_blank" rel="noopener">×2 Unit Size</a> family was restructured with dedicated add-ons for the big overhauls, and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867130085" target="_blank" rel="noopener">Towers Nerf — No Damage Edition</a> joined the catalogue.</p></div>
+<div class="ldg-seal">Shipped<small>· Sealed ·</small></div>
+</article>
+<article class="ldg-entry">
+<div><span class="ldg-no">Entry 04</span>
+<h3>Live stats across the whole catalogue</h3>
+<p>The site's live stats now track all 41 Workshop items.</p></div>
+<div class="ldg-seal">Shipped<small>· Sealed ·</small></div>
+</article>
+<div class="ldg-subhead">🔨 What's Next</div>
+<article class="ldg-entry">
+<div><span class="ldg-no">Entry 05</span>
+<h3>3 January: a 27-mod RimWorld drop</h3>
+<p>3 January: a 27-mod RimWorld drop — updates and brand-new releases landing together.</p></div>
+<div class="ldg-seal proving">In Proving<small>· Pending ·</small></div>
+</article>
+<article class="ldg-entry">
+<div><span class="ldg-no">Entry 06</span>
+<h3>Proving is done in game, by hand</h3>
+<p>Proving is done in game, by hand. Nothing ships until it has been played, checked and given a clean log.</p></div>
+<div class="ldg-seal proving">In Proving<small>· Pending ·</small></div>
+</article>
+<div class="ldg-subhead">🗺️ On the Horizon</div>
+<article class="ldg-entry">
+<div><span class="ldg-no">Entry 07</span>
+<h3>A steadier pace from 4 January</h3>
+<p>From 4 January: a steadier one-mod-a-day pace.</p></div>
+<div class="ldg-seal forge">In the Forge<small>· Struck ·</small></div>
+</article>
+</div>
+<script>
+(function(){
+  var seals=document.querySelectorAll('.ldg-seal');
+  function stampAll(){seals.forEach(function(s){s.classList.add('stamped')});}
+  if(!('IntersectionObserver' in window)){stampAll();return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('stamped'); io.unobserve(e.target);} });
+  },{threshold:.4});
+  seals.forEach(function(s){io.observe(s)});
+  setTimeout(stampAll,2800); /* never leave a seal hidden */
+})();
+</script>
+</section>
+<section class="domain ldg" id="domain" aria-label="Choose your domain">
+<div class="ldg-sec-head">
+<div class="ldg-folio">Ledger Entry № 2 — Index Tabs</div>
+<h2>Choose Your <span class="g">Domain</span></h2>
+<p>Two realms, one empire. Pick a world to explore — or browse everything.</p>
+<div class="ldg-rule"></div>
+</div>
+<div class="ldg-tabs">
+<div class="ldg-tab-card" data-tab="Tab I · Crown">
+<h3>👑 RimWorld</h3>
+<p>The God-Emperor Empire collection — 208 active (202 collection items + Core + 5 DLC), plus Ajax Fixes, the Cheat Menu, Imperial Decrees and five Ideology style packs.</p>
+<a class="ldg-btn solid" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3860249111" target="_blank" rel="noopener">Open the Collection</a>
+<button type="button" class="ldg-mini" data-filter="rw">Show RimWorld only ↓</button>
+</div>
+<div class="ldg-tab-card" data-tab="Tab II · Sword">
+<h3>⚔️ Total War: THREE KINGDOMS</h3>
+<p>23 mods — ×2 Unit Size and its add-ons, one-turn campaigns, toggles and battle tuning for bigger, faster wars.</p>
+<a class="ldg-btn solid" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3862039322" target="_blank" rel="noopener">Open the Collection</a>
+<button type="button" class="ldg-mini" data-filter="tw">Show Total War only ↓</button>
+</div>
+<div class="ldg-tab-card" data-tab="Tab III · All">
+<h3>🌐 All Realms</h3>
+<p>Browse everything — every realm, every item, in one catalogue below.</p>
+<a class="ldg-btn" href="#catbar" data-filter="all">Browse Everything ↓</a>
+</div>
+<div class="ldg-tab-card" data-tab="Tab IV · Quick">
+<h3>⚡ Quick Fixer</h3>
+<p>Just Ajax Fixes &amp; the Cheat Menu — the two RimWorld essentials, straight to the point.</p>
+<div class="ldg-btn-row">
+<a class="ldg-btn" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3861995749" target="_blank" rel="noopener">Ajax Fixes</a>
+<a class="ldg-btn" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3862765640" target="_blank" rel="noopener">Cheat Menu</a>
+</div>
+<a href="#showcase" id="quick-fixer" class="ldg-mini-link">See them in the catalogue ↓</a>
+</div>
 </div>
 <script>
 (function(){
@@ -610,41 +746,39 @@ if(qf) qf.addEventListener('click',function(){ setFilter('rw'); });
 })();
 </script>
 </section>
-<section class="author-box" aria-label="ViltrumiteMods on Steam Workshop">
-<style>
-.author-box{max-width:1180px;margin:22px auto 0;padding:0 16px}
-.author-inner{border:1px solid rgba(212,175,55,.6);border-radius:20px;background:linear-gradient(120deg,#0d0b10,#1c0f1e 55%,#2a0d16);box-shadow:0 18px 44px rgba(0,0,0,.5);padding:22px 26px}
-.author-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.author-head img{width:56px;height:56px;border-radius:50%;border:2px solid rgba(245,215,110,.8)}
-.author-head h2,.author-head .a-name{font-family:Cinzel,Georgia,serif;margin:0;font-size:clamp(19px,2.6vw,26px);color:var(--gold3,#f5d76e)}
-.author-head .a-sub{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.author-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
-.author-stats .as{border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:12px 8px;text-align:center;background:rgba(0,0,0,.3)}
-.author-stats .as b{display:block;font-family:Cinzel,Georgia,serif;font-size:clamp(20px,3vw,30px);color:#fff;line-height:1.1}
-.author-stats .as span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-.author-top{margin:12px 0 0;padding:0;list-style:none}
-.author-top li{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-top:1px solid rgba(212,175,55,.18);font-size:14px}
-.author-top a{color:#f3e9d2;text-decoration:none}.author-top a:hover{color:#f5d76e;text-decoration:underline}
-.author-top .t-subs{color:var(--gold3,#f5d76e);font-weight:700;white-space:nowrap}
-.author-fresh{margin:12px 0 0;font-size:12.5px;opacity:.75}
-@media(max-width:640px){.author-stats{grid-template-columns:repeat(2,1fr)}}
-</style>
-<div class="author-inner">
-<div class="author-head"><img src="avatar.webp" alt="ViltrumiteMods avatar" width="56" height="56"><div><div class="a-name">ViltrumiteMods</div><div class="a-sub">Steam Workshop Author</div></div></div>
-<div class="author-stats">
-<div class="as"><b data-stat="subscriptions">8,717</b><span>Subscribers</span></div>
-<div class="as"><b data-stat="views">53,468</b><span>Workshop Views</span></div>
-<div class="as"><b data-stat="favourites">885</b><span>Favourites</span></div>
-<div class="as"><b data-stat="items">41</b><span>Public Items</span></div>
+<section class="author-box ldg" aria-label="ViltrumiteMods on Steam Workshop">
+<div class="ldg-sec-head">
+<div class="ldg-folio">Ledger Entry № 3 — Account of the Author</div>
+<h2>The Author's <span class="g">Account</span></h2>
+<div class="ldg-rule"></div>
 </div>
-<ol class="author-top" id="author-top">
+<div class="ldg-ledger">
+<div class="ldg-ledger-head"><span>Account Ledger · Open Book</span><span>Folio <b>№ <span data-stat="items">41</span></b></span></div>
+<div class="ldg-author">
+<div class="ldg-medal"><img src="avatar.webp" alt="ViltrumiteMods avatar" width="110" height="110"></div>
+<div>
+<h3>ViltrumiteMods</h3>
+<div class="ldg-role">Steam Workshop Author</div>
+<div class="ldg-stat-rows">
+<div class="ldg-stat-row"><span>Subscribers</span><b class="ldg-num" data-stat="subscriptions">8,717</b></div>
+<div class="ldg-stat-row"><span>Workshop Views</span><b class="ldg-num" data-stat="views">53,468</b></div>
+<div class="ldg-stat-row"><span>Favourites</span><b class="ldg-num" data-stat="favourites">885</b></div>
+<div class="ldg-stat-row"><span>Public Items</span><b class="ldg-num" data-stat="items">41</b></div>
+</div>
+<div class="ldg-top5">
+<h4>Top 5 — Ledger of Leading Entries</h4>
+<ol class="ldg-top5-list" id="author-top">
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3436008826" target="_blank" rel="noopener">x2 Unit Size</a><span class="t-subs">2,365 subs</span></li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3435506054" target="_blank" rel="noopener">Red Cliffs</a><span class="t-subs">2,356 subs</span></li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3437077292" target="_blank" rel="noopener">One Turn Reforms</a><span class="t-subs">1,319 subs</span></li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3440337990" target="_blank" rel="noopener">Routing Units Are Vulnerable</a><span class="t-subs">454 subs</span></li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3440338155" target="_blank" rel="noopener">Generals Death Impacts Battles</a><span class="t-subs">322 subs</span></li>
 </ol>
-<p class="author-fresh" id="author-fresh">Workshop totals across all 41 public items · snapshot updated 2 Jan 2027, 12:52 pm AEDT</p>
+</div>
+<p class="ldg-footnote" id="author-fresh">Workshop totals across all 41 public items · snapshot updated 2 Jan 2027, 12:52 pm AEDT</p>
+<p style="margin-top:12px"><a class="ldg-btn" href="https://steamcommunity.com/profiles/76561198087454062/" target="_blank" rel="noopener">View Author Profile on Steam →</a></p>
+</div>
+</div>
 </div>
 <script>
 (function(){
@@ -663,106 +797,102 @@ var LIVE='https://viltrumitemods-stats.viltrumitemods.workers.dev/';function loa
 })();
 </script>
 </section>
-<section class="trust" aria-label="Why players trust ViltrumiteMods">
-<style>
-.trust{max-width:1180px;margin:22px auto 0;padding:0 16px}
-.trust-inner{border:1px solid rgba(212,175,55,.45);border-radius:20px;background:linear-gradient(120deg,#0d0b10,#191021 55%,#220d18);padding:20px 24px}
-.trust h2{font-family:Cinzel,Georgia,serif;text-align:center;margin:0 0 14px;font-size:clamp(19px,2.6vw,26px);color:var(--gold3,#f5d76e)}
-.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.trust .t{border:1px solid rgba(212,175,55,.25);border-radius:14px;padding:13px 14px;background:rgba(0,0,0,.28);font-size:13.5px;line-height:1.5}
-.trust .t b{display:block;font-family:Cinzel,Georgia,serif;font-size:15.5px;color:#fff;margin-bottom:4px}
-@media(max-width:860px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.trust-grid{grid-template-columns:1fr}}
-</style>
-<div class="trust-inner">
-<h2>⚜️ Why Players Trust ViltrumiteMods</h2>
-<div class="trust-grid">
-<div class="t"><b>Proven in game</b>Every update is tested in game before it ships — no unproven uploads.</div>
-<div class="t"><b>Real players, real numbers</b>8,717 subscribers and 53,468 Workshop views across 41 public items.</div>
-<div class="t"><b>Credit where it is due</b>Every mod in the collection is credited to its original author — see the full credit list below.</div>
-<div class="t"><b>Support, voluntary</b>Ko-fi support is voluntary — it funds new mods, custom assets and keeping the collections tested and clean.</div>
+<section class="trust ldg" aria-label="Why players trust ViltrumiteMods">
+<div class="ldg-sec-head">
+<div class="ldg-folio">Ledger Entry № 4 — Standing &amp; Credit</div>
+<h2>⚜️ Why Players Trust <span class="g">ViltrumiteMods</span></h2>
+<div class="ldg-rule"></div>
+</div>
+<div class="ldg-ledger">
+<div class="ldg-trust">
+<div class="ldg-col"><div class="ldg-n">Column I</div><h3>Proven in game</h3><p>Every update is tested in game before it ships — no unproven uploads.</p></div>
+<div class="ldg-col"><div class="ldg-n">Column II</div><h3>Real players, real numbers</h3><p>8,717 subscribers and 53,468 Workshop views across 41 public items.</p></div>
+<div class="ldg-col"><div class="ldg-n">Column III</div><h3>Credit where it is due</h3><p>Every mod in the collection is credited to its original author — see the full credit list below.</p></div>
+<div class="ldg-col"><div class="ldg-n">Column IV</div><h3>Support, voluntary</h3><p>Ko-fi support is voluntary — it funds new mods, custom assets and keeping the collections tested and clean.</p><p style="margin-top:10px"><a href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Support on Ko-fi →</a></p></div>
 </div>
 </div>
 </section>
-<section class="bundles" aria-label="Mod bundles and collections">
-<style>
-.bundles{max-width:1180px;margin:22px auto 0;padding:0 16px}
-.bundles h2{font-family:Cinzel,Georgia,serif;text-align:center;margin:0 0 6px;font-size:clamp(20px,2.8vw,28px);color:var(--gold3,#f5d76e)}
-.bundles .b-sub{text-align:center;opacity:.85;margin:0 0 16px;font-size:14.5px}
-.bundle-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.bundle{border:1px solid rgba(212,175,55,.5);border-radius:18px;padding:20px 22px;background:linear-gradient(140deg,rgba(16,12,20,.94),rgba(42,13,30,.9))}
-.bundle h3{font-family:Cinzel,Georgia,serif;margin:0 0 6px;font-size:19px;color:#fff}
-.bundle p{font-size:13.5px;line-height:1.55;opacity:.9;margin:0 0 12px}
-.bundle .members{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.bundle .members a{font-size:12px;font-weight:700;text-decoration:none;color:#f3e9d2;border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:4px 10px;background:rgba(0,0,0,.35)}
-.bundle .members a:hover{border-color:#f5d76e;color:#f5d76e}
-.bundle .b-actions{display:flex;gap:9px;flex-wrap:wrap}
-@media(max-width:760px){.bundle-grid{grid-template-columns:1fr}}
-</style>
-<h2>📦 Bundles — Subscribe to the Whole Set</h2>
-<p class="b-sub">The mods that belong together, gathered in one place. One collection subscribe on Steam adds the whole set.</p>
-<div class="bundle-grid">
-<div class="bundle">
-<h3>⚔️ x2 Unit Size — The Complete Family</h3>
+<section class="bundles ldg" aria-label="Mod bundles and collections">
+<div class="ldg-sec-head">
+<div class="ldg-folio">Ledger Entry № 5 — Manifests</div>
+<h2>📦 Bundles — Subscribe to the <span class="g">Whole Set</span></h2>
+<p>The mods that belong together, gathered in one place. One collection subscribe on Steam adds the whole set.</p>
+<div class="ldg-rule"></div>
+</div>
+<div class="ldg-ledger ldg-manifest">
+<div class="ldg-ledger-head"><span>Manifest № 1 · Itemised</span><span>Parts tallied below</span></div>
+<div class="ldg-manifest-body">
+<h3>⚔️ ×2 Unit Size — The Complete Family</h3>
 <p>The lean base pack (pure vanilla) plus five add-ons that extend the doubling to the big overhaul mods. The base page lists every add-on — pick your overhaul and take the pair.</p>
-<div class="members">
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3436008826" target="_blank" rel="noopener">x2 Unit Size (base)</a>
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867002880" target="_blank" rel="noopener">TROM Add-On</a>
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867003226" target="_blank" rel="noopener">Guv's Add-On</a>
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867003487" target="_blank" rel="noopener">Radious Add-On</a>
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867003742" target="_blank" rel="noopener">MTU Add-On</a>
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867071903" target="_blank" rel="noopener">190 Expanded Add-On</a>
+<ul class="ldg-tally">
+<li><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3436008826" target="_blank" rel="noopener">×2 Unit Size (base)</a><span class="dots"></span><span class="st">Base</span></li>
+<li><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867002880" target="_blank" rel="noopener">TROM Add-On</a><span class="dots"></span><span class="st">Add-On</span></li>
+<li><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003226" target="_blank" rel="noopener">Guv's Add-On</a><span class="dots"></span><span class="st">Add-On</span></li>
+<li><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003487" target="_blank" rel="noopener">Radious Add-On</a><span class="dots"></span><span class="st">Add-On</span></li>
+<li><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003742" target="_blank" rel="noopener">MTU Add-On</a><span class="dots"></span><span class="st">Add-On</span></li>
+<li><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867071903" target="_blank" rel="noopener">190 Expanded Add-On</a><span class="dots"></span><span class="st">Add-On</span></li>
+</ul>
+<div class="ldg-manifest-total"><span>Total parts</span><span class="ldg-num">6 entries</span></div>
+<div class="ldg-btn-row">
+<a class="ldg-btn solid" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867031251" target="_blank" rel="noopener">Get the Family on Steam</a>
+<a class="ldg-btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3862039322" target="_blank" rel="noopener">Total War Project 2025–2026 Collection</a>
 </div>
-<div class="b-actions">
-<a class="btn btn-red" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3436008826" target="_blank" rel="noopener">Get the Family on Steam</a>
-<a class="btn btn-outline" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3862039322" target="_blank" rel="noopener">Total War Project 2025–2026 Collection</a> <a class="btn btn-outline" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867031251" target="_blank" rel="noopener">×2 Add-Ons Collection</a>
 </div>
 </div>
-<div class="bundle">
+<div class="ldg-ledger ldg-manifest">
+<div class="ldg-ledger-head"><span>Manifest № 2 · Itemised</span><span>RimWorld 1.7</span></div>
+<div class="ldg-manifest-body">
 <h3>👑 God-Emperor Empire — RimWorld 1.7</h3>
 <p>The flagship mega collection: <b>208 active = 202 collection items + Core + 5 DLC</b>. One subscribe adds the full curated set, in load order.</p>
-<div class="b-actions">
-<a class="btn btn-red" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3860249111" target="_blank" rel="noopener">Subscribe to the Collection</a>
-<a class="btn btn-outline" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3865554873" target="_blank" rel="noopener">Setup Guide</a>
+<div class="ldg-manifest-total"><span>Total active</span><span class="ldg-num">208 = 202 + Core + 5 DLC</span></div>
+<div class="ldg-btn-row">
+<a class="ldg-btn solid" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3860249111" target="_blank" rel="noopener">Subscribe to the Collection</a>
+<a class="ldg-btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3865554873" target="_blank" rel="noopener">Setup Guide</a>
 </div>
-</div> <div class="bundle"> <h3>🧟 Knox County Careers — Project Zomboid</h3> <p>The complete careers series for Build 42: <b>five packs, 24 occupations and 60 traits</b>. One subscribe adds the whole set — the original careers, Blue Collar trades, First Responders, Odd Jobs &amp; Underground and the Bad Habits trait pack.</p> <div class="b-actions"> <a class="btn btn-red" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867665667" target="_blank" rel="noopener">Subscribe to the Collection</a> <a class="btn btn-outline" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867342004" target="_blank" rel="noopener">Start with Volume 1</a> </div> </div>
+</div>
+</div>
+<div class="ldg-ledger ldg-manifest">
+<div class="ldg-ledger-head"><span>Manifest № 3 · Itemised</span><span>Project Zomboid · Build 42</span></div>
+<div class="ldg-manifest-body">
+<h3>🧟 Knox County Careers — Project Zomboid</h3>
+<p>The complete careers series for Build 42: <b>five packs, 24 occupations and 60 traits</b>. One subscribe adds the whole set — the original careers, Blue Collar trades, First Responders, Odd Jobs &amp; Underground and the Bad Habits trait pack.</p>
+<div class="ldg-manifest-total"><span>Total parts</span><span class="ldg-num">5 packs · 24 occupations · 60 traits</span></div>
+<div class="ldg-btn-row">
+<a class="ldg-btn solid" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867665667" target="_blank" rel="noopener">Subscribe to the Collection</a>
+<a class="ldg-btn" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867342004" target="_blank" rel="noopener">Start with Volume 1</a>
+</div>
+</div>
 </div>
 </section>
-<section class="cta-band" aria-label="Request, report, or work with ViltrumiteMods">
-<style>
-.cta-band{max-width:1180px;margin:22px auto 0;padding:0 16px}
-.cta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.cta-grid a{display:block;text-decoration:none;border-radius:16px;padding:16px 18px;border:1px solid rgba(212,175,55,.5);background:linear-gradient(140deg,rgba(20,10,16,.92),rgba(42,13,30,.92));color:#f3e9d2;transition:transform .25s ease,box-shadow .25s ease}
-.cta-grid a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
-.cta-grid b{display:block;font-family:Cinzel,Georgia,serif;font-size:17px;color:var(--gold3,#f5d76e);margin-bottom:4px}
-.cta-grid span{font-size:13.5px;opacity:.88;line-height:1.45;display:block}
-@media(max-width:760px){.cta-grid{grid-template-columns:1fr}}
-</style>
-<div class="cta-grid">
-<a href="#request"><b>✉️ Request a Mod</b><span>Tell us what you want made — for RimWorld, Total War, or any game.</span></a>
-<a href="#report"><b>🛠️ Report an Issue</b><span>Bug, crash or broken download? Report it and it goes on the fix list.</span></a>
-<a href="mailto:viltrumitemods@muse.ai"><b>🤝 Work With Us</b><span>Collaborations and mod ideas welcome — write to viltrumitemods@muse.ai</span></a>
+<section class="cta-band ldg" aria-label="Request, report, or work with ViltrumiteMods">
+<div class="ldg-actions">
+<div class="ldg-action"><h3>✉️ Request a Mod</h3><p>Tell us what you want made — for RimWorld, Total War, or any game.</p><a class="ldg-btn" href="#request">Make a Request →</a></div>
+<div class="ldg-action"><h3>🛠️ Report an Issue</h3><p>Bug, crash or broken download? Report it and it goes on the fix list.</p><a class="ldg-btn" href="#report">Report an Issue →</a></div>
+<div class="ldg-action"><h3>🤝 Work With Us</h3><p>Collaborations and mod ideas welcome — write to viltrumitemods@muse.ai</p><a class="ldg-btn" href="mailto:viltrumitemods@muse.ai">viltrumitemods@muse.ai</a></div>
 </div>
 </section>
 <section class="catbar" id="catbar" aria-label="Browse the mod catalogue">
 <style>
 .catbar{max-width:1180px;margin:22px auto 0;padding:0 16px;position:sticky;top:82px;z-index:980}
-.catbar-in{border:1px solid rgba(212,175,55,.55);border-radius:18px;background:rgba(10,8,10,.88);backdrop-filter:blur(10px);padding:12px 14px 10px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.catbar-row{display:flex;gap:10px;flex-wrap:wrap}
-.catbar-row input[type="search"]{flex:1 1 240px;box-sizing:border-box;padding:11px 16px;border-radius:999px;border:1px solid rgba(212,175,55,.6);background:rgba(0,0,0,.45);color:#f3e9d2;font-size:15px;font-family:inherit;outline:none}
-.catbar-row input[type="search"]:focus{border-color:#f5d76e;box-shadow:0 0 0 3px rgba(245,215,110,.25)}
-.catbar-row input[type="search"]::placeholder{color:rgba(243,233,210,.55)}
-.catbar-row select{flex:0 1 auto;padding:11px 12px;border-radius:999px;border:1px solid rgba(212,175,55,.6);background:rgba(0,0,0,.45);color:#f3e9d2;font-size:14px;font-family:inherit;outline:none;cursor:pointer}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.chip{cursor:pointer;border-radius:999px;padding:6px 13px;border:1px solid rgba(212,175,55,.45);background:rgba(0,0,0,.35);color:#f3e9d2;font-size:12.5px;font-weight:700;font-family:inherit;letter-spacing:.02em}
-.chip:hover{border-color:#f5d76e}
-.chip.active{background:linear-gradient(180deg,#8a1420,#5c0a12);color:#fff;border-color:#f5d76e}
-#mod-search-count{margin:9px 2px 0;font-size:12.5px;opacity:.78;min-height:16px}
-#mod-empty{margin:8px 2px 0;font-size:13.5px;color:#f3e9d2}
-#mod-empty button{cursor:pointer;margin-left:8px;border-radius:999px;padding:5px 12px;border:1px solid rgba(212,175,55,.6);background:rgba(0,0,0,.4);color:var(--gold3,#f5d76e);font-weight:700;font-family:inherit;font-size:12.5px}
+.catbar-in{border:1px solid rgba(200,162,74,.45);border-top:3px double #c8a24a;border-radius:6px;background:linear-gradient(180deg,#1c1710,#17130c);backdrop-filter:blur(10px);padding:0 0 12px;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+.ldg-cat-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid rgba(200,162,74,.28);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#9a8d72}
+.ldg-cat-head b{color:#c8a24a}
+.catbar-row{display:flex;gap:10px;flex-wrap:wrap;padding:14px 16px 0}
+.catbar-row input[type="search"]{flex:1 1 240px;box-sizing:border-box;padding:11px 16px;border-radius:4px;border:1px solid rgba(200,162,74,.5);background:#0a0805;color:#f2e8d5;font-size:15px;font-family:inherit;outline:none}
+.catbar-row input[type="search"]:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+.catbar-row input[type="search"]::placeholder{color:rgba(201,187,156,.55)}
+.catbar-row select{flex:0 1 auto;width:auto;padding:11px 12px;border-radius:4px;border:1px solid rgba(200,162,74,.5);background:#0a0805;color:#f2e8d5;font-size:14px;font-family:inherit;outline:none;cursor:pointer}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;padding:0 16px}
+.chip{cursor:pointer;border-radius:999px;padding:6px 13px;border:1px solid rgba(200,162,74,.4);background:rgba(0,0,0,.3);color:#c9bb9c;font-size:12.5px;font-weight:700;font-family:inherit;letter-spacing:.02em}
+.chip:hover{border-color:#c8a24a;color:#f2e8d5}
+.chip.active{background:#c8a24a;color:#171106;border-color:#c8a24a}
+#mod-search-count{margin:10px 16px 0;font-size:12.5px;font-style:italic;color:#9a8d72;min-height:16px}
+#mod-empty{margin:8px 16px 0;font-size:13.5px;color:#f2e8d5}
+#mod-empty button{cursor:pointer;margin-left:8px;border-radius:999px;padding:5px 12px;border:1px solid rgba(200,162,74,.55);background:rgba(0,0,0,.4);color:#d4af37;font-weight:700;font-family:inherit;font-size:12.5px}
 @media(max-width:760px){.catbar{top:120px}.catbar-row select{flex:1 1 100%}}
 </style>
 <div class="catbar-in">
+<div class="ldg-cat-head"><span>Catalogue Index · Search &amp; Filter</span><span><b>41</b> public items on record</span></div>
 <div class="catbar-row">
 <input type="search" id="mod-search-input" placeholder="🔎 Search all mods — try &quot;toggle&quot;, &quot;x2&quot;, &quot;style&quot;…" aria-label="Search mods">
 <select id="mod-sort" aria-label="Sort mods">
