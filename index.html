@@ -486,6 +486,58 @@ section[id]{scroll-margin-top:132px}
 </style>
 <nav class="jumpnav" aria-label="Jump to section"><a href="#showcase">👑 RimWorld</a><a href="#totalwar">⚔️ Total War</a><a href="#zomboid">🧟 Zomboid</a><a href="#request">✉️ Request</a></nav>
 
+<style id="vm-deck-css">
+/* ===== VM SLIDE DECK (Concept 1, live build 2 Jan 2027) + Slide-1 Coverflow ===== */
+#vmProgress,#vmCounter,.vm-arrow,#vmDots,#vmSlideName{display:none}
+html.deck-on{overflow:hidden}
+html.deck-on body{overflow:hidden}
+html.deck-on main{max-width:none;width:100%;margin:0;padding:0}
+html.deck-on .jumpnav{display:none!important}
+html.deck-on #deck{display:flex;height:100vh;height:100dvh;transition:transform .65s cubic-bezier(.72,0,.18,1);will-change:transform}
+html.deck-on #deck.vm-noanim{transition:none}
+html.deck-on .vm-slide{flex:0 0 100%;height:100vh;height:100dvh;overflow:hidden;position:relative;min-width:0}
+html.deck-on .vm-slide-inner{height:100%;overflow-y:auto;overflow-x:hidden;padding-bottom:112px;overscroll-behavior:contain;scrollbar-width:thin}
+html.deck-on .vm-slide-inner .catbar{top:10px;margin-top:12px}
+html.deck-on #vmProgress{display:block;position:fixed;top:0;left:0;height:3px;width:16.667%;z-index:10005;background:linear-gradient(90deg,#c1121f,#d4af37,#fff0a6);box-shadow:0 0 14px rgba(245,215,110,.8);transition:width .6s cubic-bezier(.7,0,.2,1)}
+html.deck-on #vmCounter{display:block;position:fixed;right:22px;bottom:24px;z-index:9950;font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.18em;font-size:14px;color:#fff0a6;text-shadow:0 2px 10px #000}
+#vmCounter small{color:#b8b0a0;letter-spacing:.1em}
+html.deck-on .vm-arrow{display:flex;position:fixed;top:50%;transform:translateY(-50%);z-index:9950;width:54px;height:54px;border-radius:50%;border:1px solid rgba(212,175,55,.85);background:rgba(10,10,12,.78);color:#f5d76e;font-size:25px;line-height:1;cursor:pointer;backdrop-filter:blur(6px);align-items:center;justify-content:center;transition:background .2s,color .2s,opacity .2s;font-family:inherit;padding:0}
+.vm-arrow:hover{background:linear-gradient(135deg,#d4af37,#b8860b);color:#1a1200}
+#vmPrev{left:16px}#vmNext{right:16px}
+.vm-arrow.off{opacity:.22;pointer-events:none}
+html.deck-on #vmSlideName{display:block;position:fixed;bottom:54px;left:50%;transform:translateX(-50%);z-index:9950;font-family:Cinzel,Georgia,serif;font-size:12px;letter-spacing:.26em;color:#fff0a6;text-transform:uppercase;text-shadow:0 2px 8px #000;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;background:rgba(8,8,10,.55);padding:6px 14px;border-radius:99px;backdrop-filter:blur(6px)}
+html.deck-on #vmDots{display:flex;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9950;gap:9px;align-items:center;background:rgba(8,8,10,.55);padding:7px 12px;border-radius:99px;backdrop-filter:blur(6px)}
+.vm-dot{width:10px;height:10px;border-radius:99px;border:1px solid #d4af37;background:transparent;cursor:pointer;padding:0;transition:all .25s}
+.vm-dot.on{background:#f5d76e;box-shadow:0 0 12px rgba(245,215,110,.9);width:26px}
+@media(max-width:760px){html.deck-on .vm-arrow{display:none}#vmCounter{right:14px;bottom:22px;font-size:12.5px}#vmSlideName{bottom:50px;font-size:10.5px;letter-spacing:.18em}}
+@media(prefers-reduced-motion:reduce){html.deck-on #deck{transition:none}html.deck-on #vmProgress{transition:none}}
+/* --- Slide-1 coverflow (Concept 2 stage, compact, bottom-right of the front slide) --- */
+.vm-cf-wrap{width:min(620px,calc(100% - 32px));margin:34px max(16px,calc((100% - 1180px)/2 + 16px)) 4px auto}
+.vm-cf-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:2px}
+.vm-cf-kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#c8a24a;font-weight:700}
+.vm-cf-name{font-family:Cinzel,Georgia,serif;letter-spacing:.14em;font-size:13px;color:#fff0a6;text-transform:uppercase;white-space:nowrap}
+.vm-cf-stage{position:relative;height:252px;perspective:1200px;overflow:hidden;touch-action:pan-y;cursor:grab}
+.vm-cf-stage:active{cursor:grabbing}
+.vm-cf{position:absolute;left:50%;top:50%;width:330px;max-width:66vw;aspect-ratio:16/9;padding:0;appearance:none;-webkit-appearance:none;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,55,.5);box-shadow:0 24px 55px rgba(0,0,0,.65);transition:transform .55s cubic-bezier(.7,0,.2,1),opacity .55s,filter .55s;background:#000;cursor:pointer;font-family:inherit}
+.vm-cf img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.vm-cf-gloss{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.13) 48%,transparent 62%);pointer-events:none}
+.vm-cf-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88));display:flex;justify-content:space-between;align-items:flex-end;gap:8px;text-align:left}
+.vm-cf-cap b{font-family:Cinzel,Georgia,serif;font-size:16px;letter-spacing:.04em;color:#fff0a6;text-shadow:0 2px 8px #000}
+.vm-cf-cap span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#f5d76e;white-space:nowrap}
+.vm-cf-floor{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:88%;height:30px;background:radial-gradient(50% 100% at 50% 50%,rgba(212,175,55,.20),transparent 70%);filter:blur(4px);pointer-events:none}
+.vm-cf-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:2px}
+.vm-cf-arrow{width:42px;height:42px;border-radius:50%;border:1px solid rgba(212,175,55,.8);background:rgba(10,10,12,.8);color:#f5d76e;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;font-family:inherit;padding:0}
+.vm-cf-arrow:hover{background:linear-gradient(135deg,#d4af37,#b8860b);color:#1a1200}
+.vm-cf-dots{display:flex;gap:8px}
+.vm-cf-dot{width:9px;height:9px;border-radius:50%;border:1px solid #d4af37;background:transparent;cursor:pointer;padding:0}
+.vm-cf-dot.on{background:#f5d76e;box-shadow:0 0 10px rgba(245,215,110,.9)}
+@media(max-width:760px){.vm-cf-wrap{margin:26px auto 0;width:100%}.vm-cf-stage{height:210px}.vm-cf{width:252px}.vm-cf-cap b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.vm-cf{transition:none}}
+</style>
+<main id="main">
+<div id="deck">
+<section class="vm-slide" data-slide="frontpage" aria-label="Front page">
+<div class="vm-slide-inner">
 <header class="wr-hero">
 <img class="wr-hero-base" src="header-art.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'">
 <img class="wr-hero-art" src="warroom-hero.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'">
@@ -647,6 +699,7 @@ lite-youtube.lyt-activated > .lyt-playbtn {
 </header>
 
 
+
 <div class="wr-stats" aria-label="ViltrumiteMods in numbers">
 <div class="wr-stat"><b data-stat="items">41</b><span>PUBLISHED MODS</span></div>
 <div class="wr-stat"><b data-stat="subscriptions">8,717</b><span>WORKSHOP SUBSCRIBERS</span><div class="wr-live">● LIVE FROM THE WORKSHOP</div></div>
@@ -654,10 +707,7 @@ lite-youtube.lyt-activated > .lyt-playbtn {
 <div class="wr-stat"><b>13 · 23 · 5</b><span>RIMWORLD · TW3K · ZOMBOID</span></div>
 </div>
 
-
 <div class="wr-wire" aria-label="War Wire — latest news"><b>WAR WIRE</b><div class="wr-wire-view"><div class="wr-wire-move"><span>No Moral add-ons published — Balance · TROM · TUP</span><span>Knox County Careers — all five volumes live on the Workshop</span><span>Towers Nerf — No Damage Edition joins the Total War line-up</span><span>God-Emperor Empire — 208 active on RimWorld 1.7</span><span>Testers wanted — God-Emperor on RimWorld 1.7 · join the Discord</span><span>Ajax's Cheat Menu — the imperial dev console, now with Toggle All</span><span>No Moral add-ons published — Balance · TROM · TUP</span><span>Knox County Careers — all five volumes live on the Workshop</span><span>Towers Nerf — No Damage Edition joins the Total War line-up</span><span>God-Emperor Empire — 208 active on RimWorld 1.7</span><span>Testers wanted — God-Emperor on RimWorld 1.7 · join the Discord</span><span>Ajax's Cheat Menu — the imperial dev console, now with Toggle All</span></div></div></div>
-
-
 
 <section class="roadmap ldg" aria-label="What's new and what's next">
 <style>
@@ -831,13 +881,26 @@ lite-youtube.lyt-activated > .lyt-playbtn {
 })();
 </script>
 </section>
-<section class="cta-band ldg" aria-label="Request, report, or work with ViltrumiteMods">
-<div class="ldg-actions">
-<div class="ldg-action"><h3>✉️ Request a Mod</h3><p>Tell us what you want made — for RimWorld, Total War, or any game.</p><a class="ldg-btn" href="#request">Make a Request →</a></div>
-<div class="ldg-action"><h3>🛠️ Report an Issue</h3><p>Bug, crash or broken download? Report it and it goes on the fix list.</p><a class="ldg-btn" href="#report">Report an Issue →</a></div>
-<div class="ldg-action"><h3>🤝 Work With Us</h3><p>Collaborations and mod ideas welcome — write to viltrumitemods@muse.ai</p><a class="ldg-btn" href="mailto:viltrumitemods@muse.ai">viltrumitemods@muse.ai</a></div>
+
+<div class="vm-cf-wrap" aria-label="Choose your front — cover showcase">
+<div class="vm-cf-head"><span class="vm-cf-kicker">Choose Your Front</span><span class="vm-cf-name" id="vmCfName">RimWorld</span></div>
+<div class="vm-cf-stage" id="vmCfStage">
+<div class="vm-cf-floor" aria-hidden="true"></div>
+<button type="button" class="vm-cf" data-target="1" data-name="RimWorld" aria-label="RimWorld — go to the RimWorld slide"><img src="covers/3860249111.jpg" alt="" loading="lazy" decoding="async"><span class="vm-cf-gloss" aria-hidden="true"></span><span class="vm-cf-cap"><b>RimWorld</b><span>13 Mods + Collection</span></span></button>
+<button type="button" class="vm-cf" data-target="2" data-name="Total War" aria-label="Total War: THREE KINGDOMS — go to the Total War slide"><img src="covers/3436008826.jpg" alt="" loading="lazy" decoding="async"><span class="vm-cf-gloss" aria-hidden="true"></span><span class="vm-cf-cap"><b>Total War</b><span>23 Mods</span></span></button>
+<button type="button" class="vm-cf" data-target="3" data-name="Project Zomboid" aria-label="Project Zomboid — go to the Zomboid slide"><img src="covers/3867342004.jpg" alt="" loading="lazy" decoding="async"><span class="vm-cf-gloss" aria-hidden="true"></span><span class="vm-cf-cap"><b>Project Zomboid</b><span>5 Mods · Build 42</span></span></button>
+<button type="button" class="vm-cf" data-target="4" data-name="ViltrumiteTrainer" aria-label="ViltrumiteTrainer — go to the Trainer slide"><img src="covers/trainer.webp" alt="" loading="lazy" decoding="async"><span class="vm-cf-gloss" aria-hidden="true"></span><span class="vm-cf-cap"><b>Trainer</b><span>Free Beta</span></span></button>
+</div>
+<div class="vm-cf-nav">
+<button type="button" class="vm-cf-arrow" id="vmCfPrev" aria-label="Previous cover">‹</button>
+<div class="vm-cf-dots" id="vmCfDots"></div>
+<button type="button" class="vm-cf-arrow" id="vmCfNext" aria-label="Next cover">›</button>
+</div>
+</div>
 </div>
 </section>
+<section class="vm-slide" data-slide="rimworld" aria-label="RimWorld — The War Table">
+<div class="vm-slide-inner">
 <section class="catbar" id="catbar" aria-label="Browse the mod catalogue">
 <style>
 .catbar{max-width:1180px;margin:22px auto 0;padding:0 16px;position:sticky;top:82px;z-index:980}
@@ -888,7 +951,6 @@ lite-youtube.lyt-activated > .lyt-playbtn {
 <p id="mod-empty" hidden>Nothing matches — clear the filters to see all mods.<button type="button" id="mod-clear">Clear filters</button></p>
 </div>
 </section>
-<main id="main">
 <section class="plain wartable" id="showcase" aria-label="Featured RimWorld 1.7 mods">
 <style>
 .wartable .wt-table{max-width:1300px;margin:26px auto;padding:46px 46px 60px;color:#e8e2cf;font-family:'Trebuchet MS',Verdana,sans-serif;background:repeating-linear-gradient(0deg,rgba(232,226,207,.045) 0 1px,transparent 1px 64px),repeating-linear-gradient(90deg,rgba(232,226,207,.045) 0 1px,transparent 1px 64px),radial-gradient(ellipse at 50% 30%,#2b3d27 0%,#1d291b 55%,#141a13 100%);border:10px solid #4a3823;outline:2px solid #6d5738;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 120px rgba(0,0,0,.45)}
@@ -1126,7 +1188,6 @@ lite-youtube.lyt-activated > .lyt-playbtn {
   <div class="wt-foot">The War Table · Strategy-board treatment</div>
 </div>
 </section>
-
 <style>
 /* ===== Legacy catalogue restyle (2 Jan 2027): the Total War, Zomboid and Projects sections still wore the pre-redesign catalogue card design under the new War Table — flat charcoal cards, a duplicated game badge, a double arrow on every Steam link and an unstyled run-together stats line. Scoped CSS only: card structure, search, chip filters and stats injection are untouched. ===== */
 #projects .card,#totalwar .card,#zomboid .card{background:linear-gradient(168deg,#1a1e27,#0b0d12 62%);border:1px solid rgba(201,168,106,.42);border-radius:14px;box-shadow:0 16px 38px rgba(0,0,0,.5)}
@@ -1144,7 +1205,219 @@ lite-youtube.lyt-activated > .lyt-playbtn {
 #projects .card-stats b,#totalwar .card-stats b,#zomboid .card-stats b{color:#f0e8d2;font-size:13px}
 #projects .card-stats span+span::before,#totalwar .card-stats span+span::before,#zomboid .card-stats span+span::before{content:" · "}
 </style>
+</div>
+</section>
+<section class="vm-slide" data-slide="totalwar" aria-label="Total War: THREE KINGDOMS">
+<div class="vm-slide-inner">
+<section class="plain" id="totalwar">
+<h2>Total War: THREE KINGDOMS</h2>
+<p class="sub">Total War Project 2025-2026 (active) — all 20 Total War mods with fresh cover art. Click any cover to open it on Steam.</p>
+<div class="cards">
+<article data-tags="unit-size battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3442883385" target="_blank" rel="noopener"><img loading="lazy" src="covers/3442883385.jpg" alt="x2 Unit Advanced cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Advanced</h3><p>Doubled units with formation, attack, armour-piercing, morale and health adjustments.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3442883385" target="_blank" rel="noopener" aria-label="View x2 Unit Advanced on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440338216" target="_blank" rel="noopener"><img loading="lazy" src="covers/3440338216.jpg" alt="Towers nerf cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Towers nerf</h3><p>Settlement towers nerfed for range and accuracy; placeable arrow towers slightly buffed.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440338216" target="_blank" rel="noopener" aria-label="View Towers nerf on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867130085" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867130085.jpg" alt="Towers Nerf — No Damage Edition cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Towers Nerf — No Damage Edition</h3><p>The towers still shoot — they just can't hurt anyone. The No Damage edition of Towers Nerf: settlement towers keep their reduced range and accuracy, with damage set to zero. Standalone — or load it above the original if you run both.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867130085" target="_blank" rel="noopener" aria-label="View Towers Nerf — No Damage Edition on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440338155" target="_blank" rel="noopener"><img loading="lazy" src="covers/3440338155.jpg" alt="Generals death impacts battles cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Generals death impacts battles</h3><p>Morale penalties when a general dies or flees — battles turn on leadership.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440338155" target="_blank" rel="noopener" aria-label="View Generals death impacts battles on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440337990" target="_blank" rel="noopener"><img loading="lazy" src="covers/3440337990.jpg" alt="Routing units are vulnerable cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Routing units are vulnerable</h3><p>Broken, fleeing units take more damage so infantry can finish the rout.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440337990" target="_blank" rel="noopener" aria-label="View Routing units are vulnerable on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440337944" target="_blank" rel="noopener"><img loading="lazy" src="covers/3440337944.jpg" alt="Armour effectiveness buff Lite cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Armour effectiveness buff Lite</h3><p>1.5× armour effectiveness for everyone, heroes included, melee and missiles.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440337944" target="_blank" rel="noopener" aria-label="View Armour effectiveness buff Lite on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440314192" target="_blank" rel="noopener"><img loading="lazy" src="covers/3440314192.jpg" alt="Bonus Against Cavalry cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Bonus Against Cavalry</h3><p>Weapon-based anti-cavalry bonuses for spears, glaives, ji halberds and more.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440314192" target="_blank" rel="noopener" aria-label="View Bonus Against Cavalry on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="unit-size battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3437720698" target="_blank" rel="noopener"><img loading="lazy" src="covers/3437720698.jpg" alt="X2 Units Infantry & Archers Only cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>X2 Units Infantry & Archers Only</h3><p>Infantry and archers doubled; cavalry stays at original size.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3437720698" target="_blank" rel="noopener" aria-label="View X2 Units Infantry & Archers Only on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="campaign toggle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3437077292" target="_blank" rel="noopener"><img loading="lazy" src="covers/3437077292.jpg" alt="One Turn Reforms cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>One Turn Reforms</h3><p>Player / AI toggle at campaign start — every reform takes just one turn, first reform included.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3437077292" target="_blank" rel="noopener" aria-label="View One Turn Reforms on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="campaign qol" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3436266415" target="_blank" rel="noopener"><img loading="lazy" src="covers/3436266415.jpg" alt="Disable Night Time cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Disable Night Time</h3><p>No more night battles — fight in daylight, every time.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3436266415" target="_blank" rel="noopener" aria-label="View Disable Night Time on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="unit-size" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3436008826" target="_blank" rel="noopener"><img loading="lazy" src="covers/3436008826.jpg" alt="x2 Unit Size cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size</h3><p>The original doubled unit sizes — now leaner. Pure vanilla in the base pack, with separate add-ons for TROM, Guv's, Radious, MTU and 190 Expanded. Bigger battles, same health and morale.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3436008826" target="_blank" rel="noopener" aria-label="View x2 Unit Size on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="unit-size addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867002880" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867002880.jpg" alt="x2 Unit Size — TROM Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size — TROM Add-On</h3><p>Doubled unit sizes for TROM's own units, retunes included. Requires the base x2 Unit Size pack.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867002880" target="_blank" rel="noopener" aria-label="View x2 Unit Size — TROM Add-On on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="unit-size addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003226" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867003226.jpg" alt="x2 Unit Size — Guv's Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size — Guv's Add-On</h3><p>Doubled unit sizes for Guv's Additional Unique Units, including the Eight Princes companion. Requires the base x2 Unit Size pack.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003226" target="_blank" rel="noopener" aria-label="View x2 Unit Size — Guv's Add-On on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="unit-size addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003487" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867003487.jpg" alt="x2 Unit Size — Radious Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size — Radious Add-On</h3><p>Doubled unit sizes for Radious Part 1 + Part 2 units. Requires the base x2 Unit Size pack.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003487" target="_blank" rel="noopener" aria-label="View x2 Unit Size — Radious Add-On on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="unit-size addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003742" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867003742.jpg" alt="x2 Unit Size — MTU Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size — MTU Add-On</h3><p>Doubled bodyguards for Make Them Unique's generals. Requires the base x2 Unit Size pack.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003742" target="_blank" rel="noopener" aria-label="View x2 Unit Size — MTU Add-On on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="unit-size addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867071903" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867071903.jpg" alt="x2 Unit Size — 190 Expanded Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size — 190 Expanded Add-On</h3><p>Doubled unit sizes for 190 Expanded's own added units — 498 of them. Requires the base x2 Unit Size pack.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867071903" target="_blank" rel="noopener" aria-label="View x2 Unit Size — 190 Expanded Add-On on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="scenario campaign" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435506054" target="_blank" rel="noopener"><img loading="lazy" src="covers/3435506054.jpg" alt="赤壁之战 Red Cliffs cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>赤壁之战 Red Cliffs</h3><p>Red Cliffs start-position scenario with scripted Changban and alliance events. By 大相 — ViltrumiteMods co-author.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435506054" target="_blank" rel="noopener" aria-label="View 赤壁之战 Red Cliffs on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="campaign toggle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435475416" target="_blank" rel="noopener"><img loading="lazy" src="covers/3435475416.jpg" alt="One Turn Construction cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>One Turn Construction</h3><p>Every building constructs in a single turn.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435475416" target="_blank" rel="noopener" aria-label="View One Turn Construction on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="campaign toggle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435050846" target="_blank" rel="noopener"><img loading="lazy" src="covers/3435050846.jpg" alt="One Child Max cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>One Child Max (Campaign)</h3><p>Families limited to one child maximum. Cleaner family trees. Now with a Player Only / Player + AI toggle.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435050846" target="_blank" rel="noopener" aria-label="View One Child Max on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="battle toggle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435044219" target="_blank" rel="noopener"><img loading="lazy" src="covers/3435044219.jpg" alt="No Moral cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>No Moral</h3><p>No routing, no breaking — units fight to the last man. Now with a campaign-start toggle: Player Only or Player + AI.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435044219" target="_blank" rel="noopener" aria-label="View No Moral on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="battle addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867706793" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867706793.jpg" alt="No Moral — Alternate Balance (190E) Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>No Moral — Alternate Balance (190E) Add-On</h3><p>No Moral for Alternate Balance (190E): patches all 747 of the overhaul’s units to morale 9999, so nobody routs. Requires Alternate Balance (190E) and the core No Moral mod.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867706793" target="_blank" rel="noopener" aria-label="View No Moral — Alternate Balance (190E) Add-On on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="battle addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867707256" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867707256.jpg" alt="No Moral — TROM Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>No Moral — TROM Add-On</h3><p>No Moral for TROM: patches all 532 of the overhaul’s units to morale 9999, so nobody routs. Requires TROM and the core No Moral mod.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867707256" target="_blank" rel="noopener" aria-label="View No Moral — TROM Add-On on Steam (opens in new tab)">View on Steam →</a></div></article>
+<article data-tags="battle addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867707907" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867707907.jpg" alt="No Moral — TUP Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>No Moral — TUP Add-On</h3><p>No Moral for TUP: patches the pack’s 4 unique units to morale 9999, so nobody routs. Requires TUP (Total Unique Pack) and the core No Moral mod.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867707907" target="_blank" rel="noopener" aria-label="View No Moral — TUP Add-On on Steam (opens in new tab)">View on Steam →</a></div></article>
+</div>
+</section>
+</div>
+</section>
+<section class="vm-slide" data-slide="zomboid" aria-label="Project Zomboid">
+<div class="vm-slide-inner">
+<section class="plain" id="zomboid">
+<h2>Project Zomboid</h2>
+<p class="sub">The Knox County Careers series — all 5 Project Zomboid releases for Build 42, with fresh cover art. Click any cover to open it on Steam, or browse the whole series in the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867665667" target="_blank" rel="noopener">Knox County Careers Collection</a>.</p>
+<div class="cards">
+<article data-tags="careers occupations traits" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867342004" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867342004.jpg" alt="Knox County Careers — Traits & Occupations (Vol. 1) cover art" width="512" height="512" decoding="async"></a><div class="card-body"><span class="tag">Project Zomboid · Build 42</span><h3>Knox County Careers — Traits &amp; Occupations (Vol. 1)</h3><p>The pack that started the series: six occupations and twelve traits that could have shipped with the game — Ex-Quartermaster, Night-Shift Nurse, Farmhand, Radio Technician, Short-Order Cook and Locksmith. Vanilla-faithful, additions-only, and proven in game on Build 42.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867342004" target="_blank" rel="noopener" aria-label="View Knox County Careers — Traits & Occupations (Vol. 1) on Steam (opens in new tab)">View on Steam Workshop →</a></div></article>
+<article data-tags="careers occupations traits" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867670617" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867670617.jpg" alt="Knox County Careers — Blue Collar (Vol. 2) cover art" width="512" height="512" decoding="async"></a><div class="card-body"><span class="tag">Project Zomboid · Build 42</span><h3>Knox County Careers — Blue Collar (Vol. 2)</h3><p>Volume 2: the trades that built the county, now trying to survive it. Six occupations — Long-Haul Trucker, Plumber, Welder, Demolition Worker, Crane Operator and Road Crew — plus twelve more traits, balanced line by line against the vanilla roster.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867670617" target="_blank" rel="noopener" aria-label="View Knox County Careers — Blue Collar (Vol. 2) on Steam (opens in new tab)">View on Steam Workshop →</a></div></article>
+<article data-tags="careers occupations traits" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867678575" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867678575.jpg" alt="Knox County Careers — First Responders (Vol. 3) cover art" width="512" height="512" decoding="async"></a><div class="card-body"><span class="tag">Project Zomboid · Build 42</span><h3>Knox County Careers — First Responders (Vol. 3)</h3><p>Volume 3: the people who answer when everyone else is calling for help. Six first-responder occupations — 911 Dispatcher, Paramedic, Lifeguard, Search &amp; Rescue Volunteer, Prison Officer and Disaster Relief Worker — plus twelve new traits.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867678575" target="_blank" rel="noopener" aria-label="View Knox County Careers — First Responders (Vol. 3) on Steam (opens in new tab)">View on Steam Workshop →</a></div></article>
+<article data-tags="careers occupations traits" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867678700" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867678700.jpg" alt="Knox County Careers — Odd Jobs & Underground (Vol. 4) cover art" width="512" height="512" decoding="async"></a><div class="card-body"><span class="tag">Project Zomboid · Build 42</span><h3>Knox County Careers — Odd Jobs &amp; Underground (Vol. 4)</h3><p>Volume 4: the night shifts, the side hustles and the jobs nobody puts on a résumé. Six occupations — Taxi Driver, Janitor, Exterminator, Bouncer, Moonshiner and Undertaker — plus twelve new traits.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867678700" target="_blank" rel="noopener" aria-label="View Knox County Careers — Odd Jobs & Underground (Vol. 4) on Steam (opens in new tab)">View on Steam Workshop →</a></div></article>
+<article data-tags="careers traits" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867679033" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867679033.jpg" alt="Knox County Careers — Bad Habits cover art" width="512" height="512" decoding="async"></a><div class="card-body"><span class="tag">Project Zomboid · Build 42</span><h3>Knox County Careers — Bad Habits</h3><p>The traits-only companion to the series: twelve new selectable traits — five worth paying for, seven that pay you — from Sweet Tooth and Creature of Habit to Caffeine Dependent and Restless Sleeper. No occupations, no rebalances, no power creep.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867679033" target="_blank" rel="noopener" aria-label="View Knox County Careers — Bad Habits on Steam (opens in new tab)">View on Steam Workshop →</a></div></article>
+</div>
+</section>
+</div>
+</section>
+<section class="vm-slide" data-slide="trainer" aria-label="ViltrumiteTrainer">
+<div class="vm-slide-inner">
 <section id="projects"><h2>Projects</h2><p class="sub">Desktop projects from ViltrumiteMods, separate from the Steam mod collections.</p><div class="cards"><article id="trainer" class="card"><img src="covers/trainer.webp" alt="ViltrumiteTrainer desktop trainer dashboard artwork — free beta, no account" width="1920" height="1080" loading="lazy" decoding="async"><div class="card-body"><span class="tag">Desktop App · <span class="beta-badge">BETA</span></span><h3>ViltrumiteTrainer</h3><p><strong>Beta — work in progress, not a finished public release.</strong> A free desktop trainer with no account or sign-in ever. Download once, then use Check Updates inside the trainer for verified updates. Single-player only.</p><a class="steam" href="trainer/ViltrumiteTrainer.exe">Download Beta Trainer →</a></div></article></div></section>
+</div>
+</section>
+<section class="vm-slide" data-slide="support" aria-label="Support & Contact">
+<div class="vm-slide-inner">
+<section class="cta-band ldg" aria-label="Request, report, or work with ViltrumiteMods">
+<div class="ldg-actions">
+<div class="ldg-action"><h3>✉️ Request a Mod</h3><p>Tell us what you want made — for RimWorld, Total War, or any game.</p><a class="ldg-btn" href="#request">Make a Request →</a></div>
+<div class="ldg-action"><h3>🛠️ Report an Issue</h3><p>Bug, crash or broken download? Report it and it goes on the fix list.</p><a class="ldg-btn" href="#report">Report an Issue →</a></div>
+<div class="ldg-action"><h3>🤝 Work With Us</h3><p>Collaborations and mod ideas welcome — write to viltrumitemods@muse.ai</p><a class="ldg-btn" href="mailto:viltrumitemods@muse.ai">viltrumitemods@muse.ai</a></div>
+</div>
+</section>
+<style>
+/* ===== TAVERN NOTICE BOARD (bottom sections, concept 3) ===== */
+.tavern-board{position:relative;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 148px),linear-gradient(180deg,#2e2113,#241a0f 45%,#1d150b);border:10px solid #120d06;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(200,162,74,.22),inset 0 0 60px rgba(0,0,0,.65),0 24px 60px rgba(0,0,0,.55);padding:38px 34px 42px}
+.tavern-board::before{content:"";position:absolute;inset:8px;border:1px solid rgba(200,162,74,.18);border-radius:4px;pointer-events:none}
+.tavern-head{text-align:center;margin-bottom:26px;position:relative}
+.tavern-kicker{color:#d4af37;letter-spacing:.3em;font-size:11px;font-weight:700}
+.tavern-head h2{display:block;color:#f2e8d5;font-size:clamp(30px,4.6vw,42px);margin-top:8px;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.tavern-head h2::after{display:none}
+.tavern-head p{color:#c9bb9c;font-family:'Noto Serif Display',Georgia,serif;font-style:italic;font-size:18px;margin:8px auto 0;max-width:640px}
+.tavern-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:30px;align-items:start}
+.tavern-parch{position:relative;color:#2b2010;background:linear-gradient(160deg,#f7edd6,#f2e8d5 55%,#e9dbbc);border-radius:3px;box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 0 40px rgba(160,120,50,.12);padding:30px 32px}
+.tavern-parch::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37 38%,#7a5f1d 78%,#4a380e);box-shadow:0 4px 7px rgba(0,0,0,.55),inset 0 -2px 3px rgba(0,0,0,.4);z-index:3}
+.tavern-parch h3{font-family:Cinzel,Georgia,serif;font-size:28px;line-height:1.15;color:#2b2010;margin:0 0 10px}
+.tavern-parch p{color:#43331a;font-size:16.5px;margin:0 0 12px}
+.tavern-parch .tavern-serif-i{font-family:'Noto Serif Display',Georgia,serif;font-style:italic}
+.tavern-credits h3{font-size:22px}
+.tavern-empty{margin-top:6px;border:1.5px dashed rgba(90,72,38,.55);border-radius:6px;padding:16px;text-align:center;color:#5a4826;font-family:'Noto Serif Display',Georgia,serif;font-style:italic;background:rgba(255,255,255,.25)}
+.tavern-chalk{margin-top:14px;color:#5a4826;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.tilt-l{transform:rotate(-1.1deg)}.tilt-r{transform:rotate(1deg)}
+/* Form board: parchment shell + paper-slip tabs over the live form */
+#request.tavern-board .form-shell{position:relative;max-width:860px;margin:26px auto 0;color:#2b2010;background:linear-gradient(160deg,#f7edd6,#f2e8d5 55%,#e9dbbc);border-radius:3px;box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 0 40px rgba(160,120,50,.12);padding:34px 32px 30px}
+#request.tavern-board .form-shell::before,#request.tavern-board .form-shell::after{content:"";position:absolute;top:-11px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37 38%,#7a5f1d 78%,#4a380e);box-shadow:0 4px 7px rgba(0,0,0,.55),inset 0 -2px 3px rgba(0,0,0,.4);z-index:3}
+#request.tavern-board .form-shell::before{left:26px}
+#request.tavern-board .form-shell::after{right:26px}
+#request.tavern-board .tabbar{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0;margin:-58px auto 20px;border:none;background:transparent;border-radius:0;max-width:680px;position:relative;z-index:2}
+#request.tavern-board .tabbar .btn{width:auto;margin:0;background:linear-gradient(160deg,#efe2c2,#e2d0a4);color:#2b2010;border:1px solid rgba(90,72,38,.4);border-radius:3px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:16px;padding:14px 24px;box-shadow:0 8px 18px rgba(0,0,0,.4);overflow:visible;min-height:0}
+#request.tavern-board .tabbar .btn::after{display:none}
+#request.tavern-board .tabbar .btn::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37 38%,#7a5f1d 78%,#4a380e);box-shadow:0 4px 7px rgba(0,0,0,.55);z-index:2}
+#request.tavern-board .tabbar .btn:first-child{transform:rotate(-1.4deg)}
+#request.tavern-board .tabbar .btn:last-child{transform:rotate(1.2deg)}
+#request.tavern-board .tabbar .btn[aria-selected="true"]{background:linear-gradient(160deg,#f9f0da,#f2e8d5);color:#2b2010;box-shadow:0 8px 18px rgba(0,0,0,.4),0 0 0 2px #d4af37}
+#request.tavern-board #formTitle{display:block;color:#2b2010;text-shadow:none}
+#request.tavern-board #formTitle::after{display:none}
+#request.tavern-board #formIntro{color:#5a4826}
+#request.tavern-board .required-note{color:#5a4826}
+#request.tavern-board label{color:#2b2010}
+#request.tavern-board .req-mark{color:#8a2f1d}
+#request.tavern-board .optional{color:#5a4826}
+#request.tavern-board .help{color:#5a4826}
+#request.tavern-board .error{color:#a02318}
+#request.tavern-board .count{color:#5a4826}
+#request.tavern-board input,#request.tavern-board select,#request.tavern-board textarea{background:#fffaf0;color:#2b2010;border:1.5px solid #b8a678;border-radius:5px}
+#request.tavern-board input:focus,#request.tavern-board select:focus,#request.tavern-board textarea:focus{border-color:#8a7238;box-shadow:0 0 0 3px rgba(138,114,56,.22)}
+#request.tavern-board #turnstileWidget{margin-top:22px;border:2px dashed #8a7238;background:rgba(200,162,74,.14);border-radius:6px;padding:14px;display:flex;justify-content:center;align-items:center;min-height:70px}
+#request.tavern-board #turnstileWidget:empty::after{content:"\1F6E1  Human verification loads here";color:#5a4826;font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.06em;font-size:14px}
+#request.tavern-board button.submit{background:linear-gradient(180deg,#d4af37,#a9852f);color:#171106;border:1px solid #6e5518;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#request.tavern-board #formStatus.success{color:#2f4415;background:#e7f0d8;border:1px solid #6d8a3a}
+#request.tavern-board #formStatus.failure{color:#7a1a10;background:#f6ddd8;border:1px solid #b0503c}
+#request.tavern-board #formStatus.info{color:#5a4826;background:rgba(200,162,74,.16);border:1px solid rgba(138,114,56,.5)}
+/* Support plaques */
+section.tavern-plaques{background:transparent;border:none;box-shadow:none;backdrop-filter:none;text-align:center}
+.tavern-plaques h2{display:block}
+.tavern-plaques h2::after{margin:10px auto 0}
+.tavern-plaques-sub{color:#c9bb9c;font-family:'Noto Serif Display',Georgia,serif;font-style:italic;font-size:18px;max-width:700px;margin:10px auto 16px}
+.plaque-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
+.tavern-plaques .plaque{position:relative;background:linear-gradient(180deg,#2a2012,#1c150c);border:1px solid rgba(212,175,55,.34);border-top:3px solid #8a7238;color:#f5f0e6;text-decoration:none;padding:16px 20px 13px;border-radius:4px;font-family:Cinzel,Georgia,serif;font-weight:700;min-width:148px;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.tavern-plaques .plaque small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:500;color:#b8b0a0;margin-top:3px;font-size:12px}
+.tavern-plaques .plaque::before,.tavern-plaques .plaque::after{content:"";position:absolute;top:6px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37,#5c4712)}
+.tavern-plaques .plaque::before{left:8px}.tavern-plaques .plaque::after{right:8px}
+.tavern-plaques .plaque:hover{border-color:#d4af37;color:#fff}
+/* Carved footer */
+footer.tavern-footer{background:linear-gradient(180deg,#241a0f,#150f08);border:2px solid #0a0703;box-shadow:inset 0 0 0 1px rgba(200,162,74,.25),inset 0 0 40px rgba(0,0,0,.6);border-radius:8px;text-align:center;padding:30px 22px 24px;margin:26px auto 40px}
+.tavern-sign{font-family:Cinzel,Georgia,serif;font-size:22px;color:#f2e8d5;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.7)}
+footer.tavern-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-top:14px}
+footer.tavern-footer nav a{color:#c9bb9c;text-decoration:none;font-size:14px;margin:0}
+footer.tavern-footer nav a:hover{color:#f5d76e}
+.tavern-fiverr{display:block;margin-top:16px;font-size:11px;opacity:.55;color:#c9bb9c;text-decoration:none}
+@media(max-width:760px){.tavern-grid{grid-template-columns:1fr}.tavern-board{padding:26px 16px 30px}.tavern-parch{padding:24px 20px}#request.tavern-board .form-shell{padding:30px 20px 24px}#request.tavern-board .tabbar{margin-top:-50px}}
+</style>
+<section class="tavern-board" aria-label="Support ViltrumiteMods on Ko-fi">
+<div class="tavern-head"><div class="tavern-kicker">✦ &nbsp;PINNED BY THE BARKEEP&nbsp; ✦</div><h2>☕ Fuel the Empire</h2><p>The house note, pinned front and centre — have a read before you order.</p></div>
+<div class="tavern-grid">
+<article class="tavern-parch tilt-l">
+<h3>A Note From the House</h3>
+<p>If the mods have earned it, a coffee on Ko-fi goes straight into new mods, custom assets, and keeping the collections tested and clean.</p>
+<p class="tavern-serif-i">Buy the house a round, and the next round of mods is on its way.</p>
+<a class="btn btn-gold" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Support on Ko-fi</a>
+</article>
+<article class="tavern-parch tilt-r tavern-credits">
+<h3>Supporter Credits</h3>
+<div class="tavern-empty">Be the first name here — Ko-fi supporters are credited on this page.</div>
+<div class="tavern-chalk">✎ The board's first line is still empty…</div>
+<p style="font-size:14.5px">Supporters' names are chalked and pinned right here, where every visitor to the board will see them.</p>
+</article>
+</div>
+<div class="tavern-plaques">
+<h2>Support My Mods</h2>
+<p class="tavern-plaques-sub">Every coffee goes into mod creation, testing, and keeping collections updated and tested clean.</p>
+<a class="btn btn-gold" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Support on Ko-fi</a>
+<div class="plaque-row">
+<a class="plaque" href="https://steamcommunity.com/profiles/76561198087454062/" target="_blank" rel="noopener">Steam Profile<small>Friend plaque № 1</small></a>
+<a class="plaque" href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord<small>Friend plaque № 2</small></a>
+<a class="plaque" href="https://www.youtube.com/@ViltrumiteMods" target="_blank" rel="noopener">YouTube<small>Friend plaque № 3</small></a>
+<a class="plaque" href="https://www.reddit.com/user/ViltrumiteMods/" target="_blank" rel="noopener">Reddit<small>Friend plaque № 4</small></a>
+<a class="plaque" href="https://x.com/ViltrumiteMods" target="_blank" rel="noopener">X<small>Friend plaque № 5</small></a>
+<a class="plaque" href="https://steamcommunity.com/groups/viltrumitemods" target="_blank" rel="noopener">Steam Group<small>Friend plaque № 6</small></a>
+</div>
+</div>
+</section>
+<section id="request" class="tavern-board"><span id="report"></span>
+<div class="tavern-head"><div class="tavern-kicker">✦ &nbsp;PIN A SLIP TO THE BOARD&nbsp; ✦</div><h2>Leave a Handbill</h2><p>Two slips, one board — pick the one you need and write it out.</p></div>
+<div class="form-shell">
+<div role="tablist" aria-label="Choose request or issue report" class="tabbar">
+<button type="button" id="tabRequest" class="btn" role="tab" aria-selected="true" aria-controls="reqForm">🎮 Request a Mod</button>
+<button type="button" id="tabReport" class="btn" role="tab" aria-selected="false" aria-controls="reqForm" tabindex="-1">⚠ Report Issue / 报告问题</button>
+</div>
+<h2 id="formTitle">Request a Mod</h2>
+<p id="formIntro">Tell us what you want made. Clear details make it much easier to judge, build, and test.</p>
+<p class="required-note"><span class="req-mark" aria-hidden="true">*</span> Required field</p>
+<form id="reqForm" role="tabpanel" aria-labelledby="tabRequest" novalidate>
+<div class="form-grid">
+<div class="field">
+<label for="reqName">Your name / Steam name <span class="req-mark" aria-hidden="true">*</span></label>
+<input id="reqName" name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. SteamName123" aria-describedby="reqNameError">
+<p class="error" id="reqNameError"></p>
+</div>
+<div class="field">
+<label for="reqContact">Contact <span class="optional">(optional)</span></label>
+<input id="reqContact" name="contact" maxlength="120" autocomplete="email" placeholder="Discord, Steam, or email for follow-up" aria-describedby="reqContactHelp reqContactError">
+<p class="help" id="reqContactHelp">Only used if we need more information.</p>
+<p class="error" id="reqContactError"></p>
+</div>
+<div class="field">
+<label for="reqGame"><span id="gameLabel">Game</span> <span class="req-mark" aria-hidden="true">*</span></label>
+<input id="reqGame" name="game_or_mod" required minlength="2" maxlength="100" placeholder="e.g. RimWorld 1.7" aria-describedby="reqGameError">
+<p class="error" id="reqGameError"></p>
+</div>
+<div class="field">
+<label for="reqCategory"><span id="categoryLabel">Request type</span> <span class="req-mark" aria-hidden="true">*</span></label>
+<select id="reqCategory" name="category" required aria-describedby="reqCategoryError"></select>
+<p class="error" id="reqCategoryError"></p>
+</div>
+<div class="field full">
+<label for="reqSummary"><span id="summaryLabel">What do you want made?</span> <span class="req-mark" aria-hidden="true">*</span></label>
+<input id="reqSummary" name="summary" required minlength="8" maxlength="160" placeholder="e.g. Prisoners automatically haul items to storage" aria-describedby="reqSummaryHelp reqSummaryError">
+<p class="help" id="reqSummaryHelp">One clear sentence is perfect.</p>
+<p class="error" id="reqSummaryError"></p>
+</div>
+<div class="field full">
+<label for="reqDetails"><span id="detailsLabel">How should it work?</span> <span class="req-mark" aria-hidden="true">*</span></label>
+<textarea id="reqDetails" name="details" required minlength="20" maxlength="3000" placeholder="Explain the feature, when it should happen, and any settings or examples you have in mind." aria-describedby="reqDetailsHelp reqDetailsError"></textarea>
+<p class="help" id="reqDetailsHelp">Include examples or links if they help explain the idea.</p>
+<p class="count"><span id="detailsCount">0</span> / 3000</p>
+<p class="error" id="reqDetailsError"></p>
+</div>
+</div>
+<input class="honeypot" id="reqHoney" name="_honey" tabindex="-1" autocomplete="off">
+<div id="turnstileWidget"></div>
+<button class="submit" id="submitBtn" type="submit">Send Mod Request</button>
+<p class="help">Privacy: your request and any contact detail you provide are used only to review and follow up this request/report. Never include passwords, payment details, or private account information. You will get a request ID to quote in follow-ups.</p>
+<p id="formStatus" role="status" aria-live="polite" tabindex="-1"></p>
+<noscript><p class="help">This form needs JavaScript. You can also reach ViltrumiteMods on <a href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord</a>.</p></noscript>
+</form>
+</div>
+</section>
 <section class="plain" id="credits">
 <details><summary>Credits — Every Mod Author</summary>
 <p class="sub">God-Emperor Empire is a curated collection. Every mod below belongs to its respective author — full credit to each of them, and to Ludeon Studios for RimWorld Core and the Royalty, Ideology, Biotech, Anomaly and Odyssey DLC. Ajax Fixes, Ajax's Cheat Menu, Ajax Mod Doctor, Imperial Castes, Save Guardian, Leader's Court and Colony Chronicle are the mods in the list made by ViltrumiteMods. Imperial Decrees is a separate standalone optional add-on and is not counted in the collection. The five Ideology style packs — Imperial Cult, Void Cult, Mechtech, Wasteland Raider and Royal Marble — are standalone add-ons by ViltrumiteMods and are not counted in the collection either. Author names are exactly as each mod lists them.</p>
@@ -1346,204 +1619,6 @@ lite-youtube.lyt-activated > .lyt-playbtn {
 <li>A Dog Said... Animal Prosthetics 2 — SamBucher</li>
 <li>Ajax Fixes — ViltrumiteMods</li><li>Ajax's Cheat Menu — ViltrumiteMods</li><li>Ajax Mod Doctor — ViltrumiteMods</li><li>Imperial Castes — ViltrumiteMods</li><li>Save Guardian — ViltrumiteMods</li><li>Leader's Court — ViltrumiteMods</li><li>Colony Chronicle — ViltrumiteMods</li></ol></details></details>
 </section>
-
-<section class="plain" id="totalwar">
-<h2>Total War: THREE KINGDOMS</h2>
-<p class="sub">Total War Project 2025-2026 (active) — all 20 Total War mods with fresh cover art. Click any cover to open it on Steam.</p>
-<div class="cards">
-<article data-tags="unit-size battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3442883385" target="_blank" rel="noopener"><img loading="lazy" src="covers/3442883385.jpg" alt="x2 Unit Advanced cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Advanced</h3><p>Doubled units with formation, attack, armour-piercing, morale and health adjustments.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3442883385" target="_blank" rel="noopener" aria-label="View x2 Unit Advanced on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440338216" target="_blank" rel="noopener"><img loading="lazy" src="covers/3440338216.jpg" alt="Towers nerf cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Towers nerf</h3><p>Settlement towers nerfed for range and accuracy; placeable arrow towers slightly buffed.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440338216" target="_blank" rel="noopener" aria-label="View Towers nerf on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867130085" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867130085.jpg" alt="Towers Nerf — No Damage Edition cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Towers Nerf — No Damage Edition</h3><p>The towers still shoot — they just can't hurt anyone. The No Damage edition of Towers Nerf: settlement towers keep their reduced range and accuracy, with damage set to zero. Standalone — or load it above the original if you run both.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867130085" target="_blank" rel="noopener" aria-label="View Towers Nerf — No Damage Edition on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440338155" target="_blank" rel="noopener"><img loading="lazy" src="covers/3440338155.jpg" alt="Generals death impacts battles cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Generals death impacts battles</h3><p>Morale penalties when a general dies or flees — battles turn on leadership.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440338155" target="_blank" rel="noopener" aria-label="View Generals death impacts battles on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440337990" target="_blank" rel="noopener"><img loading="lazy" src="covers/3440337990.jpg" alt="Routing units are vulnerable cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Routing units are vulnerable</h3><p>Broken, fleeing units take more damage so infantry can finish the rout.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440337990" target="_blank" rel="noopener" aria-label="View Routing units are vulnerable on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440337944" target="_blank" rel="noopener"><img loading="lazy" src="covers/3440337944.jpg" alt="Armour effectiveness buff Lite cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Armour effectiveness buff Lite</h3><p>1.5× armour effectiveness for everyone, heroes included, melee and missiles.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440337944" target="_blank" rel="noopener" aria-label="View Armour effectiveness buff Lite on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440314192" target="_blank" rel="noopener"><img loading="lazy" src="covers/3440314192.jpg" alt="Bonus Against Cavalry cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Bonus Against Cavalry</h3><p>Weapon-based anti-cavalry bonuses for spears, glaives, ji halberds and more.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3440314192" target="_blank" rel="noopener" aria-label="View Bonus Against Cavalry on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="unit-size battle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3437720698" target="_blank" rel="noopener"><img loading="lazy" src="covers/3437720698.jpg" alt="X2 Units Infantry & Archers Only cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>X2 Units Infantry & Archers Only</h3><p>Infantry and archers doubled; cavalry stays at original size.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3437720698" target="_blank" rel="noopener" aria-label="View X2 Units Infantry & Archers Only on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="campaign toggle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3437077292" target="_blank" rel="noopener"><img loading="lazy" src="covers/3437077292.jpg" alt="One Turn Reforms cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>One Turn Reforms</h3><p>Player / AI toggle at campaign start — every reform takes just one turn, first reform included.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3437077292" target="_blank" rel="noopener" aria-label="View One Turn Reforms on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="campaign qol" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3436266415" target="_blank" rel="noopener"><img loading="lazy" src="covers/3436266415.jpg" alt="Disable Night Time cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>Disable Night Time</h3><p>No more night battles — fight in daylight, every time.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3436266415" target="_blank" rel="noopener" aria-label="View Disable Night Time on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="unit-size" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3436008826" target="_blank" rel="noopener"><img loading="lazy" src="covers/3436008826.jpg" alt="x2 Unit Size cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size</h3><p>The original doubled unit sizes — now leaner. Pure vanilla in the base pack, with separate add-ons for TROM, Guv's, Radious, MTU and 190 Expanded. Bigger battles, same health and morale.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3436008826" target="_blank" rel="noopener" aria-label="View x2 Unit Size on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="unit-size addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867002880" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867002880.jpg" alt="x2 Unit Size — TROM Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size — TROM Add-On</h3><p>Doubled unit sizes for TROM's own units, retunes included. Requires the base x2 Unit Size pack.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867002880" target="_blank" rel="noopener" aria-label="View x2 Unit Size — TROM Add-On on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="unit-size addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003226" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867003226.jpg" alt="x2 Unit Size — Guv's Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size — Guv's Add-On</h3><p>Doubled unit sizes for Guv's Additional Unique Units, including the Eight Princes companion. Requires the base x2 Unit Size pack.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003226" target="_blank" rel="noopener" aria-label="View x2 Unit Size — Guv's Add-On on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="unit-size addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003487" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867003487.jpg" alt="x2 Unit Size — Radious Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size — Radious Add-On</h3><p>Doubled unit sizes for Radious Part 1 + Part 2 units. Requires the base x2 Unit Size pack.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003487" target="_blank" rel="noopener" aria-label="View x2 Unit Size — Radious Add-On on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="unit-size addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003742" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867003742.jpg" alt="x2 Unit Size — MTU Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size — MTU Add-On</h3><p>Doubled bodyguards for Make Them Unique's generals. Requires the base x2 Unit Size pack.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867003742" target="_blank" rel="noopener" aria-label="View x2 Unit Size — MTU Add-On on Steam (opens in new tab)">View on Steam →</a></div></article><article data-tags="unit-size addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867071903" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867071903.jpg" alt="x2 Unit Size — 190 Expanded Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>x2 Unit Size — 190 Expanded Add-On</h3><p>Doubled unit sizes for 190 Expanded's own added units — 498 of them. Requires the base x2 Unit Size pack.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867071903" target="_blank" rel="noopener" aria-label="View x2 Unit Size — 190 Expanded Add-On on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="scenario campaign" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435506054" target="_blank" rel="noopener"><img loading="lazy" src="covers/3435506054.jpg" alt="赤壁之战 Red Cliffs cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>赤壁之战 Red Cliffs</h3><p>Red Cliffs start-position scenario with scripted Changban and alliance events. By 大相 — ViltrumiteMods co-author.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435506054" target="_blank" rel="noopener" aria-label="View 赤壁之战 Red Cliffs on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="campaign toggle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435475416" target="_blank" rel="noopener"><img loading="lazy" src="covers/3435475416.jpg" alt="One Turn Construction cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>One Turn Construction</h3><p>Every building constructs in a single turn.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435475416" target="_blank" rel="noopener" aria-label="View One Turn Construction on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="campaign toggle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435050846" target="_blank" rel="noopener"><img loading="lazy" src="covers/3435050846.jpg" alt="One Child Max cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>One Child Max (Campaign)</h3><p>Families limited to one child maximum. Cleaner family trees. Now with a Player Only / Player + AI toggle.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435050846" target="_blank" rel="noopener" aria-label="View One Child Max on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="battle toggle" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435044219" target="_blank" rel="noopener"><img loading="lazy" src="covers/3435044219.jpg" alt="No Moral cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>No Moral</h3><p>No routing, no breaking — units fight to the last man. Now with a campaign-start toggle: Player Only or Player + AI.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3435044219" target="_blank" rel="noopener" aria-label="View No Moral on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="battle addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867706793" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867706793.jpg" alt="No Moral — Alternate Balance (190E) Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>No Moral — Alternate Balance (190E) Add-On</h3><p>No Moral for Alternate Balance (190E): patches all 747 of the overhaul’s units to morale 9999, so nobody routs. Requires Alternate Balance (190E) and the core No Moral mod.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867706793" target="_blank" rel="noopener" aria-label="View No Moral — Alternate Balance (190E) Add-On on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="battle addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867707256" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867707256.jpg" alt="No Moral — TROM Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>No Moral — TROM Add-On</h3><p>No Moral for TROM: patches all 532 of the overhaul’s units to morale 9999, so nobody routs. Requires TROM and the core No Moral mod.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867707256" target="_blank" rel="noopener" aria-label="View No Moral — TROM Add-On on Steam (opens in new tab)">View on Steam →</a></div></article>
-<article data-tags="battle addon" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867707907" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867707907.jpg" alt="No Moral — TUP Add-On cover art" width="960" height="540" decoding="async"></a><div class="card-body"><span class="tag">Total War: THREE KINGDOMS</span> <span class="pbadge pb-tw">TW: THREE KINGDOMS</span><h3>No Moral — TUP Add-On</h3><p>No Moral for TUP: patches the pack’s 4 unique units to morale 9999, so nobody routs. Requires TUP (Total Unique Pack) and the core No Moral mod.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867707907" target="_blank" rel="noopener" aria-label="View No Moral — TUP Add-On on Steam (opens in new tab)">View on Steam →</a></div></article>
-</div>
-</section>
-<section class="plain" id="zomboid">
-<h2>Project Zomboid</h2>
-<p class="sub">The Knox County Careers series — all 5 Project Zomboid releases for Build 42, with fresh cover art. Click any cover to open it on Steam, or browse the whole series in the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867665667" target="_blank" rel="noopener">Knox County Careers Collection</a>.</p>
-<div class="cards">
-<article data-tags="careers occupations traits" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867342004" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867342004.jpg" alt="Knox County Careers — Traits & Occupations (Vol. 1) cover art" width="512" height="512" decoding="async"></a><div class="card-body"><span class="tag">Project Zomboid · Build 42</span><h3>Knox County Careers — Traits &amp; Occupations (Vol. 1)</h3><p>The pack that started the series: six occupations and twelve traits that could have shipped with the game — Ex-Quartermaster, Night-Shift Nurse, Farmhand, Radio Technician, Short-Order Cook and Locksmith. Vanilla-faithful, additions-only, and proven in game on Build 42.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867342004" target="_blank" rel="noopener" aria-label="View Knox County Careers — Traits & Occupations (Vol. 1) on Steam (opens in new tab)">View on Steam Workshop →</a></div></article>
-<article data-tags="careers occupations traits" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867670617" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867670617.jpg" alt="Knox County Careers — Blue Collar (Vol. 2) cover art" width="512" height="512" decoding="async"></a><div class="card-body"><span class="tag">Project Zomboid · Build 42</span><h3>Knox County Careers — Blue Collar (Vol. 2)</h3><p>Volume 2: the trades that built the county, now trying to survive it. Six occupations — Long-Haul Trucker, Plumber, Welder, Demolition Worker, Crane Operator and Road Crew — plus twelve more traits, balanced line by line against the vanilla roster.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867670617" target="_blank" rel="noopener" aria-label="View Knox County Careers — Blue Collar (Vol. 2) on Steam (opens in new tab)">View on Steam Workshop →</a></div></article>
-<article data-tags="careers occupations traits" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867678575" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867678575.jpg" alt="Knox County Careers — First Responders (Vol. 3) cover art" width="512" height="512" decoding="async"></a><div class="card-body"><span class="tag">Project Zomboid · Build 42</span><h3>Knox County Careers — First Responders (Vol. 3)</h3><p>Volume 3: the people who answer when everyone else is calling for help. Six first-responder occupations — 911 Dispatcher, Paramedic, Lifeguard, Search &amp; Rescue Volunteer, Prison Officer and Disaster Relief Worker — plus twelve new traits.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867678575" target="_blank" rel="noopener" aria-label="View Knox County Careers — First Responders (Vol. 3) on Steam (opens in new tab)">View on Steam Workshop →</a></div></article>
-<article data-tags="careers occupations traits" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867678700" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867678700.jpg" alt="Knox County Careers — Odd Jobs & Underground (Vol. 4) cover art" width="512" height="512" decoding="async"></a><div class="card-body"><span class="tag">Project Zomboid · Build 42</span><h3>Knox County Careers — Odd Jobs &amp; Underground (Vol. 4)</h3><p>Volume 4: the night shifts, the side hustles and the jobs nobody puts on a résumé. Six occupations — Taxi Driver, Janitor, Exterminator, Bouncer, Moonshiner and Undertaker — plus twelve new traits.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867678700" target="_blank" rel="noopener" aria-label="View Knox County Careers — Odd Jobs & Underground (Vol. 4) on Steam (opens in new tab)">View on Steam Workshop →</a></div></article>
-<article data-tags="careers traits" class="card"><a href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867679033" target="_blank" rel="noopener"><img loading="lazy" src="covers/3867679033.jpg" alt="Knox County Careers — Bad Habits cover art" width="512" height="512" decoding="async"></a><div class="card-body"><span class="tag">Project Zomboid · Build 42</span><h3>Knox County Careers — Bad Habits</h3><p>The traits-only companion to the series: twelve new selectable traits — five worth paying for, seven that pay you — from Sweet Tooth and Creature of Habit to Caffeine Dependent and Restless Sleeper. No occupations, no rebalances, no power creep.</p><a class="steam" href="https://viltrumitemods-stats.viltrumitemods.workers.dev/go/3867679033" target="_blank" rel="noopener" aria-label="View Knox County Careers — Bad Habits on Steam (opens in new tab)">View on Steam Workshop →</a></div></article>
-</div>
-</section>
-
-
-
-<style>
-/* ===== TAVERN NOTICE BOARD (bottom sections, concept 3) ===== */
-.tavern-board{position:relative;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 148px),linear-gradient(180deg,#2e2113,#241a0f 45%,#1d150b);border:10px solid #120d06;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(200,162,74,.22),inset 0 0 60px rgba(0,0,0,.65),0 24px 60px rgba(0,0,0,.55);padding:38px 34px 42px}
-.tavern-board::before{content:"";position:absolute;inset:8px;border:1px solid rgba(200,162,74,.18);border-radius:4px;pointer-events:none}
-.tavern-head{text-align:center;margin-bottom:26px;position:relative}
-.tavern-kicker{color:#d4af37;letter-spacing:.3em;font-size:11px;font-weight:700}
-.tavern-head h2{display:block;color:#f2e8d5;font-size:clamp(30px,4.6vw,42px);margin-top:8px;text-shadow:0 2px 0 rgba(0,0,0,.6)}
-.tavern-head h2::after{display:none}
-.tavern-head p{color:#c9bb9c;font-family:'Noto Serif Display',Georgia,serif;font-style:italic;font-size:18px;margin:8px auto 0;max-width:640px}
-.tavern-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:30px;align-items:start}
-.tavern-parch{position:relative;color:#2b2010;background:linear-gradient(160deg,#f7edd6,#f2e8d5 55%,#e9dbbc);border-radius:3px;box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 0 40px rgba(160,120,50,.12);padding:30px 32px}
-.tavern-parch::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37 38%,#7a5f1d 78%,#4a380e);box-shadow:0 4px 7px rgba(0,0,0,.55),inset 0 -2px 3px rgba(0,0,0,.4);z-index:3}
-.tavern-parch h3{font-family:Cinzel,Georgia,serif;font-size:28px;line-height:1.15;color:#2b2010;margin:0 0 10px}
-.tavern-parch p{color:#43331a;font-size:16.5px;margin:0 0 12px}
-.tavern-parch .tavern-serif-i{font-family:'Noto Serif Display',Georgia,serif;font-style:italic}
-.tavern-credits h3{font-size:22px}
-.tavern-empty{margin-top:6px;border:1.5px dashed rgba(90,72,38,.55);border-radius:6px;padding:16px;text-align:center;color:#5a4826;font-family:'Noto Serif Display',Georgia,serif;font-style:italic;background:rgba(255,255,255,.25)}
-.tavern-chalk{margin-top:14px;color:#5a4826;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
-.tilt-l{transform:rotate(-1.1deg)}.tilt-r{transform:rotate(1deg)}
-/* Form board: parchment shell + paper-slip tabs over the live form */
-#request.tavern-board .form-shell{position:relative;max-width:860px;margin:26px auto 0;color:#2b2010;background:linear-gradient(160deg,#f7edd6,#f2e8d5 55%,#e9dbbc);border-radius:3px;box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 0 40px rgba(160,120,50,.12);padding:34px 32px 30px}
-#request.tavern-board .form-shell::before,#request.tavern-board .form-shell::after{content:"";position:absolute;top:-11px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37 38%,#7a5f1d 78%,#4a380e);box-shadow:0 4px 7px rgba(0,0,0,.55),inset 0 -2px 3px rgba(0,0,0,.4);z-index:3}
-#request.tavern-board .form-shell::before{left:26px}
-#request.tavern-board .form-shell::after{right:26px}
-#request.tavern-board .tabbar{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0;margin:-58px auto 20px;border:none;background:transparent;border-radius:0;max-width:680px;position:relative;z-index:2}
-#request.tavern-board .tabbar .btn{width:auto;margin:0;background:linear-gradient(160deg,#efe2c2,#e2d0a4);color:#2b2010;border:1px solid rgba(90,72,38,.4);border-radius:3px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:16px;padding:14px 24px;box-shadow:0 8px 18px rgba(0,0,0,.4);overflow:visible;min-height:0}
-#request.tavern-board .tabbar .btn::after{display:none}
-#request.tavern-board .tabbar .btn::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37 38%,#7a5f1d 78%,#4a380e);box-shadow:0 4px 7px rgba(0,0,0,.55);z-index:2}
-#request.tavern-board .tabbar .btn:first-child{transform:rotate(-1.4deg)}
-#request.tavern-board .tabbar .btn:last-child{transform:rotate(1.2deg)}
-#request.tavern-board .tabbar .btn[aria-selected="true"]{background:linear-gradient(160deg,#f9f0da,#f2e8d5);color:#2b2010;box-shadow:0 8px 18px rgba(0,0,0,.4),0 0 0 2px #d4af37}
-#request.tavern-board #formTitle{display:block;color:#2b2010;text-shadow:none}
-#request.tavern-board #formTitle::after{display:none}
-#request.tavern-board #formIntro{color:#5a4826}
-#request.tavern-board .required-note{color:#5a4826}
-#request.tavern-board label{color:#2b2010}
-#request.tavern-board .req-mark{color:#8a2f1d}
-#request.tavern-board .optional{color:#5a4826}
-#request.tavern-board .help{color:#5a4826}
-#request.tavern-board .error{color:#a02318}
-#request.tavern-board .count{color:#5a4826}
-#request.tavern-board input,#request.tavern-board select,#request.tavern-board textarea{background:#fffaf0;color:#2b2010;border:1.5px solid #b8a678;border-radius:5px}
-#request.tavern-board input:focus,#request.tavern-board select:focus,#request.tavern-board textarea:focus{border-color:#8a7238;box-shadow:0 0 0 3px rgba(138,114,56,.22)}
-#request.tavern-board #turnstileWidget{margin-top:22px;border:2px dashed #8a7238;background:rgba(200,162,74,.14);border-radius:6px;padding:14px;display:flex;justify-content:center;align-items:center;min-height:70px}
-#request.tavern-board #turnstileWidget:empty::after{content:"\1F6E1  Human verification loads here";color:#5a4826;font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.06em;font-size:14px}
-#request.tavern-board button.submit{background:linear-gradient(180deg,#d4af37,#a9852f);color:#171106;border:1px solid #6e5518;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-#request.tavern-board #formStatus.success{color:#2f4415;background:#e7f0d8;border:1px solid #6d8a3a}
-#request.tavern-board #formStatus.failure{color:#7a1a10;background:#f6ddd8;border:1px solid #b0503c}
-#request.tavern-board #formStatus.info{color:#5a4826;background:rgba(200,162,74,.16);border:1px solid rgba(138,114,56,.5)}
-/* Support plaques */
-section.tavern-plaques{background:transparent;border:none;box-shadow:none;backdrop-filter:none;text-align:center}
-.tavern-plaques h2{display:block}
-.tavern-plaques h2::after{margin:10px auto 0}
-.tavern-plaques-sub{color:#c9bb9c;font-family:'Noto Serif Display',Georgia,serif;font-style:italic;font-size:18px;max-width:700px;margin:10px auto 16px}
-.plaque-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
-.tavern-plaques .plaque{position:relative;background:linear-gradient(180deg,#2a2012,#1c150c);border:1px solid rgba(212,175,55,.34);border-top:3px solid #8a7238;color:#f5f0e6;text-decoration:none;padding:16px 20px 13px;border-radius:4px;font-family:Cinzel,Georgia,serif;font-weight:700;min-width:148px;box-shadow:0 10px 20px rgba(0,0,0,.4)}
-.tavern-plaques .plaque small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:500;color:#b8b0a0;margin-top:3px;font-size:12px}
-.tavern-plaques .plaque::before,.tavern-plaques .plaque::after{content:"";position:absolute;top:6px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37,#5c4712)}
-.tavern-plaques .plaque::before{left:8px}.tavern-plaques .plaque::after{right:8px}
-.tavern-plaques .plaque:hover{border-color:#d4af37;color:#fff}
-/* Carved footer */
-footer.tavern-footer{background:linear-gradient(180deg,#241a0f,#150f08);border:2px solid #0a0703;box-shadow:inset 0 0 0 1px rgba(200,162,74,.25),inset 0 0 40px rgba(0,0,0,.6);border-radius:8px;text-align:center;padding:30px 22px 24px;margin:26px auto 40px}
-.tavern-sign{font-family:Cinzel,Georgia,serif;font-size:22px;color:#f2e8d5;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.7)}
-footer.tavern-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-top:14px}
-footer.tavern-footer nav a{color:#c9bb9c;text-decoration:none;font-size:14px;margin:0}
-footer.tavern-footer nav a:hover{color:#f5d76e}
-.tavern-fiverr{display:block;margin-top:16px;font-size:11px;opacity:.55;color:#c9bb9c;text-decoration:none}
-@media(max-width:760px){.tavern-grid{grid-template-columns:1fr}.tavern-board{padding:26px 16px 30px}.tavern-parch{padding:24px 20px}#request.tavern-board .form-shell{padding:30px 20px 24px}#request.tavern-board .tabbar{margin-top:-50px}}
-</style>
-
-<section class="tavern-board" aria-label="Support ViltrumiteMods on Ko-fi">
-<div class="tavern-head"><div class="tavern-kicker">✦ &nbsp;PINNED BY THE BARKEEP&nbsp; ✦</div><h2>☕ Fuel the Empire</h2><p>The house note, pinned front and centre — have a read before you order.</p></div>
-<div class="tavern-grid">
-<article class="tavern-parch tilt-l">
-<h3>A Note From the House</h3>
-<p>If the mods have earned it, a coffee on Ko-fi goes straight into new mods, custom assets, and keeping the collections tested and clean.</p>
-<p class="tavern-serif-i">Buy the house a round, and the next round of mods is on its way.</p>
-<a class="btn btn-gold" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Support on Ko-fi</a>
-</article>
-<article class="tavern-parch tilt-r tavern-credits">
-<h3>Supporter Credits</h3>
-<div class="tavern-empty">Be the first name here — Ko-fi supporters are credited on this page.</div>
-<div class="tavern-chalk">✎ The board's first line is still empty…</div>
-<p style="font-size:14.5px">Supporters' names are chalked and pinned right here, where every visitor to the board will see them.</p>
-</article>
-</div>
-<div class="tavern-plaques">
-<h2>Support My Mods</h2>
-<p class="tavern-plaques-sub">Every coffee goes into mod creation, testing, and keeping collections updated and tested clean.</p>
-<a class="btn btn-gold" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Support on Ko-fi</a>
-<div class="plaque-row">
-<a class="plaque" href="https://steamcommunity.com/profiles/76561198087454062/" target="_blank" rel="noopener">Steam Profile<small>Friend plaque № 1</small></a>
-<a class="plaque" href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord<small>Friend plaque № 2</small></a>
-<a class="plaque" href="https://www.youtube.com/@ViltrumiteMods" target="_blank" rel="noopener">YouTube<small>Friend plaque № 3</small></a>
-<a class="plaque" href="https://www.reddit.com/user/ViltrumiteMods/" target="_blank" rel="noopener">Reddit<small>Friend plaque № 4</small></a>
-<a class="plaque" href="https://x.com/ViltrumiteMods" target="_blank" rel="noopener">X<small>Friend plaque № 5</small></a>
-<a class="plaque" href="https://steamcommunity.com/groups/viltrumitemods" target="_blank" rel="noopener">Steam Group<small>Friend plaque № 6</small></a>
-</div>
-</div>
-</section>
-
-<section id="request" class="tavern-board"><span id="report"></span>
-<div class="tavern-head"><div class="tavern-kicker">✦ &nbsp;PIN A SLIP TO THE BOARD&nbsp; ✦</div><h2>Leave a Handbill</h2><p>Two slips, one board — pick the one you need and write it out.</p></div>
-<div class="form-shell">
-<div role="tablist" aria-label="Choose request or issue report" class="tabbar">
-<button type="button" id="tabRequest" class="btn" role="tab" aria-selected="true" aria-controls="reqForm">🎮 Request a Mod</button>
-<button type="button" id="tabReport" class="btn" role="tab" aria-selected="false" aria-controls="reqForm" tabindex="-1">⚠ Report Issue / 报告问题</button>
-</div>
-<h2 id="formTitle">Request a Mod</h2>
-<p id="formIntro">Tell us what you want made. Clear details make it much easier to judge, build, and test.</p>
-<p class="required-note"><span class="req-mark" aria-hidden="true">*</span> Required field</p>
-<form id="reqForm" role="tabpanel" aria-labelledby="tabRequest" novalidate>
-<div class="form-grid">
-<div class="field">
-<label for="reqName">Your name / Steam name <span class="req-mark" aria-hidden="true">*</span></label>
-<input id="reqName" name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. SteamName123" aria-describedby="reqNameError">
-<p class="error" id="reqNameError"></p>
-</div>
-<div class="field">
-<label for="reqContact">Contact <span class="optional">(optional)</span></label>
-<input id="reqContact" name="contact" maxlength="120" autocomplete="email" placeholder="Discord, Steam, or email for follow-up" aria-describedby="reqContactHelp reqContactError">
-<p class="help" id="reqContactHelp">Only used if we need more information.</p>
-<p class="error" id="reqContactError"></p>
-</div>
-<div class="field">
-<label for="reqGame"><span id="gameLabel">Game</span> <span class="req-mark" aria-hidden="true">*</span></label>
-<input id="reqGame" name="game_or_mod" required minlength="2" maxlength="100" placeholder="e.g. RimWorld 1.7" aria-describedby="reqGameError">
-<p class="error" id="reqGameError"></p>
-</div>
-<div class="field">
-<label for="reqCategory"><span id="categoryLabel">Request type</span> <span class="req-mark" aria-hidden="true">*</span></label>
-<select id="reqCategory" name="category" required aria-describedby="reqCategoryError"></select>
-<p class="error" id="reqCategoryError"></p>
-</div>
-<div class="field full">
-<label for="reqSummary"><span id="summaryLabel">What do you want made?</span> <span class="req-mark" aria-hidden="true">*</span></label>
-<input id="reqSummary" name="summary" required minlength="8" maxlength="160" placeholder="e.g. Prisoners automatically haul items to storage" aria-describedby="reqSummaryHelp reqSummaryError">
-<p class="help" id="reqSummaryHelp">One clear sentence is perfect.</p>
-<p class="error" id="reqSummaryError"></p>
-</div>
-<div class="field full">
-<label for="reqDetails"><span id="detailsLabel">How should it work?</span> <span class="req-mark" aria-hidden="true">*</span></label>
-<textarea id="reqDetails" name="details" required minlength="20" maxlength="3000" placeholder="Explain the feature, when it should happen, and any settings or examples you have in mind." aria-describedby="reqDetailsHelp reqDetailsError"></textarea>
-<p class="help" id="reqDetailsHelp">Include examples or links if they help explain the idea.</p>
-<p class="count"><span id="detailsCount">0</span> / 3000</p>
-<p class="error" id="reqDetailsError"></p>
-</div>
-</div>
-<input class="honeypot" id="reqHoney" name="_honey" tabindex="-1" autocomplete="off">
-<div id="turnstileWidget"></div>
-<button class="submit" id="submitBtn" type="submit">Send Mod Request</button>
-<p class="help">Privacy: your request and any contact detail you provide are used only to review and follow up this request/report. Never include passwords, payment details, or private account information. You will get a request ID to quote in follow-ups.</p>
-<p id="formStatus" role="status" aria-live="polite" tabindex="-1"></p>
-<noscript><p class="help">This form needs JavaScript. You can also reach ViltrumiteMods on <a href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord</a>.</p></noscript>
-</form>
-</div>
-</section>
-
-</main>
-
 <footer class="tavern-footer">
 <div class="tavern-sign">ViltrumiteMods · Think. Request. Conquer.</div>
 <nav>
@@ -1558,6 +1633,16 @@ footer.tavern-footer nav a:hover{color:#f5d76e}
 </nav>
 <a class="tavern-fiverr" href="https://www.fiverr.com/viltrumitemods" target="_blank" rel="noopener">Fiverr</a>
 </footer>
+</div>
+</section>
+</div>
+</main>
+<div id="vmProgress"></div>
+<div id="vmCounter">1 <small>/ 6</small></div>
+<button type="button" class="vm-arrow off" id="vmPrev" aria-label="Previous slide">‹</button>
+<button type="button" class="vm-arrow" id="vmNext" aria-label="Next slide">›</button>
+<div id="vmSlideName">Front Page</div>
+<div id="vmDots"></div>
 
 
 <style>
@@ -2391,6 +2476,128 @@ if (!customElements.get('lite-youtube')) {
       el.appendChild(f);
     }
   }, 5000);
+})();
+</script>
+<script>
+/* ===== VM SLIDE DECK (Concept 1, live build) + Slide-1 Coverflow ===== */
+(function(){
+var deck=document.getElementById('deck');
+if(!deck)return;
+var slides=Array.prototype.slice.call(deck.querySelectorAll('.vm-slide'));
+var inners=slides.map(function(s){return s.querySelector('.vm-slide-inner');});
+var NAMES=['Front Page','RimWorld — The War Table','Total War: THREE KINGDOMS','Project Zomboid','ViltrumiteTrainer','Support & Contact'];
+var HASHES=['#top','#rimworld','#totalwar','#zomboid','#trainer','#support'];
+var ALIAS={'':0,'top':0,'main':0,'frontpage':0,'rimworld':1,'showcase':1,'totalwar':2,'zomboid':3,'trainer':4,'projects':4,'support':5,'request':5,'report':5,'credits':5};
+var N=slides.length,i=0,lockHash=false;
+document.documentElement.classList.add('deck-on');
+var prog=document.getElementById('vmProgress'),counter=document.getElementById('vmCounter'),nameEl=document.getElementById('vmSlideName'),dotsWrap=document.getElementById('vmDots'),prev=document.getElementById('vmPrev'),next=document.getElementById('vmNext');
+var dots=[];
+NAMES.forEach(function(n,k){var d=document.createElement('button');d.type='button';d.className='vm-dot';d.setAttribute('aria-label','Go to slide '+(k+1)+': '+n);d.addEventListener('click',function(){go(k);});dotsWrap.appendChild(d);dots.push(d);});
+var catbar=document.getElementById('catbar');
+function placeCatbar(k){if(!catbar)return;if(k>=1&&k<=3){var inner=inners[k];if(inner&&catbar.parentNode!==inner)inner.insertBefore(catbar,inner.firstChild);}}
+function go(k,instant){
+  i=Math.max(0,Math.min(N-1,k));
+  if(instant){deck.classList.add('vm-noanim');}
+  deck.style.transform='translateX(-'+(i*100)+'%)';
+  if(instant){requestAnimationFrame(function(){requestAnimationFrame(function(){deck.classList.remove('vm-noanim');});});}
+  prog.style.width=((i+1)/N*100)+'%';
+  counter.innerHTML=(i+1)+' <small>/ '+N+'</small>';
+  nameEl.textContent=NAMES[i];
+  prev.classList.toggle('off',i===0);
+  next.classList.toggle('off',i===N-1);
+  dots.forEach(function(d,k2){d.classList.toggle('on',k2===i);});
+  placeCatbar(i);
+  if(!lockHash){try{history.replaceState(null,'',HASHES[i]);}catch(e){}}
+}
+prev.addEventListener('click',function(){go(i-1);});
+next.addEventListener('click',function(){go(i+1);});
+document.addEventListener('keydown',function(e){
+  var t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  if(e.key==='ArrowRight')go(i+1);
+  else if(e.key==='ArrowLeft')go(i-1);
+  else if(e.key==='Home')go(0);
+  else if(e.key==='End')go(N-1);
+});
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(!a)return;
+  var id=a.getAttribute('href').slice(1);
+  if(!(id in ALIAS))return;
+  e.preventDefault();
+  var k=ALIAS[id];go(k);
+  var inner=inners[k];if(!inner)return;
+  if(id&&id!=='top'&&id!=='main'){
+    var el=document.getElementById(id);
+    if(el&&!el.classList.contains('vm-slide')){
+      setTimeout(function(){
+        var r=el.getBoundingClientRect(),ir=inner.getBoundingClientRect();
+        inner.scrollTop+=r.top-ir.top-14;
+      },90);
+      return;
+    }
+  }
+  inner.scrollTop=0;
+});
+inners.forEach(function(inner){
+  var sx=null,sy=null;
+  inner.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  inner.addEventListener('touchend',function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    var inCf=e.target&&e.target.closest?e.target.closest('.vm-cf-stage'):null;
+    sx=null;
+    if(inCf)return;
+    if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.35)go(i+(dx<0?1:-1));
+  },{passive:true});
+});
+function fromHash(){var h=(location.hash||'').slice(1);return (h in ALIAS)?ALIAS[h]:0;}
+window.addEventListener('hashchange',function(){var k=fromHash();if(k!==i){lockHash=true;go(k);lockHash=false;}});
+go(fromHash(),true);
+window.VMDeck={go:go};
+/* ---- Slide-1 coverflow ---- */
+var stage=document.getElementById('vmCfStage');
+if(stage){
+  var covers=Array.prototype.slice.call(stage.querySelectorAll('.vm-cf'));
+  var cfDotsWrap=document.getElementById('vmCfDots');
+  var cfName=document.getElementById('vmCfName');
+  var CN=covers.length,cur=0,cfDots=[],suppressClick=false;
+  function cfRender(){
+    covers.forEach(function(el,k){
+      var o=k-cur;if(o>CN/2)o-=CN;if(o<-CN/2)o+=CN;
+      var a=Math.abs(o);
+      el.style.transform='translate(-50%,-50%) translateX('+(o*58)+'%) translateZ('+(-a*175)+'px) rotateY('+(-o*34)+'deg) scale('+(a?0.92:1)+')';
+      el.style.zIndex=String(20-a);
+      el.style.opacity=a>2?0:1-a*0.22;
+      el.style.filter=a?('brightness('+(1-a*0.28)+') saturate('+(1-a*0.15)+')'):'none';
+      el.style.pointerEvents=a>2?'none':'auto';
+    });
+    cfDots.forEach(function(d,k){d.classList.toggle('on',k===cur);});
+    cfName.textContent=covers[cur].getAttribute('data-name');
+  }
+  function cfGo(k){cur=((k%CN)+CN)%CN;cfRender();}
+  covers.forEach(function(c,k){
+    var d=document.createElement('button');d.type='button';d.className='vm-cf-dot';d.setAttribute('aria-label','Show cover: '+c.getAttribute('data-name'));
+    d.addEventListener('click',function(){cfGo(k);});
+    cfDotsWrap.appendChild(d);cfDots.push(d);
+    c.addEventListener('click',function(){
+      if(suppressClick){suppressClick=false;return;}
+      if(k===cur){go(parseInt(c.getAttribute('data-target'),10));}
+      else cfGo(k);
+    });
+  });
+  document.getElementById('vmCfPrev').addEventListener('click',function(){cfGo(cur-1);});
+  document.getElementById('vmCfNext').addEventListener('click',function(){cfGo(cur+1);});
+  var px=null;
+  stage.addEventListener('pointerdown',function(e){px=e.clientX;});
+  stage.addEventListener('pointerup',function(e){
+    if(px===null)return;
+    var dx=e.clientX-px;px=null;
+    if(Math.abs(dx)>10)suppressClick=true;
+    if(Math.abs(dx)>42)cfGo(cur+(dx<0?1:-1));
+  });
+  cfRender();
+}
 })();
 </script>
 </body></html>
