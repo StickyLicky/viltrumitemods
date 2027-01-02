@@ -10,6 +10,14 @@
       "notes": "Cheat Menu v0.7.3 - pawn spawn quantity (first real mod over the fixed feed)"
     },
     {
+      "folder": "SpacesLove",
+      "version": "1.0.1",
+      "package": "packages/SpacesLove-1.0.1.zip.b64",
+      "sha256": "704df8324a4587a58331a83a52cc5b2c8874e37fff7609c2f324dd682572087d",
+      "size": 6158788,
+      "notes": "Shadow fix: 11 items gain their vanilla analogues' shadows (loveseat, arch, obelisk, lantern, candelabra, fireplace, planters, bench, screen, trellis)"
+    },
+    {
       "folder": "SyncTest",
       "version": "2.0.0",
       "package": "packages/SyncTest-2.0.0.zip.b64",
@@ -18,5 +26,5 @@
       "notes": "Upgrade proof v2 (auto-upgrade + backup test)"
     }
   ],
-  "generated": "2027-01-02T03:45:20Z"
+  "generated": "2027-01-02T04:01:10Z"
 }
