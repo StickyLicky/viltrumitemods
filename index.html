@@ -496,7 +496,7 @@ html.deck-on .jumpnav{display:none!important}
 html.deck-on #deck{display:flex;height:100vh;height:100dvh;transition:transform .65s cubic-bezier(.72,0,.18,1);will-change:transform}
 html.deck-on #deck.vm-noanim{transition:none}
 html.deck-on .vm-slide{flex:0 0 100%;height:100vh;height:100dvh;overflow:hidden;position:relative;min-width:0}
-html.deck-on .vm-slide-inner{height:100%;overflow-y:auto;overflow-x:hidden;padding-bottom:112px;overscroll-behavior:contain;scrollbar-width:thin}
+html.deck-on .vm-slide-inner{height:100%;overflow-y:auto;overflow-x:hidden;padding-bottom:112px;overscroll-behavior:contain;scrollbar-width:none}
 html.deck-on .vm-slide-inner .catbar{top:10px;margin-top:12px}
 html.deck-on #vmProgress{display:block;position:fixed;top:0;left:0;height:3px;width:16.667%;z-index:10005;background:linear-gradient(90deg,#c1121f,#d4af37,#fff0a6);box-shadow:0 0 14px rgba(245,215,110,.8);transition:width .6s cubic-bezier(.7,0,.2,1)}
 html.deck-on #vmCounter{display:block;position:fixed;right:22px;bottom:24px;z-index:9950;font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.18em;font-size:14px;color:#fff0a6;text-shadow:0 2px 10px #000}
@@ -533,6 +533,9 @@ html.deck-on #vmDots{display:flex;position:fixed;bottom:24px;left:50%;transform:
 .vm-cf-dot.on{background:#f5d76e;box-shadow:0 0 10px rgba(245,215,110,.9)}
 @media(max-width:760px){.vm-cf-wrap{margin:26px auto 0;width:100%}.vm-cf-stage{height:210px}.vm-cf{width:252px}.vm-cf-cap b{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.vm-cf{transition:none}}
+/* --- No visible scrollbars anywhere (Keagan, 2 Jan 2027) — scrolling itself unchanged --- */
+*{-ms-overflow-style:none;scrollbar-width:none}
+*::-webkit-scrollbar{width:0;height:0;display:none}
 </style>
 <main id="main">
 <div id="deck">
