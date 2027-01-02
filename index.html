@@ -907,21 +907,21 @@ lite-youtube.lyt-activated > .lyt-playbtn {
 <section class="catbar" id="catbar" aria-label="Browse the mod catalogue">
 <style>
 .catbar{max-width:1180px;margin:22px auto 0;padding:0 16px;position:sticky;top:82px;z-index:980}
-.catbar-in{border:1px solid rgba(200,162,74,.45);border-top:3px double #c8a24a;border-radius:6px;background:linear-gradient(180deg,#1c1710,#17130c);backdrop-filter:blur(10px);padding:0 0 12px;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden}
-.ldg-cat-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid rgba(200,162,74,.28);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#9a8d72}
-.ldg-cat-head b{color:#c8a24a}
-.catbar-row{display:flex;gap:10px;flex-wrap:wrap;padding:14px 16px 0}
-.catbar-row input[type="search"]{flex:1 1 240px;box-sizing:border-box;padding:11px 16px;border-radius:4px;border:1px solid rgba(200,162,74,.5);background:#0a0805;color:#f2e8d5;font-size:15px;font-family:inherit;outline:none}
+.catbar-in{border:1px solid rgba(212,175,55,.45);border-top:2px solid #d4af37;border-radius:10px;background:linear-gradient(180deg,#17171c,#101013);backdrop-filter:blur(10px);padding:0 0 14px;box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:hidden}
+.ldg-cat-head{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #2a2a30;font-family:Cinzel,Georgia,serif;font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#a99f86}
+.ldg-cat-head b{color:#f3d27a}
+.catbar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;padding:14px 18px 0}
+.catbar-row input[type="search"]{flex:1 1 240px;box-sizing:border-box;height:44px;padding:0 16px;border-radius:6px;border:1px solid rgba(212,175,55,.45);background:#0a0a0c;color:#f5f0e6;font-size:15px;font-family:inherit;outline:none}
 .catbar-row input[type="search"]:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.22)}
-.catbar-row input[type="search"]::placeholder{color:rgba(201,187,156,.55)}
-.catbar-row select{flex:0 1 auto;width:auto;padding:11px 12px;border-radius:4px;border:1px solid rgba(200,162,74,.5);background:#0a0805;color:#f2e8d5;font-size:14px;font-family:inherit;outline:none;cursor:pointer}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;padding:0 16px}
-.chip{cursor:pointer;border-radius:999px;padding:6px 13px;border:1px solid rgba(200,162,74,.4);background:rgba(0,0,0,.3);color:#c9bb9c;font-size:12.5px;font-weight:700;font-family:inherit;letter-spacing:.02em}
-.chip:hover{border-color:#c8a24a;color:#f2e8d5}
-.chip.active{background:#c8a24a;color:#171106;border-color:#c8a24a}
-#mod-search-count{margin:10px 16px 0;font-size:12.5px;font-style:italic;color:#9a8d72;min-height:16px}
-#mod-empty{margin:8px 16px 0;font-size:13.5px;color:#f2e8d5}
-#mod-empty button{cursor:pointer;margin-left:8px;border-radius:999px;padding:5px 12px;border:1px solid rgba(200,162,74,.55);background:rgba(0,0,0,.4);color:#d4af37;font-weight:700;font-family:inherit;font-size:12.5px}
+.catbar-row input[type="search"]::placeholder{color:rgba(184,176,160,.55)}
+.catbar-row select{flex:0 1 auto;width:auto;box-sizing:border-box;height:44px;padding:0 12px;border-radius:6px;border:1px solid rgba(212,175,55,.45);background:#0a0a0c;color:#f5f0e6;font-size:15px;font-family:inherit;outline:none;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding:0 18px}
+.chip{cursor:pointer;border-radius:999px;height:32px;padding:0 14px;border:1px solid rgba(212,175,55,.4);background:rgba(255,255,255,.03);color:#d8d2c2;font-size:12.5px;font-weight:700;font-family:inherit;letter-spacing:.02em;line-height:1}
+.chip:hover{border-color:#d4af37;color:#fff0a6}
+.chip.active{background:linear-gradient(135deg,#d4af37,#b8860b);color:#1a1200;border-color:transparent}
+#mod-search-count{margin:12px 18px 0;font-size:12.5px;font-style:italic;color:#a99f86;min-height:16px}
+#mod-empty{margin:10px 18px 0;font-size:13.5px;color:#f5f0e6}
+#mod-empty button{cursor:pointer;margin-left:8px;border-radius:999px;height:32px;padding:0 14px;border:1px solid rgba(212,175,55,.55);background:rgba(255,255,255,.03);color:#d4af37;font-weight:700;font-family:inherit;font-size:12.5px;line-height:1}
 @media(max-width:760px){.catbar{top:120px}.catbar-row select{flex:1 1 100%}}
 </style>
 <div class="catbar-in">
@@ -995,7 +995,8 @@ lite-youtube.lyt-activated > .lyt-playbtn {
 .wartable .wt-cbody h3{font-size:23px;margin:7px 0 8px;color:#f0e8d2;font-family:'Trebuchet MS',Verdana,sans-serif;letter-spacing:normal}
 .wartable .wt-cbody p{font-size:14.5px;line-height:1.6;color:#c6cbb2;flex:none}
 .wartable .wt-patch .wt-mcard{display:grid;grid-template-columns:1.4fr 1fr;gap:0}
-.wartable .wt-patch .wt-mcard>img,.wartable .wt-patch .wt-mcard>a>img{border-bottom:none;height:100%;object-fit:cover}
+.wartable .wt-patch .wt-mcard>img,.wartable .wt-patch .wt-mcard>a>img{border-bottom:none;height:auto}
+.wartable .wt-patch .wt-mcard>a{align-self:start}
 .wartable .wt-pbody{padding:24px 26px}
 .wartable .wt-pbody h3{font-size:27px}
 .wartable .wt-pbody a.wt-steam,.wartable .wt-grid a.wt-steam{background:#31452a;box-shadow:none}
