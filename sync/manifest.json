@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "mods": [
+    {
+      "folder": "SyncTest",
+      "version": "1.0.0",
+      "package": "packages/SyncTest-1.0.0.zip.b64",
+      "sha256": "3220bac04fedb96f303eb4696c5101ad4ab0f5d5fab0a25b9a24ff92a4339538",
+      "size": 681,
+      "notes": "End-to-end proof package v1 (harmless, no defs)"
+    }
+  ],
+  "generated": "2027-01-02T02:50:08Z"
+}
