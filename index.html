@@ -1730,7 +1730,25 @@ footer.tavern-footer nav a:hover{color:#f5d76e}
 </footer>
 
 
-<button type="button" id="ambientToggle" aria-pressed="false" title="Original generated grimdark ambient — autoplays where the browser allows; tap anywhere if blocked">⚔ Ambient: Starting…</button>
+<style>
+/* === Ambient toggle: top-left medallion + "Silence" landing bubble (2 Jan 2027) === */
+#ambientToggle{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:auto;bottom:auto;z-index:9999;width:52px;height:52px;padding:0;border-radius:50%;border:2px solid rgba(212,175,55,.5);background:linear-gradient(145deg,#262e38,#141a21 58%,#0b0f14);color:#9aa7b4;font-family:Cinzel,Georgia,serif;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -8px 16px rgba(0,0,0,.45);backdrop-filter:blur(6px);overflow:visible;transition:box-shadow .3s,border-color .3s,background .3s,color .3s}
+#ambientToggle .amb-glyph{font-size:21px;line-height:1;transform:translateY(-1px)}
+#ambientToggle .amb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#ambientToggle[data-state="pending"]{border-color:rgba(212,175,55,.9);color:#f5d76e;animation:ambPulse 2.2s ease-in-out infinite}
+#ambientToggle[aria-pressed="true"]{background:linear-gradient(145deg,#ffe98a,#d4af37 46%,#9a7200 82%,#7a5a00);border-color:#f5d76e;color:#221806;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 26px rgba(212,175,55,.65),0 10px 30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 14px rgba(90,58,0,.45);animation:none}
+@keyframes ambPulse{0%,100%{box-shadow:0 8px 26px rgba(0,0,0,.6),0 0 0 0 rgba(212,175,55,.45)}50%{box-shadow:0 8px 26px rgba(0,0,0,.6),0 0 0 9px rgba(212,175,55,0)}}
+#ambientToggle:focus-visible{outline:3px solid #f5d76e;outline-offset:3px}
+.amb-bubble{position:absolute;left:-8px;top:calc(100% + 12px);background:linear-gradient(160deg,#fff6da,#f5d76e 70%,#e8c85a);color:#241a02;font:700 13.5px Cinzel,Georgia,serif;letter-spacing:.06em;padding:8px 13px;border-radius:11px;border:1px solid rgba(122,90,0,.55);box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.7);white-space:nowrap;pointer-events:none;opacity:0;animation:ambHint 5.4s ease .7s both}
+.amb-bubble::before{content:"";position:absolute;left:31px;top:-6px;width:11px;height:11px;transform:rotate(45deg);background:#fdf3cd;border-left:1px solid rgba(122,90,0,.55);border-top:1px solid rgba(122,90,0,.55)}
+.amb-bubble.amb-gone{opacity:0!important;transition:opacity .3s ease;animation:none}
+@keyframes ambHint{0%{opacity:0;transform:translateY(-6px)}10%{opacity:1;transform:translateY(0)}82%{opacity:1}100%{opacity:0;transform:translateY(0);visibility:hidden}}
+@media(min-width:761px) and (max-width:1400px){.wr-top{padding-left:76px}}
+@media(max-width:760px){#ambientToggle{top:64px;left:10px}.wr-top{padding-left:66px;padding-bottom:30px}}
+@media(max-width:640px){#ambientToggle{width:46px;height:46px}#ambientToggle .amb-glyph{font-size:19px}.amb-bubble{font-size:12.5px;padding:7px 11px}}
+@media (prefers-reduced-motion:reduce){#ambientToggle[data-state="pending"]{animation:none}}
+</style>
+<button type="button" id="ambientToggle" aria-pressed="false" data-state="pending" title="Ambient sound — original generated grimdark ambient. Tap to silence or play."><span class="amb-glyph" aria-hidden="true">⚔</span><span class="amb-sr" role="status">Ambient: Starting…</span><span class="amb-bubble" id="ambientHint" aria-hidden="true">Silence</span></button>
 
 <script>
 (function(){
@@ -1971,12 +1989,13 @@ function stop(){
 }
 function render(){
  btn.setAttribute('aria-pressed',String(on));
- btn.textContent=on?'⚔ Ambient: On':(pending?'⚔ Ambient: Tap to play':'⚔ Ambient: Off');
+ btn.setAttribute('data-state',on?'on':(pending?'pending':'off'));
+ var lb=btn.querySelector('.amb-sr');if(lb)lb.textContent=on?'Ambient: On':(pending?'Ambient: Tap to play':'Ambient: Off');
 }
 function disarm(){['pointerdown','touchstart','keydown'].forEach(function(ev){document.removeEventListener(ev,firstGesture,true);});}
 function firstGesture(e){
  if(!pending)return;
- if(e&&e.target===btn)return; // toggle click handles itself
+ if(e&&btn.contains(e.target))return; // toggle click handles itself
  pending=false;disarm();activate();
 }
 function arm(){
@@ -2004,6 +2023,9 @@ btn.addEventListener('click',function(){
 // gesture; if so, arm a one-time first click/tap/key fallback.
 activate();
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('ambientToggle'),h=document.getElementById('ambientHint');if(!b||!h)return;var hide=function(){h.classList.add('amb-gone');};b.addEventListener('click',hide);setTimeout(hide,7000);})();
 </script>
 <script>
 /* CINEMATIC PREMIUM v2: embers, parallax, reveal, progress */
