@@ -2,6 +2,14 @@
   "format": 1,
   "mods": [
     {
+      "folder": "AjaxCheatMenu",
+      "version": "0.7.3",
+      "package": "packages/AjaxCheatMenu-0.7.3.zip.b64",
+      "sha256": "d710f67dc80000df0f2f65ecc265ad3d427e598a2faa49c962c371fe7b56d2a7",
+      "size": 1002989,
+      "notes": "Cheat Menu v0.7.3 - pawn spawn quantity (first real mod over the fixed feed)"
+    },
+    {
       "folder": "SyncTest",
       "version": "2.0.0",
       "package": "packages/SyncTest-2.0.0.zip.b64",
@@ -10,5 +18,5 @@
       "notes": "Upgrade proof v2 (auto-upgrade + backup test)"
     }
   ],
-  "generated": "2027-01-02T03:06:45Z"
+  "generated": "2027-01-02T03:45:20Z"
 }
