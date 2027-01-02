@@ -3,12 +3,12 @@
   "mods": [
     {
       "folder": "SyncTest",
-      "version": "1.0.0",
-      "package": "packages/SyncTest-1.0.0.zip.b64",
-      "sha256": "3220bac04fedb96f303eb4696c5101ad4ab0f5d5fab0a25b9a24ff92a4339538",
-      "size": 681,
-      "notes": "End-to-end proof package v1 (harmless, no defs)"
+      "version": "2.0.0",
+      "package": "packages/SyncTest-2.0.0.zip.b64",
+      "sha256": "5df83798edb2252e72a2dcc059b69c9970a886e0cf27edf4b11f784cc9201947",
+      "size": 704,
+      "notes": "Upgrade proof v2 (auto-upgrade + backup test)"
     }
   ],
-  "generated": "2027-01-02T02:50:08Z"
+  "generated": "2027-01-02T03:06:45Z"
 }
