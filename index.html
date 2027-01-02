@@ -1183,27 +1183,97 @@ var LIVE='https://viltrumitemods-stats.viltrumitemods.workers.dev/';function loa
 </section>
 
 
-<section class="support-strip" aria-label="Support ViltrumiteMods on Ko-fi">
+
 <style>
-.support-strip{max-width:1180px;margin:26px auto 0;padding:0 16px}
-.support-inner{border:1px solid rgba(212,175,55,.55);border-radius:20px;background:linear-gradient(120deg,#141021,#2a0d2e 55%,#47101f);padding:22px 26px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.support-inner h2{font-family:Cinzel,Georgia,serif;margin:0 0 8px;font-size:clamp(20px,2.8vw,27px);color:var(--gold3,#f5d76e)}
-.support-inner p{margin:0 auto 14px;max-width:720px;font-size:14.5px;line-height:1.55;opacity:.92}
-.credits-roll{margin:18px auto 0;max-width:720px;border-top:1px solid rgba(212,175,55,.25);padding-top:14px}
-.credits-roll h3{font-family:Cinzel,Georgia,serif;margin:0 0 6px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
-.credits-roll p{margin:0;font-size:13.5px;opacity:.85}
+/* ===== TAVERN NOTICE BOARD (bottom sections, concept 3) ===== */
+.tavern-board{position:relative;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 148px),linear-gradient(180deg,#2e2113,#241a0f 45%,#1d150b);border:10px solid #120d06;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(200,162,74,.22),inset 0 0 60px rgba(0,0,0,.65),0 24px 60px rgba(0,0,0,.55);padding:38px 34px 42px}
+.tavern-board::before{content:"";position:absolute;inset:8px;border:1px solid rgba(200,162,74,.18);border-radius:4px;pointer-events:none}
+.tavern-head{text-align:center;margin-bottom:26px;position:relative}
+.tavern-kicker{color:#d4af37;letter-spacing:.3em;font-size:11px;font-weight:700}
+.tavern-head h2{display:block;color:#f2e8d5;font-size:clamp(30px,4.6vw,42px);margin-top:8px;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.tavern-head h2::after{display:none}
+.tavern-head p{color:#c9bb9c;font-family:'Noto Serif Display',Georgia,serif;font-style:italic;font-size:18px;margin:8px auto 0;max-width:640px}
+.tavern-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:30px;align-items:start}
+.tavern-parch{position:relative;color:#2b2010;background:linear-gradient(160deg,#f7edd6,#f2e8d5 55%,#e9dbbc);border-radius:3px;box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 0 40px rgba(160,120,50,.12);padding:30px 32px}
+.tavern-parch::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37 38%,#7a5f1d 78%,#4a380e);box-shadow:0 4px 7px rgba(0,0,0,.55),inset 0 -2px 3px rgba(0,0,0,.4);z-index:3}
+.tavern-parch h3{font-family:Cinzel,Georgia,serif;font-size:28px;line-height:1.15;color:#2b2010;margin:0 0 10px}
+.tavern-parch p{color:#43331a;font-size:16.5px;margin:0 0 12px}
+.tavern-parch .tavern-serif-i{font-family:'Noto Serif Display',Georgia,serif;font-style:italic}
+.tavern-credits h3{font-size:22px}
+.tavern-empty{margin-top:6px;border:1.5px dashed rgba(90,72,38,.55);border-radius:6px;padding:16px;text-align:center;color:#5a4826;font-family:'Noto Serif Display',Georgia,serif;font-style:italic;background:rgba(255,255,255,.25)}
+.tavern-chalk{margin-top:14px;color:#5a4826;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.tilt-l{transform:rotate(-1.1deg)}.tilt-r{transform:rotate(1deg)}
+/* Form board: parchment shell + paper-slip tabs over the live form */
+#request.tavern-board .form-shell{position:relative;max-width:860px;margin:26px auto 0;color:#2b2010;background:linear-gradient(160deg,#f7edd6,#f2e8d5 55%,#e9dbbc);border-radius:3px;box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 0 40px rgba(160,120,50,.12);padding:34px 32px 30px}
+#request.tavern-board .form-shell::before,#request.tavern-board .form-shell::after{content:"";position:absolute;top:-11px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37 38%,#7a5f1d 78%,#4a380e);box-shadow:0 4px 7px rgba(0,0,0,.55),inset 0 -2px 3px rgba(0,0,0,.4);z-index:3}
+#request.tavern-board .form-shell::before{left:26px}
+#request.tavern-board .form-shell::after{right:26px}
+#request.tavern-board .tabbar{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0;margin:-58px auto 20px;border:none;background:transparent;border-radius:0;max-width:680px;position:relative;z-index:2}
+#request.tavern-board .tabbar .btn{width:auto;margin:0;background:linear-gradient(160deg,#efe2c2,#e2d0a4);color:#2b2010;border:1px solid rgba(90,72,38,.4);border-radius:3px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:16px;padding:14px 24px;box-shadow:0 8px 18px rgba(0,0,0,.4);overflow:visible;min-height:0}
+#request.tavern-board .tabbar .btn::after{display:none}
+#request.tavern-board .tabbar .btn::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37 38%,#7a5f1d 78%,#4a380e);box-shadow:0 4px 7px rgba(0,0,0,.55);z-index:2}
+#request.tavern-board .tabbar .btn:first-child{transform:rotate(-1.4deg)}
+#request.tavern-board .tabbar .btn:last-child{transform:rotate(1.2deg)}
+#request.tavern-board .tabbar .btn[aria-selected="true"]{background:linear-gradient(160deg,#f9f0da,#f2e8d5);color:#2b2010;box-shadow:0 8px 18px rgba(0,0,0,.4),0 0 0 2px #d4af37}
+#request.tavern-board #formTitle{display:block;color:#2b2010;text-shadow:none}
+#request.tavern-board #formTitle::after{display:none}
+#request.tavern-board #formIntro{color:#5a4826}
+#request.tavern-board .required-note{color:#5a4826}
+#request.tavern-board label{color:#2b2010}
+#request.tavern-board .req-mark{color:#8a2f1d}
+#request.tavern-board .optional{color:#5a4826}
+#request.tavern-board .help{color:#5a4826}
+#request.tavern-board .error{color:#a02318}
+#request.tavern-board .count{color:#5a4826}
+#request.tavern-board input,#request.tavern-board select,#request.tavern-board textarea{background:#fffaf0;color:#2b2010;border:1.5px solid #b8a678;border-radius:5px}
+#request.tavern-board input:focus,#request.tavern-board select:focus,#request.tavern-board textarea:focus{border-color:#8a7238;box-shadow:0 0 0 3px rgba(138,114,56,.22)}
+#request.tavern-board #turnstileWidget{margin-top:22px;border:2px dashed #8a7238;background:rgba(200,162,74,.14);border-radius:6px;padding:14px;display:flex;justify-content:center;align-items:center;min-height:70px}
+#request.tavern-board #turnstileWidget:empty::after{content:"\1F6E1  Human verification loads here";color:#5a4826;font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.06em;font-size:14px}
+#request.tavern-board button.submit{background:linear-gradient(180deg,#d4af37,#a9852f);color:#171106;border:1px solid #6e5518;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#request.tavern-board #formStatus.success{color:#2f4415;background:#e7f0d8;border:1px solid #6d8a3a}
+#request.tavern-board #formStatus.failure{color:#7a1a10;background:#f6ddd8;border:1px solid #b0503c}
+#request.tavern-board #formStatus.info{color:#5a4826;background:rgba(200,162,74,.16);border:1px solid rgba(138,114,56,.5)}
+/* Support plaques */
+section.tavern-plaques{background:transparent;border:none;box-shadow:none;backdrop-filter:none;text-align:center}
+.tavern-plaques h2{display:block}
+.tavern-plaques h2::after{margin:10px auto 0}
+.tavern-plaques-sub{color:#c9bb9c;font-family:'Noto Serif Display',Georgia,serif;font-style:italic;font-size:18px;max-width:700px;margin:10px auto 16px}
+.plaque-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
+.tavern-plaques .plaque{position:relative;background:linear-gradient(180deg,#2a2012,#1c150c);border:1px solid rgba(212,175,55,.34);border-top:3px solid #8a7238;color:#f5f0e6;text-decoration:none;padding:16px 20px 13px;border-radius:4px;font-family:Cinzel,Georgia,serif;font-weight:700;min-width:148px;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.tavern-plaques .plaque small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:500;color:#b8b0a0;margin-top:3px;font-size:12px}
+.tavern-plaques .plaque::before,.tavern-plaques .plaque::after{content:"";position:absolute;top:6px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37,#5c4712)}
+.tavern-plaques .plaque::before{left:8px}.tavern-plaques .plaque::after{right:8px}
+.tavern-plaques .plaque:hover{border-color:#d4af37;color:#fff}
+/* Carved footer */
+footer.tavern-footer{background:linear-gradient(180deg,#241a0f,#150f08);border:2px solid #0a0703;box-shadow:inset 0 0 0 1px rgba(200,162,74,.25),inset 0 0 40px rgba(0,0,0,.6);border-radius:8px;text-align:center;padding:30px 22px 24px;margin:26px auto 40px}
+.tavern-sign{font-family:Cinzel,Georgia,serif;font-size:22px;color:#f2e8d5;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.7)}
+footer.tavern-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-top:14px}
+footer.tavern-footer nav a{color:#c9bb9c;text-decoration:none;font-size:14px;margin:0}
+footer.tavern-footer nav a:hover{color:#f5d76e}
+.tavern-fiverr{display:block;margin-top:16px;font-size:11px;opacity:.55;color:#c9bb9c;text-decoration:none}
+@media(max-width:760px){.tavern-grid{grid-template-columns:1fr}.tavern-board{padding:26px 16px 30px}.tavern-parch{padding:24px 20px}#request.tavern-board .form-shell{padding:30px 20px 24px}#request.tavern-board .tabbar{margin-top:-50px}}
 </style>
-<div class="support-inner">
-<h2>☕ Fuel the Empire</h2>
+
+<section class="tavern-board" aria-label="Support ViltrumiteMods on Ko-fi">
+<div class="tavern-head"><div class="tavern-kicker">✦ &nbsp;PINNED BY THE BARKEEP&nbsp; ✦</div><h2>☕ Fuel the Empire</h2><p>The house note, pinned front and centre — have a read before you order.</p></div>
+<div class="tavern-grid">
+<article class="tavern-parch tilt-l">
+<h3>A Note From the House</h3>
 <p>If the mods have earned it, a coffee on Ko-fi goes straight into new mods, custom assets, and keeping the collections tested and clean.</p>
+<p class="tavern-serif-i">Buy the house a round, and the next round of mods is on its way.</p>
 <a class="btn btn-gold" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Support on Ko-fi</a>
-<div class="credits-roll">
+</article>
+<article class="tavern-parch tilt-r tavern-credits">
 <h3>Supporter Credits</h3>
-<p>Be the first name here — Ko-fi supporters are credited on this page.</p>
-</div>
+<div class="tavern-empty">Be the first name here — Ko-fi supporters are credited on this page.</div>
+<div class="tavern-chalk">✎ The board's first line is still empty…</div>
+<p style="font-size:14.5px">Supporters' names are chalked and pinned right here, where every visitor to the board will see them.</p>
+</article>
 </div>
 </section>
-<section id="request"><span id="report"></span>
+
+<section id="request" class="tavern-board"><span id="report"></span>
+<div class="tavern-head"><div class="tavern-kicker">✦ &nbsp;PIN A SLIP TO THE BOARD&nbsp; ✦</div><h2>Leave a Handbill</h2><p>Two slips, one board — pick the one you need and write it out.</p></div>
 <div class="form-shell">
 <div role="tablist" aria-label="Choose request or issue report" class="tabbar">
 <button type="button" id="tabRequest" class="btn" role="tab" aria-selected="true" aria-controls="reqForm">🎮 Request a Mod</button>
@@ -1259,104 +1329,36 @@ var LIVE='https://viltrumitemods-stats.viltrumitemods.workers.dev/';function loa
 </div>
 </section>
 
-<section>
+<section class="tavern-plaques">
 <h2>Support My Mods</h2>
-<p>Every coffee goes into mod creation, testing, and keeping collections updated and tested clean.</p>
-<p class="support-actions"><a class="btn btn-gold" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Support on Ko-fi</a>
-<a class="btn btn-outline" href="https://steamcommunity.com/profiles/76561198087454062/" target="_blank" rel="noopener">Steam Profile</a>
-<a class="btn btn-outline" href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord</a>
-<a class="btn btn-outline" href="https://www.youtube.com/@ViltrumiteMods" target="_blank" rel="noopener">YouTube</a>
-<a class="btn btn-outline" href="https://www.reddit.com/user/ViltrumiteMods/" target="_blank" rel="noopener">Reddit</a>
-<a class="btn btn-outline" href="https://x.com/ViltrumiteMods" target="_blank" rel="noopener">X</a>
-<a class="btn btn-outline" href="https://steamcommunity.com/groups/viltrumitemods" target="_blank" rel="noopener">Steam Group</a></p>
+<p class="tavern-plaques-sub">Every coffee goes into mod creation, testing, and keeping collections updated and tested clean.</p>
+<a class="btn btn-gold" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Support on Ko-fi</a>
+<div class="plaque-row">
+<a class="plaque" href="https://steamcommunity.com/profiles/76561198087454062/" target="_blank" rel="noopener">Steam Profile<small>Friend plaque № 1</small></a>
+<a class="plaque" href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord<small>Friend plaque № 2</small></a>
+<a class="plaque" href="https://www.youtube.com/@ViltrumiteMods" target="_blank" rel="noopener">YouTube<small>Friend plaque № 3</small></a>
+<a class="plaque" href="https://www.reddit.com/user/ViltrumiteMods/" target="_blank" rel="noopener">Reddit<small>Friend plaque № 4</small></a>
+<a class="plaque" href="https://x.com/ViltrumiteMods" target="_blank" rel="noopener">X<small>Friend plaque № 5</small></a>
+<a class="plaque" href="https://steamcommunity.com/groups/viltrumitemods" target="_blank" rel="noopener">Steam Group<small>Friend plaque № 6</small></a>
+</div>
 </section>
 </main>
-<section class="support-strip" aria-label="Support ViltrumiteMods on Ko-fi">
-<style>
-.support-strip{max-width:1180px;margin:26px auto 0;padding:0 16px}
-.support-inner{border:1px solid rgba(212,175,55,.55);border-radius:20px;background:linear-gradient(120deg,#141021,#2a0d2e 55%,#47101f);padding:22px 26px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.support-inner h2{font-family:Cinzel,Georgia,serif;margin:0 0 8px;font-size:clamp(20px,2.8vw,27px);color:var(--gold3,#f5d76e)}
-.support-inner p{margin:0 auto 14px;max-width:720px;font-size:14.5px;line-height:1.55;opacity:.92}
-.credits-roll{margin:18px auto 0;max-width:720px;border-top:1px solid rgba(212,175,55,.25);padding-top:14px}
-.credits-roll h3{font-family:Cinzel,Georgia,serif;margin:0 0 6px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
-.credits-roll p{margin:0;font-size:13.5px;opacity:.85}
-</style>
-<div class="support-inner">
-<h2>☕ Fuel the Empire</h2>
-<p>If the mods have earned it, a coffee on Ko-fi goes straight into new mods, custom assets, and keeping the collections tested and clean.</p>
-<a class="btn btn-gold" href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Support on Ko-fi</a>
-<div class="credits-roll">
-<h3>Supporter Credits</h3>
-<p>Be the first name here — Ko-fi supporters are credited on this page.</p>
-</div>
-</div>
-</section>
-<section id="request"><span id="report"></span>
-<div class="form-shell">
-<div role="tablist" aria-label="Choose request or issue report" class="tabbar">
-<button type="button" id="tabRequest" class="btn" role="tab" aria-selected="true" aria-controls="reqForm">🎮 Request a Mod</button>
-<button type="button" id="tabReport" class="btn" role="tab" aria-selected="false" aria-controls="reqForm" tabindex="-1">⚠ Report Issue / 报告问题</button>
-</div>
-<h2 id="formTitle">Request a Mod</h2>
-<p id="formIntro">Tell us what you want made. Clear details make it much easier to judge, build, and test.</p>
-<p class="required-note"><span class="req-mark" aria-hidden="true">*</span> Required field</p>
-<form id="reqForm" role="tabpanel" aria-labelledby="tabRequest" novalidate>
-<div class="form-grid">
-<div class="field">
-<label for="reqName">Your name / Steam name <span class="req-mark" aria-hidden="true">*</span></label>
-<input id="reqName" name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. SteamName123" aria-describedby="reqNameError">
-<p class="error" id="reqNameError"></p>
-</div>
-<div class="field">
-<label for="reqContact">Contact <span class="optional">(optional)</span></label>
-<input id="reqContact" name="contact" maxlength="120" autocomplete="email" placeholder="Discord, Steam, or email for follow-up" aria-describedby="reqContactHelp reqContactError">
-<p class="help" id="reqContactHelp">Only used if we need more information.</p>
-<p class="error" id="reqContactError"></p>
-</div>
-<div class="field">
-<label for="reqGame"><span id="gameLabel">Game</span> <span class="req-mark" aria-hidden="true">*</span></label>
-<input id="reqGame" name="game_or_mod" required minlength="2" maxlength="100" placeholder="e.g. RimWorld 1.7" aria-describedby="reqGameError">
-<p class="error" id="reqGameError"></p>
-</div>
-<div class="field">
-<label for="reqCategory"><span id="categoryLabel">Request type</span> <span class="req-mark" aria-hidden="true">*</span></label>
-<select id="reqCategory" name="category" required aria-describedby="reqCategoryError"></select>
-<p class="error" id="reqCategoryError"></p>
-</div>
-<div class="field full">
-<label for="reqSummary"><span id="summaryLabel">What do you want made?</span> <span class="req-mark" aria-hidden="true">*</span></label>
-<input id="reqSummary" name="summary" required minlength="8" maxlength="160" placeholder="e.g. Prisoners automatically haul items to storage" aria-describedby="reqSummaryHelp reqSummaryError">
-<p class="help" id="reqSummaryHelp">One clear sentence is perfect.</p>
-<p class="error" id="reqSummaryError"></p>
-</div>
-<div class="field full">
-<label for="reqDetails"><span id="detailsLabel">How should it work?</span> <span class="req-mark" aria-hidden="true">*</span></label>
-<textarea id="reqDetails" name="details" required minlength="20" maxlength="3000" placeholder="Explain the feature, when it should happen, and any settings or examples you have in mind." aria-describedby="reqDetailsHelp reqDetailsError"></textarea>
-<p class="help" id="reqDetailsHelp">Include examples or links if they help explain the idea.</p>
-<p class="count"><span id="detailsCount">0</span> / 3000</p>
-<p class="error" id="reqDetailsError"></p>
-</div>
-</div>
-<input class="honeypot" id="reqHoney" name="_honey" tabindex="-1" autocomplete="off">
-<div id="turnstileWidget"></div>
-<button class="submit" id="submitBtn" type="submit">Send Mod Request</button>
-<p class="help">Privacy: your request and any contact detail you provide are used only to review and follow up this request/report. Never include passwords, payment details, or private account information. You will get a request ID to quote in follow-ups.</p>
-<p id="formStatus" role="status" aria-live="polite" tabindex="-1"></p>
-<noscript><p class="help">This form needs JavaScript. You can also reach ViltrumiteMods on <a href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord</a>.</p></noscript>
-</form>
-</div>
-</section>
-<footer>ViltrumiteMods · Think. Request. Conquer.<br>
-<a href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Ko-fi</a>·
-<a href="https://steamcommunity.com/profiles/76561198087454062/" target="_blank" rel="noopener">Steam</a>·
-<a href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord</a>·
-<a href="https://www.youtube.com/@ViltrumiteMods" target="_blank" rel="noopener">YouTube</a>·
-<a href="https://www.reddit.com/user/ViltrumiteMods/" target="_blank" rel="noopener">Reddit</a>·
-<a href="https://x.com/ViltrumiteMods" target="_blank" rel="noopener">X</a>·
-<a href="https://steamcommunity.com/groups/viltrumitemods" target="_blank" rel="noopener">Steam Group</a>·
-<a href="mailto:viltrumitemods@muse.ai">viltrumitemods@muse.ai</a><br>
-<a href="https://www.fiverr.com/viltrumitemods" target="_blank" rel="noopener" style="font-size:11px;opacity:.55">Fiverr</a>
+
+<footer class="tavern-footer">
+<div class="tavern-sign">ViltrumiteMods · Think. Request. Conquer.</div>
+<nav>
+<a href="https://ko-fi.com/ViltrumiteMods" target="_blank" rel="noopener">Ko-fi</a>
+<a href="https://steamcommunity.com/profiles/76561198087454062/" target="_blank" rel="noopener">Steam</a>
+<a href="https://discord.gg/jSungaeMvk" target="_blank" rel="noopener">Discord</a>
+<a href="https://www.youtube.com/@ViltrumiteMods" target="_blank" rel="noopener">YouTube</a>
+<a href="https://www.reddit.com/user/ViltrumiteMods/" target="_blank" rel="noopener">Reddit</a>
+<a href="https://x.com/ViltrumiteMods" target="_blank" rel="noopener">X</a>
+<a href="https://steamcommunity.com/groups/viltrumitemods" target="_blank" rel="noopener">Steam Group</a>
+<a href="mailto:viltrumitemods@muse.ai">viltrumitemods@muse.ai</a>
+</nav>
+<a class="tavern-fiverr" href="https://www.fiverr.com/viltrumitemods" target="_blank" rel="noopener">Fiverr</a>
 </footer>
+
 
 <button type="button" id="ambientToggle" aria-pressed="false" title="Original generated grimdark ambient — autoplays where the browser allows; tap anywhere if blocked">⚔ Ambient: Starting…</button>
 
